@@ -1,0 +1,705 @@
+/* Learn Chinese — draws every view from data/phrases.json. ES5, no build, no framework. */
+(function () {
+  'use strict';
+  var R = window.Romanize;
+  var G = window.ChatGPT;
+  var main = document.getElementById('app');
+  if (!main || !R || !G) return;
+
+  var VIEW = main.getAttribute('data-view') || 'home';
+  var ID = main.getAttribute('data-id') || '';
+  var PREFS_KEY = 'learn-chinese-prefs-v1';
+  var MAX_SYSTEMS = 4;
+
+  var LANGS = [
+    { id: 'yue', name: 'Cantonese', zh: '粵語', short: '粵', voices: ['zh-hk', 'yue'], ttsLang: 'zh-HK', htmlLang: { trad: 'zh-HK', simp: 'zh-Hans-HK' } },
+    { id: 'cmn', name: 'Mandarin', zh: '普通话', short: '普', voices: ['zh-cn', 'cmn', 'zh-tw'], ttsLang: 'zh-CN', htmlLang: { trad: 'zh-TW', simp: 'zh-CN' } }
+  ];
+  var LANG = { yue: LANGS[0], cmn: LANGS[1] };
+
+  /* ---------- preferences (this browser only) ---------- */
+  function defaultPrefs() {
+    return { systems: { yue: R.defaults('yue'), cmn: R.defaults('cmn') }, script: { yue: 'trad', cmn: 'simp' }, toneColors: true, param: G.DEFAULT_PARAM, last: '' };
+  }
+  function loadPrefs() {
+    var d = defaultPrefs();
+    try {
+      var raw = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        ['yue', 'cmn'].forEach(function (l) {
+          if (raw.systems && raw.systems[l] && raw.systems[l].length) {
+            var ok = raw.systems[l].filter(function (id) { return systemById(l, id); }).slice(0, MAX_SYSTEMS);
+            if (ok.length) d.systems[l] = ok;
+          }
+          if (raw.script && (raw.script[l] === 'trad' || raw.script[l] === 'simp')) d.script[l] = raw.script[l];
+        });
+        if (typeof raw.toneColors === 'boolean') d.toneColors = raw.toneColors;
+        if (G.PARAMS.indexOf(raw.param) >= 0) d.param = raw.param;
+        if (typeof raw.last === 'string') d.last = raw.last;
+      }
+    } catch (e) { /* private mode or bad JSON: use defaults */ }
+    return d;
+  }
+  function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} }
+  function systemById(lang, id) {
+    var list = R.SYSTEMS[lang];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  var prefs = loadPrefs();
+  document.documentElement.classList.toggle('no-tone-colors', !prefs.toneColors);
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function q(sel, root) { return (root || document).querySelector(sel); }
+  function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function href(view, id) { return 'index.php' + (view && view !== 'home' ? '?view=' + view + (id ? '&id=' + encodeURIComponent(id) : '') : ''); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function conv(lang, syl, sys) { return R.convert(lang, syl, sys) || syl; }
+  function toneOf(lang, syl) { return R.toneOf(lang, syl) || 0; }
+  function scriptText(side, lang) { return prefs.script[lang] === 'simp' ? side.simp : side.trad; }
+  function otherScriptText(side, lang) { return prefs.script[lang] === 'simp' ? side.trad : side.simp; }
+  function htmlLang(lang) { return LANG[lang].htmlLang[prefs.script[lang]]; }
+  function romLine(lang, side, sys) { return side.rom.map(function (s) { return conv(lang, s, sys); }).join(' '); }
+
+  var ICONS = {
+    family: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>',
+    travel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5 21 6.5c.9-.3 1.4.9.6 1.4L11 15l-1.5 4.5-2-1 .5-3.6-5.3-1.4z"/></svg>',
+    hospital: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+    service: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6" rx="1.5"/><rect x="17" y="13.5" width="4" height="6" rx="1.5"/><path d="M19 19.5c0 1.2-1.6 2-4 2h-2"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+    slow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c0-4 3.5-7 7.5-7s7 2.6 7 6.5c0 .8-.7 1.5-1.5 1.5H5"/><path d="M18.5 15.5c1 0 2.5-.5 2.5-2.5"/><path d="M7 17v2M15 17v2"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5 3.5 21l3.5-1.2A9 9 0 1 0 5 18.5z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    arrowL: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    arrowR: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
+    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg>'
+  };
+
+  /* ---------- data ---------- */
+  var DATA = null, CHARS = {}, PH = {}, ORDER = [], REPLIED_BY = {};
+
+  function indexData() {
+    DATA.scenarios.forEach(function (sc) {
+      sc.count = 0;
+      sc.topics.forEach(function (t) {
+        t.phrases.forEach(function (p, i) {
+          PH[p.id] = { p: p, sc: sc, topic: t, i: i };
+          ORDER.push(p.id);
+          sc.count++;
+        });
+      });
+    });
+    ORDER.forEach(function (id) {
+      PH[id].p.replies.forEach(function (r) { (REPLIED_BY[r] = REPLIED_BY[r] || []).push(id); });
+    });
+  }
+
+  function getJson(url) {
+    return fetch(url, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
+  }
+
+  /* ---------- speech ---------- */
+  var voices = [];
+  function loadVoices() { try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { voices = []; } }
+  if (window.speechSynthesis) {
+    loadVoices();
+    if (typeof window.speechSynthesis.addEventListener === 'function') window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    else window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  function pickVoice(lang) {
+    var wants = LANG[lang].voices;
+    for (var w = 0; w < wants.length; w++) {
+      for (var i = 0; i < voices.length; i++) {
+        var vl = String(voices[i].lang || '').toLowerCase().replace('_', '-');
+        if (vl.indexOf(wants[w]) === 0) return voices[i];
+      }
+    }
+    return null;
+  }
+  function speak(lang, text, slow) {
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+      toast('This browser cannot speak. Try Safari or Chrome.');
+      return;
+    }
+    var v = pickVoice(lang);
+    if (!v && voices.length) {
+      toast(lang === 'yue'
+        ? 'No Cantonese voice found. On a Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices › Chinese (Hong Kong).'
+        : 'No Mandarin voice found. Add a Chinese (China mainland) voice in your system speech settings.');
+    }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = v ? v.lang : LANG[lang].ttsLang;
+    if (v) u.voice = v;
+    u.rate = slow ? 0.55 : 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = q('#toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toast';
+      t.className = 'toast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 6000);
+  }
+
+  /* ---------- shared pieces ---------- */
+  function crumbs(items) {
+    return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + items.map(function (it, i) {
+      var last = i === items.length - 1;
+      return '<li>' + (last ? '<span aria-current="page">' + esc(it[0]) + '</span>' : '<a href="' + esc(it[1]) + '">' + esc(it[0]) + '</a>') + '</li>';
+    }).join('') + '</ol></nav>';
+  }
+
+  function noticeBox(sc, compact) {
+    if (!sc.notice) return '';
+    return '<aside class="notice' + (compact ? ' compact' : '') + '" role="note"><span class="notice-icon">' + ICONS.info + '</span><div><strong>Basic care only.</strong> ' + esc(sc.notice.replace(/^For low-risk, basic care only\.\s*/, '')) + '</div></aside>';
+  }
+
+  function whoTag(p) {
+    return p.who === 'them' ? '<span class="who them" title="Something you are likely to hear">You’ll hear</span>' : '';
+  }
+
+  /* Tone contour drawn on a 5-level Chao scale. */
+  function toneSvg(lang, tone) {
+    var info = R.TONES[lang][tone];
+    if (!info) return '';
+    var c = info.contour, w = 64, h = 44, pad = 6;
+    var pts = c.map(function (lvl, i) {
+      var x = c.length === 1 ? w / 2 : pad + (i * (w - 2 * pad)) / (c.length - 1);
+      var y = pad + ((5 - lvl) * (h - 2 * pad)) / 4;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    var line = c.length === 1
+      ? '<circle cx="' + pts[0].split(',')[0] + '" cy="' + pts[0].split(',')[1] + '" r="4"/>'
+      : '<polyline points="' + pts.join(' ') + '"/>';
+    var grid = '';
+    for (var g = 0; g < 5; g++) grid += '<line x1="2" x2="' + (w - 2) + '" y1="' + (pad + g * (h - 2 * pad) / 4) + '" y2="' + (pad + g * (h - 2 * pad) / 4) + '"/>';
+    return '<svg class="tone-svg tone-' + lang + '-' + tone + '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(info.name + ', ' + info.hint) + '"><g class="grid">' + grid + '</g><g class="contour">' + line + '</g></svg>';
+  }
+
+  /* ---------- ChatGPT split button + save panel ---------- */
+  var CHAT = {}; // key -> {prompt, label}
+  function chatButton(key, prompt, label, small) {
+    CHAT[key] = { prompt: prompt, label: label };
+    var fresh = G.chatgptUrl(prompt, prefs.param);
+    return '<div class="split' + (small ? ' small' : '') + '" data-chat="' + esc(key) + '">' +
+      '<a class="btn chat-main" href="' + esc(fresh) + '" target="_blank" rel="noopener">' + ICONS.chat + '<span class="chat-label">' + esc(label) + '</span></a>' +
+      '<button type="button" class="btn chat-more" aria-haspopup="true" aria-expanded="false" aria-label="More ChatGPT options" hidden>' + ICONS.chevron + '</button>' +
+      '<div class="menu" role="menu" hidden>' +
+      '<a role="menuitem" class="menu-item chat-new" href="' + esc(fresh) + '" target="_blank" rel="noopener">Start a new chat</a>' +
+      '<button role="menuitem" type="button" class="menu-item chat-forget">Forget the saved chat</button>' +
+      '</div></div>';
+  }
+
+  function hydrateChat(root) {
+    qa('[data-chat]', root).forEach(function (box) {
+      var key = box.getAttribute('data-chat');
+      G.getThread(key).then(function (rec) { paintChat(box, key, rec); });
+    });
+  }
+  function paintChat(box, key, rec) {
+    var mainA = q('.chat-main', box), more = q('.chat-more', box), label = q('.chat-label', box);
+    var info = CHAT[key];
+    if (rec && rec.url) {
+      mainA.href = rec.url;
+      mainA.setAttribute('data-saved', '1');
+      label.textContent = 'Continue in ChatGPT';
+      more.hidden = false;
+      box.classList.add('saved');
+    } else {
+      mainA.href = G.chatgptUrl(info.prompt, prefs.param);
+      mainA.removeAttribute('data-saved');
+      label.textContent = info.label;
+      more.hidden = true;
+      box.classList.remove('saved');
+    }
+  }
+  function refreshChatKey(key) {
+    G.getThread(key).then(function (rec) {
+      qa('[data-chat]').forEach(function (box) { if (box.getAttribute('data-chat') === key) paintChat(box, key, rec); });
+    });
+  }
+  function closeMenus(except) {
+    qa('.split .menu').forEach(function (m) {
+      if (m !== except) { m.hidden = true; var b = q('.chat-more', m.parentNode); if (b) b.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var mainA = t.closest ? t.closest('.chat-main') : null;
+    var more = t.closest ? t.closest('.chat-more') : null;
+    var nw = t.closest ? t.closest('.chat-new') : null;
+    var forget = t.closest ? t.closest('.chat-forget') : null;
+    if (mainA) {
+      var key = mainA.parentNode.getAttribute('data-chat');
+      if (!mainA.getAttribute('data-saved')) setTimeout(function () { openSavePanel(key); }, 300);
+      return;
+    }
+    if (more) {
+      var menu = q('.menu', more.parentNode);
+      closeMenus(menu);
+      menu.hidden = !menu.hidden;
+      more.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
+      if (!menu.hidden) { var first = q('.menu-item', menu); if (first) first.focus(); }
+      return;
+    }
+    if (nw) {
+      var k2 = nw.closest('[data-chat]').getAttribute('data-chat');
+      nw.href = G.chatgptUrl(CHAT[k2].prompt, prefs.param);
+      closeMenus();
+      setTimeout(function () { openSavePanel(k2, true); }, 300);
+      return;
+    }
+    if (forget) {
+      var k3 = forget.closest('[data-chat]').getAttribute('data-chat');
+      closeMenus();
+      G.deleteThread(k3).then(function () { refreshChatKey(k3); toast('Saved chat forgotten. The button starts a fresh chat again.'); });
+      return;
+    }
+    if (!(t.closest && t.closest('.menu'))) closeMenus();
+  });
+
+  function openSavePanel(key, replacing) {
+    var old = q('#save-panel');
+    if (old) old.parentNode.removeChild(old);
+    var panel = document.createElement('section');
+    panel.id = 'save-panel';
+    panel.className = 'save-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-labelledby', 'save-title');
+    panel.innerHTML =
+      '<div class="save-in"><div class="save-text"><h2 id="save-title">' + (replacing ? 'Save the new ChatGPT chat?' : 'Save this ChatGPT chat?') + '</h2>' +
+      '<p>When ChatGPT opens, copy the link from its address bar (it looks like <code>chatgpt.com/c/…</code>) and paste it here. Next time this button reopens the same chat, so your practice history stays together.</p></div>' +
+      '<form class="save-form" novalidate><label class="sr" for="save-url">ChatGPT chat link</label>' +
+      '<input id="save-url" type="url" inputmode="url" autocomplete="off" placeholder="https://chatgpt.com/c/…" required>' +
+      '<button class="btn primary" type="submit">Save chat</button><button class="btn ghost" type="button" data-dismiss>Not now</button>' +
+      '<p class="save-error" role="alert"></p></form></div>';
+    document.body.appendChild(panel);
+    var input = q('#save-url', panel);
+    var err = q('.save-error', panel);
+    q('form', panel).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var clean = G.parseThreadUrl(input.value);
+      if (!clean) { err.textContent = 'That is not a ChatGPT chat link. It should start with chatgpt.com/c/ or chatgpt.com/share/.'; input.focus(); return; }
+      G.saveThread(key, clean, CHAT[key] ? CHAT[key].label : '').then(function () {
+        refreshChatKey(key);
+        close();
+        toast('Chat saved. “Continue in ChatGPT” now reopens it.');
+      });
+    });
+    q('[data-dismiss]', panel).addEventListener('click', close);
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    function close() { if (panel.parentNode) panel.parentNode.removeChild(panel); }
+    setTimeout(function () { panel.classList.add('show'); }, 10);
+  }
+
+  /* ---------- character sheet ---------- */
+  var lastFocus = null;
+  function readingFor(lang, ch, phrase) {
+    if (phrase && phrase[lang]) {
+      var toks = phrase[lang].tokens;
+      for (var i = 0; i < toks.length; i++) if (toks[i].t === ch || toks[i].s === ch) return { syl: toks[i].r, inPhrase: true };
+    }
+    var c = CHARS[ch];
+    return c && c[lang] && c[lang].length ? { syl: c[lang][0], inPhrase: false } : null;
+  }
+
+  function sheetLang(lang, ch, phrase, primary) {
+    var L = LANG[lang], c = CHARS[ch] || { t: ch, s: ch, yue: [], cmn: [] };
+    var rd = readingFor(lang, ch, phrase);
+    if (!rd) return '<section class="sheet-lang lang-' + lang + '"><h3><span class="lang-badge">' + L.short + '</span>' + L.name + '</h3><p class="muted">No reading on file for this character.</p></section>';
+    var tone = toneOf(lang, rd.syl), info = R.TONES[lang][tone] || { name: '', hint: '', chao: '' };
+    var glyph = prefs.script[lang] === 'simp' ? c.s : c.t;
+    var chosen = prefs.systems[lang];
+    var rows = chosen.concat(R.SYSTEMS[lang].map(function (s) { return s.id; }).filter(function (id) { return chosen.indexOf(id) < 0; }));
+    var table = '<table class="sys-table"><caption class="sr">' + L.name + ' readings of ' + esc(glyph) + ' in every system</caption><tbody>' + rows.map(function (id) {
+      var s = systemById(lang, id);
+      return '<tr' + (chosen.indexOf(id) >= 0 ? ' class="chosen"' : '') + '><th scope="row">' + esc(s.short) + '</th><td>' + esc(conv(lang, rd.syl, id)) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+    var others = (c[lang] || []).filter(function (s) { return s !== rd.syl; });
+    var prompt = G.charPrompt({
+      lang: lang, char: glyph, other: (c.t !== c.s ? (glyph === c.t ? c.s : c.t) : ''),
+      readings: chosen.map(function (id) { return { name: systemById(lang, id).short, value: conv(lang, rd.syl, id) }; }),
+      gloss: c.gloss ? c.gloss.split(';').slice(0, 2).join(';') : '',
+      phrase: phrase ? { text: scriptText(phrase[lang], lang), en: phrase.en } : null,
+      otherLang: (function () {
+        var ol = lang === 'yue' ? 'cmn' : 'yue', ord = readingFor(ol, ch, phrase);
+        return ord ? { name: LANG[ol].name, reading: conv(ol, ord.syl, prefs.systems[ol][0]) } : null;
+      })()
+    });
+    return '<section class="sheet-lang lang-' + lang + (primary ? ' primary' : '') + '">' +
+      '<h3><span class="lang-badge">' + L.short + '</span>' + L.name + (rd.inPhrase ? '' : ' <small>dictionary reading</small>') + '</h3>' +
+      '<div class="sheet-reading"><span class="big-rom tone-' + lang + '-' + tone + '">' + esc(conv(lang, rd.syl, chosen[0])) + '</span>' + toneSvg(lang, tone) +
+      '<span class="tone-text"><strong>Tone ' + tone + '</strong> · ' + esc(info.hint) + (info.chao && info.chao !== '–' ? ' <span class="chao">(' + esc(info.chao) + ')</span>' : '') + '</span></div>' +
+      '<div class="actions"><button type="button" class="btn" data-say="' + lang + '" data-text="' + esc(glyph) + '">' + ICONS.play + 'Listen</button>' +
+      '<button type="button" class="btn" data-say="' + lang + '" data-slow="1" data-text="' + esc(glyph) + '">' + ICONS.slow + 'Slow</button>' +
+      chatButton(G.threadKey('char', lang, c.t), prompt, 'Practice ' + glyph + ' with ChatGPT', true) + '</div>' +
+      table +
+      (others.length ? '<p class="other-readings"><span class="muted">Other ' + L.name + ' readings:</span> ' + others.map(function (s) { return '<span class="chip">' + esc(conv(lang, s, chosen[0])) + '</span>'; }).join(' ') + '</p>' : '') +
+      '</section>';
+  }
+
+  function openSheet(ch, lang, phraseId) {
+    var phrase = phraseId && PH[phraseId] ? PH[phraseId].p : null;
+    var c = CHARS[ch] || { t: ch, s: ch, gloss: '' };
+    lastFocus = document.activeElement;
+    var root = q('#sheet-root');
+    var ol = lang === 'yue' ? 'cmn' : 'yue';
+    root.innerHTML =
+      '<div class="sheet-backdrop" data-close></div>' +
+      '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">' +
+      '<div class="sheet-head"><div class="sheet-glyphs" id="sheet-title"><span class="sheet-glyph" lang="zh-HK">' + esc(c.t) + '</span>' +
+      (c.s !== c.t ? '<span class="sheet-glyph alt" lang="zh-CN">' + esc(c.s) + '</span>' : '') + '</div>' +
+      '<div class="sheet-meta"><p class="sheet-forms">' + (c.s !== c.t ? 'Traditional ' + esc(c.t) + ' · Simplified ' + esc(c.s) : 'Same in Traditional and Simplified') + '</p>' +
+      (c.gloss ? '<p class="gloss">' + esc(c.gloss.split(';').slice(0, 4).join(';')) + '</p>' : '') + '</div>' +
+      '<button type="button" class="icon-btn" data-close aria-label="Close">' + ICONS.close + '</button></div>' +
+      '<div class="sheet-body">' + sheetLang(lang, ch, phrase, true) + sheetLang(ol, ch, phrase, false) + '</div></div>';
+    document.body.classList.add('sheet-open');
+    hydrateChat(root);
+    var closeBtn = q('.icon-btn', root);
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeSheet() {
+    var root = q('#sheet-root');
+    if (!root.innerHTML) return;
+    root.innerHTML = '';
+    document.body.classList.remove('sheet-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var g = t.closest('[data-char]');
+    if (g) { openSheet(g.getAttribute('data-char'), g.getAttribute('data-lang'), g.getAttribute('data-phrase')); return; }
+    if (t.closest('[data-close]')) { closeSheet(); return; }
+    var say = t.closest('[data-say]');
+    if (say) { speak(say.getAttribute('data-say'), say.getAttribute('data-text'), !!say.getAttribute('data-slow')); return; }
+  });
+  document.addEventListener('keydown', function (e) {
+    var root = q('#sheet-root');
+    if (root && root.innerHTML) {
+      if (e.key === 'Escape') { closeSheet(); return; }
+      if (e.key === 'Tab') { // keep focus inside the sheet
+        var f = qa('a[href], button:not([hidden]), input', q('.sheet', root)).filter(function (x) { return x.offsetParent !== null; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+      return;
+    }
+    if (e.key === 'Escape') closeMenus();
+    if (VIEW === 'phrase' && !e.metaKey && !e.ctrlKey && !e.altKey && !(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) {
+      var link = e.key === 'ArrowLeft' ? q('[data-prev]') : e.key === 'ArrowRight' ? q('[data-next]') : null;
+      if (link) location.href = link.getAttribute('href');
+    }
+  });
+
+  /* ---------- phrase rendering ---------- */
+  function rubyBlock(lang, side, phraseId) {
+    var systems = prefs.systems[lang];
+    var simp = prefs.script[lang] === 'simp';
+    // Group each character with the punctuation around it so a lone "？" never wraps onto its own line.
+    var groups = [], lead = '';
+    side.tokens.forEach(function (tk) {
+      if (tk.p) {
+        if (groups.length && !lead) groups[groups.length - 1].after += tk.p;
+        else lead += tk.p;
+        return;
+      }
+      groups.push({ tk: tk, before: lead, after: '' });
+      lead = '';
+    });
+    function punct(text) { return text ? '<span class="cell punct" aria-hidden="true"><span class="glyph-p">' + esc(text) + '</span></span>' : ''; }
+    return '<div class="ruby" lang="' + htmlLang(lang) + '">' + groups.map(function (g) {
+      var tk = g.tk, ch = simp ? tk.s : tk.t, tone = toneOf(lang, tk.r);
+      return '<span class="grp">' + punct(g.before) + '<span class="cell"><button type="button" class="glyph tone-' + lang + '-' + tone + '" data-char="' + esc(tk.t) + '" data-lang="' + lang + '" data-phrase="' + esc(phraseId) + '" aria-label="' + esc(ch + ', ' + conv(lang, tk.r, systems[0]) + '. Open character details') + '">' + esc(ch) + '</button>' +
+        systems.map(function (s, i) { return '<span class="rd rd' + i + '" lang="en">' + esc(conv(lang, tk.r, s)) + '</span>'; }).join('') + '</span>' + punct(g.after) + '</span>';
+    }).join('') + punct(lead) + '</div>';
+  }
+
+  function langCard(p, lang, sc) {
+    var L = LANG[lang], side = p[lang], text = scriptText(side, lang), other = otherScriptText(side, lang);
+    var systems = prefs.systems[lang];
+    var prompt = G.phrasePrompt({
+      lang: lang, text: text, other: other, en: p.en, note: p.note, scenario: sc.title,
+      readings: systems.map(function (s) { return { name: systemById(lang, s).short, value: romLine(lang, side, s) }; })
+    });
+    return '<section class="lang-card lang-' + lang + '" aria-labelledby="h-' + lang + '">' +
+      '<header class="lang-head"><h2 id="h-' + lang + '"><span class="lang-badge">' + L.short + '</span>' + L.name + '</h2>' +
+      '<div class="seg" role="group" aria-label="' + L.name + ' script">' +
+      '<button type="button" data-script="' + lang + ':trad" aria-pressed="' + (prefs.script[lang] === 'trad') + '" title="Traditional characters">繁</button>' +
+      '<button type="button" data-script="' + lang + ':simp" aria-pressed="' + (prefs.script[lang] === 'simp') + '" title="Simplified characters">简</button></div></header>' +
+      '<p class="legend" aria-label="Rows under each character">' + systems.map(function (s, i) { return '<span class="lgd lgd' + i + '">' + esc(systemById(lang, s).short) + '</span>'; }).join('') +
+      '<a class="lgd-edit" href="' + href('settings') + '">Change</a></p>' +
+      rubyBlock(lang, side, p.id) +
+      (other !== text ? '<p class="alt-script" lang="' + LANG[lang].htmlLang[prefs.script[lang] === 'simp' ? 'trad' : 'simp'] + '"><span class="muted" lang="en">' + (prefs.script[lang] === 'simp' ? 'Traditional' : 'Simplified') + ':</span> ' + esc(other) + '</p>' : '') +
+      '<div class="actions"><button type="button" class="btn primary" data-say="' + lang + '" data-text="' + esc(text) + '">' + ICONS.play + 'Listen</button>' +
+      '<button type="button" class="btn" data-say="' + lang + '" data-slow="1" data-text="' + esc(text) + '">' + ICONS.slow + 'Slow</button>' +
+      chatButton(G.threadKey('phrase', p.id, lang), prompt, 'Practice with ChatGPT') + '</div>' +
+      '<dl class="lines">' + systems.map(function (s) { return '<div><dt>' + esc(systemById(lang, s).short) + '</dt><dd>' + esc(romLine(lang, side, s)) + '</dd></div>'; }).join('') + '</dl>' +
+      '</section>';
+  }
+
+  function miniRow(id) {
+    var e = PH[id];
+    if (!e) return '';
+    var p = e.p;
+    return '<a class="row" href="' + href('phrase', id) + '"><span class="row-en">' + esc(p.en) + whoTag(p) + '</span>' +
+      LANGS.map(function (L) {
+        var side = p[L.id];
+        return '<span class="row-zh lang-' + L.id + '"><span class="row-chars" lang="' + htmlLang(L.id) + '">' + esc(scriptText(side, L.id)) + '</span><span class="row-rom">' + esc(romLine(L.id, side, prefs.systems[L.id][0])) + '</span></span>';
+      }).join('') + '</a>';
+  }
+
+  /* ---------- views ---------- */
+  function renderHome() {
+    var last = prefs.last && PH[prefs.last] ? PH[prefs.last] : null;
+    var startId = last ? last.p.id : ORDER[0];
+    var sample = PH['family.long-time'] ? PH['family.long-time'].p : PH[ORDER[0]].p;
+    var total = ORDER.length;
+    document.title = 'Learn Chinese: Cantonese and Mandarin side by side';
+    main.innerHTML =
+      '<section class="hero"><div class="hero-copy"><p class="eyebrow">Cantonese 粵 · Mandarin 普 · side by side</p>' +
+      '<h1>Say it both ways.</h1>' +
+      '<p class="lede">Everyday phrases for family gatherings, travel, the hospital ward and the service desk. Every phrase shows Cantonese and Mandarin together, with characters, the three most useful romanizations for each language, audio, and a ChatGPT coach that listens and scores you.</p>' +
+      '<div class="hero-actions"><a class="btn primary lg" href="' + href('phrase', startId) + '">' + (last ? 'Continue: ' + esc(last.p.en) : 'Start with family') + ICONS.arrowR + '</a>' +
+      '<a class="btn lg" href="' + href('settings') + '">Romanization systems</a></div>' +
+      '<p class="stats">' + total + ' phrases · 4 scenarios · ' + Object.keys(CHARS).length + ' characters with readings</p></div>' +
+      '<a class="hero-card" href="' + href('phrase', sample.id) + '" aria-label="Example phrase: ' + esc(sample.en) + '"><p class="hc-en">' + esc(sample.en) + '</p>' +
+      LANGS.map(function (L) {
+        var side = sample[L.id];
+        return '<div class="hc-lang lang-' + L.id + '"><span class="lang-badge">' + L.short + '</span><div class="hc-ruby" lang="' + htmlLang(L.id) + '">' + side.tokens.map(function (tk) {
+          if (tk.p) return '';
+          var tone = toneOf(L.id, tk.r);
+          return '<span class="hc-cell"><span class="hc-ch tone-' + L.id + '-' + tone + '">' + esc(prefs.script[L.id] === 'simp' ? tk.s : tk.t) + '</span><span class="hc-rd" lang="en">' + esc(conv(L.id, tk.r, prefs.systems[L.id][0])) + '</span></span>';
+        }).join('') + '</div></div>';
+      }).join('') + '<span class="hc-hint">Tap any character for tones, readings and practice</span></a></section>' +
+      '<section class="tiles-wrap" aria-labelledby="pick"><h2 id="pick" class="section-title">Pick a scenario</h2><div class="tiles">' +
+      DATA.scenarios.map(function (sc) {
+        return '<a class="tile tile-' + esc(sc.id) + '" href="' + href('scenario', sc.id) + '"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span>' +
+          '<span class="tile-zh" lang="zh-HK">' + esc(sc.zh) + '</span><span class="tile-title">' + esc(sc.title) + '</span>' +
+          '<span class="tile-blurb">' + esc(sc.blurb) + '</span>' +
+          '<span class="tile-topics">' + sc.topics.map(function (t) { return '<span class="chip">' + esc(t.title) + '</span>'; }).join('') + '</span>' +
+          '<span class="tile-foot">' + plural(sc.count, 'phrase', 'phrases') + ' · ' + plural(sc.topics.length, 'topic', 'topics') + (sc.notice ? ' · basic care only' : '') + '</span></a>';
+      }).join('') + '</div></section>' +
+      '<section class="how" aria-labelledby="how"><h2 id="how" class="section-title">How it works</h2><ol class="how-list">' +
+      '<li><strong>Read both languages at once.</strong> Cantonese is written in Traditional characters and Mandarin in Simplified by default; switch either with 繁 / 简.</li>' +
+      '<li><strong>Tap a character.</strong> Hear it, see its tone shape, and read it in every romanization system for both languages.</li>' +
+      '<li><strong>Practice out loud with ChatGPT.</strong> The button opens ChatGPT with the phrase ready; it says it, listens to you, and scores you. Paste the chat link back once and the button reopens that chat next time.</li>' +
+      '</ol></section>';
+  }
+
+  function renderScenario(id) {
+    var sc = null;
+    DATA.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
+    if (!sc) return renderMissing();
+    document.title = sc.title + ' · Learn Chinese';
+    main.innerHTML = crumbs([['Scenarios', href('home')], [sc.title, '']]) +
+      '<header class="page-head"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span><div><p class="eyebrow" lang="zh-HK">' + esc(sc.zh) + '</p><h1>' + esc(sc.title) + '</h1><p class="lede">' + esc(sc.blurb) + '</p></div></header>' +
+      noticeBox(sc) +
+      '<nav class="topic-nav" aria-label="Topics">' + sc.topics.map(function (t) { return '<a class="chip" href="#t-' + esc(t.id) + '">' + esc(t.title) + ' <span class="n">' + t.phrases.length + '</span></a>'; }).join('') + '</nav>' +
+      '<div class="row-head" aria-hidden="true"><span>English</span><span><span class="lang-badge">粵</span>Cantonese</span><span><span class="lang-badge">普</span>Mandarin</span></div>' +
+      sc.topics.map(function (t) {
+        return '<section class="topic" id="t-' + esc(t.id) + '"><h2>' + esc(t.title) + '</h2>' + (t.blurb ? '<p class="muted">' + esc(t.blurb) + '</p>' : '') +
+          '<div class="rows">' + t.phrases.map(function (p) { return miniRow(p.id); }).join('') + '</div></section>';
+      }).join('');
+  }
+
+  function renderPhrase(id) {
+    var e = PH[id];
+    if (!e) return renderMissing();
+    var p = e.p, sc = e.sc, t = e.topic, n = t.phrases.length;
+    prefs.last = id;
+    savePrefs();
+    document.title = p.en + ' · ' + sc.title + ' · Learn Chinese';
+    var pos = ORDER.indexOf(id);
+    var prev = pos > 0 ? ORDER[pos - 1] : null, next = pos < ORDER.length - 1 ? ORDER[pos + 1] : null;
+    var answers = REPLIED_BY[id] || [];
+    main.innerHTML = crumbs([['Scenarios', href('home')], [sc.title, href('scenario', sc.id)], [t.title, href('scenario', sc.id) + '#t-' + t.id]]) +
+      noticeBox(sc, true) +
+      '<header class="ph-head"><p class="eyebrow">' + esc(t.title) + ' · ' + (e.i + 1) + ' of ' + n + '</p><h1>' + esc(p.en) + '</h1>' +
+      '<p class="ph-who">' + (p.who === 'them' ? '<span class="who them">You’ll hear this</span>' : '<span class="who you">You say this</span>') + '</p></header>' +
+      '<div class="pair">' + langCard(p, 'yue', sc) + langCard(p, 'cmn', sc) + '</div>' +
+      '<section class="note-card" aria-labelledby="h-note"><h2 id="h-note">How to use it</h2><p>' + esc(p.note) + '</p></section>' +
+      (p.replies.length ? '<section class="replies" aria-labelledby="h-rep"><h2 id="h-rep">Replies you might hear</h2><div class="rows">' + p.replies.map(miniRow).join('') + '</div></section>' : '') +
+      (answers.length ? '<section class="replies" aria-labelledby="h-ans"><h2 id="h-ans">This answers</h2><div class="rows">' + answers.map(miniRow).join('') + '</div></section>' : '') +
+      '<nav class="pager" aria-label="Phrase navigation">' +
+      (prev ? '<a class="btn" data-prev href="' + href('phrase', prev) + '">' + ICONS.arrowL + '<span><small>Previous</small>' + esc(PH[prev].p.en) + '</span></a>' : '<span></span>') +
+      (next ? '<a class="btn" data-next href="' + href('phrase', next) + '"><span><small>Next</small>' + esc(PH[next].p.en) + '</span>' + ICONS.arrowR + '</a>' : '<span></span>') +
+      '</nav>';
+    hydrateChat(main);
+  }
+
+  function renderSettings() {
+    var sampleSyl = { yue: ['nei5', 'hou2'], cmn: ['ni3', 'hao3'] };
+    main.innerHTML = crumbs([['Scenarios', href('home')], ['Romanization', '']]) +
+      '<header class="page-head plain"><div><h1>Romanization and script</h1><p class="lede">Choose which spelling systems appear under each character (up to ' + MAX_SYSTEMS + ' per language) and which characters each language uses. Saved in this browser.</p></div></header>' +
+      '<div class="settings-grid">' + LANGS.map(function (L) {
+        var chosen = prefs.systems[L.id];
+        return '<section class="set-card lang-' + L.id + '" aria-labelledby="s-' + L.id + '"><h2 id="s-' + L.id + '"><span class="lang-badge">' + L.short + '</span>' + L.name + '</h2>' +
+          '<fieldset class="script-set"><legend>Characters</legend>' +
+          '<label class="radio"><input type="radio" name="script-' + L.id + '" value="trad"' + (prefs.script[L.id] === 'trad' ? ' checked' : '') + '> Traditional 繁體' + (L.id === 'yue' ? ' <small>(usual for Cantonese)</small>' : '') + '</label>' +
+          '<label class="radio"><input type="radio" name="script-' + L.id + '" value="simp"' + (prefs.script[L.id] === 'simp' ? ' checked' : '') + '> Simplified 简体' + (L.id === 'cmn' ? ' <small>(usual for Mandarin)</small>' : '') + '</label></fieldset>' +
+          '<fieldset class="sys-set"><legend>Systems <span class="muted">· shown in this order</span></legend>' +
+          R.SYSTEMS[L.id].map(function (s) {
+            var on = chosen.indexOf(s.id) >= 0;
+            return '<label class="sys-opt"><input type="checkbox" data-sys="' + L.id + ':' + s.id + '"' + (on ? ' checked' : '') + '>' +
+              '<span class="sys-main"><span class="sys-name">' + esc(s.name) + (s.top ? ' <span class="tag">Top 3</span>' : '') + '</span>' +
+              '<span class="sys-ex" lang="en">' + (L.id === 'yue' ? '你好 ' : '你好 ') + esc(sampleSyl[L.id].map(function (x) { return conv(L.id, x, s.id); }).join(' ')) + '</span>' +
+              '<span class="sys-note">' + esc(s.note) + '</span></span></label>';
+          }).join('') + '</fieldset>' +
+          '<button type="button" class="btn ghost" data-reset-sys="' + L.id + '">Back to the top 3</button></section>';
+      }).join('') + '</div>' +
+      '<section class="set-card wide" aria-labelledby="s-more"><h2 id="s-more">Display and ChatGPT</h2>' +
+      '<label class="switch"><input type="checkbox" id="tone-colors"' + (prefs.toneColors ? ' checked' : '') + '> Color characters by tone <small class="muted">(tone numbers and marks always show too)</small></label>' +
+      '<fieldset class="param-set"><legend>ChatGPT link format</legend><p class="muted">If ChatGPT opens without your practice prompt filled in, try another format.</p>' +
+      G.PARAMS.map(function (pm) {
+        return '<label class="radio"><input type="radio" name="param" value="' + pm + '"' + (prefs.param === pm ? ' checked' : '') + '> <code>chatgpt.com/?' + pm + '=…</code>' + (pm === 'prompt' ? ' <small>(default)</small>' : pm === 'm' ? ' <small>(used by the Accent app; unverified)</small>' : '') + '</label>';
+      }).join('') + '</fieldset>' +
+      '<div class="saved-chats"><h3>Saved ChatGPT chats</h3><div id="chat-list" class="muted">Loading…</div></div>' +
+      '<div class="voices"><h3>Voices on this device</h3><p id="voice-status" class="muted"></p></div></section>';
+    paintVoices();
+    paintChatList();
+    main.addEventListener('change', onSettingsChange);
+    main.addEventListener('click', onSettingsClick);
+  }
+  function paintVoices() {
+    var el = q('#voice-status');
+    if (!el) return;
+    var y = pickVoice('yue'), c = pickVoice('cmn');
+    el.innerHTML = 'Cantonese: ' + (y ? esc(y.name) : '<strong>none found</strong> (add a Chinese, Hong Kong voice in system speech settings)') + '<br>Mandarin: ' + (c ? esc(c.name) : '<strong>none found</strong>');
+  }
+  if (window.speechSynthesis && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', paintVoices);
+  function paintChatList() {
+    var el = q('#chat-list');
+    if (!el) return;
+    G.listThreads().then(function (list) {
+      if (!list.length) { el.textContent = 'None yet. Use “Practice with ChatGPT”, then paste the chat link back to save it.'; return; }
+      list.sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+      el.className = '';
+      el.innerHTML = '<ul class="chat-list">' + list.map(function (r) {
+        return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.label || r.key) + '</a> <span class="muted">' + esc(r.key) + '</span> <button type="button" class="btn ghost small" data-forget="' + esc(r.key) + '">Forget</button></li>';
+      }).join('') + '</ul><button type="button" class="btn ghost" data-forget-all>Forget all saved chats</button>';
+    });
+  }
+  function onSettingsChange(e) {
+    var t = e.target;
+    if (t.name && t.name.indexOf('script-') === 0) { prefs.script[t.name.slice(7)] = t.value; savePrefs(); toast('Saved.'); }
+    else if (t.name === 'param') { prefs.param = t.value; savePrefs(); toast('ChatGPT links now use ?' + t.value + '='); }
+    else if (t.id === 'tone-colors') { prefs.toneColors = t.checked; savePrefs(); document.documentElement.classList.toggle('no-tone-colors', !t.checked); }
+    else if (t.getAttribute('data-sys')) {
+      var parts = t.getAttribute('data-sys').split(':'), lang = parts[0], sys = parts[1];
+      var list = prefs.systems[lang].slice();
+      if (t.checked) {
+        if (list.length >= MAX_SYSTEMS) { t.checked = false; toast('Up to ' + MAX_SYSTEMS + ' systems per language. Untick one first.'); return; }
+        list.push(sys);
+      } else {
+        if (list.length <= 1) { t.checked = true; toast('Keep at least one system.'); return; }
+        list = list.filter(function (x) { return x !== sys; });
+      }
+      prefs.systems[lang] = list;
+      savePrefs();
+      toast('Saved.');
+    }
+  }
+  function onSettingsClick(e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var rs = t.closest('[data-reset-sys]');
+    if (rs) {
+      var lang = rs.getAttribute('data-reset-sys');
+      prefs.systems[lang] = R.defaults(lang);
+      savePrefs();
+      qa('[data-sys^="' + lang + ':"]').forEach(function (cb) { cb.checked = prefs.systems[lang].indexOf(cb.getAttribute('data-sys').split(':')[1]) >= 0; });
+      toast('Back to the top 3.');
+      return;
+    }
+    var f = t.closest('[data-forget]');
+    if (f) { G.deleteThread(f.getAttribute('data-forget')).then(paintChatList); return; }
+    if (t.closest('[data-forget-all]')) {
+      if (window.confirm('Forget every saved ChatGPT chat link? The chats stay in ChatGPT.')) G.clearThreads().then(paintChatList);
+    }
+  }
+
+  function renderCredits() {
+    main.innerHTML = crumbs([['Scenarios', href('home')], ['Credits', '']]) +
+      '<header class="page-head plain"><div><h1>Credits and licenses</h1><p class="lede">The phrases, notes and dialogues were written for this app. Readings and glosses come from open data, checked at build time.</p></div></header>' +
+      '<div class="prose">' +
+      '<h2>Data</h2><ul>' +
+      '<li><strong>CC-CEDICT</strong>: English glosses in the character sheet. © MDBG, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>. The derived file <code>data/chars.json</code> is shared under the same license.</li>' +
+      '<li><strong>to-jyutping</strong> (BSD-2-Clause) and <strong>pinyin-pro</strong> (MIT): used only at build time to cross-check every authored reading and to list other readings of a character.</li>' +
+      '<li><strong>OpenCC</strong> via <strong>opencc-js</strong> (Apache-2.0 / MIT): Traditional ↔ Simplified conversion at build time.</li>' +
+      '<li>Romanization conversion (Pinyin, Zhuyin, Wade–Giles, Yale, Tongyong, Jyutping, Cantonese Yale, Cantonese Pinyin, Sidney Lau, IPA) is this app’s own code, tested against published tables.</li>' +
+      '<li>Further reading: Unicode Unihan database, words.hk (Cantonese dictionary), Tatoeba and Mozilla Common Voice.</li></ul>' +
+      '<h2>Audio</h2><p>Audio uses your device’s built-in speech voices (for example Sin-Ji for Cantonese and Ting-Ting or Mei-Jia for Mandarin on Apple devices). Quality varies by device.</p>' +
+      '<h2>Hospital phrases</h2><p>The nursing pack is for rapport and low-risk, basic care. Use a qualified medical interpreter for consent, diagnosis, medication changes, discharge teaching and anything where a misunderstanding could cause harm.</p>' +
+      '<h2>Privacy</h2><p>Settings, progress and saved ChatGPT chat links stay in this browser (localStorage and IndexedDB). The server stores nothing and accepts no uploads.</p>' +
+      '<p class="muted">Made by Weng (Weng Fei Fung) · <a href="https://github.com/Siphon880gh/learn-chinese" target="_blank" rel="noopener">Source on GitHub</a></p></div>';
+  }
+
+  function renderSoon() {
+    main.innerHTML = crumbs([['Scenarios', href('home')], ['Coming soon', '']]) +
+      '<header class="page-head plain"><div><h1>Coming soon</h1><p class="lede">Reviews, quick checks, tone drills and the practice diary arrive in the next update. For now, pick a scenario and practice phrases.</p><p><a class="btn primary" href="' + href('home') + '">Back to scenarios</a></p></div></header>';
+  }
+
+  function renderMissing() {
+    main.innerHTML = '<header class="page-head plain"><div><h1>Not found</h1><p class="lede">That phrase or scenario does not exist (it may have been renamed).</p><p><a class="btn primary" href="' + href('home') + '">Back to scenarios</a></p></div></header>';
+  }
+
+  /* Script toggles on the phrase page re-render in place. */
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-script]') : null;
+    if (!b) return;
+    var parts = b.getAttribute('data-script').split(':');
+    prefs.script[parts[0]] = parts[1];
+    savePrefs();
+    var y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+    var again = q('[data-script="' + parts[0] + ':' + parts[1] + '"]');
+    if (again) again.focus();
+  });
+
+  function render() {
+    if (VIEW === 'scenario') renderScenario(ID);
+    else if (VIEW === 'phrase') renderPhrase(ID);
+    else if (VIEW === 'settings') renderSettings();
+    else if (VIEW === 'credits') renderCredits();
+    else if (VIEW === 'home') renderHome();
+    else renderSoon();
+  }
+
+  Promise.all([getJson(main.getAttribute('data-phrases')), getJson(main.getAttribute('data-chars'))]).then(function (res) {
+    DATA = res[0];
+    CHARS = res[1].chars || {};
+    indexData();
+    render();
+    main.setAttribute('data-ready', '1');
+  })['catch'](function (err) {
+    main.innerHTML = '<div class="page-head plain"><div><h1>Could not load the phrases</h1><p class="lede">' + esc(err && err.message) + '. Run <code>npm run build:data</code> and reload.</p></div></div>';
+    main.setAttribute('data-ready', 'error');
+  });
+
+  window.LearnChinese = { speak: speak, openSheet: openSheet, prefs: function () { return prefs; } };
+})();

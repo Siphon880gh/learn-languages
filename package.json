@@ -1,0 +1,18 @@
+{
+  "name": "learn-chinese",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cantonese and Mandarin side by side for family, travel, hospital, and customer service.",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "test": "TZ=America/Los_Angeles node --test tests/*.test.js",
+    "smoke": "node scripts/smoke.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "devDependencies": {
+    "opencc-js": "^1.4.2",
+    "pinyin-pro": "^3.29.5",
+    "playwright": "^1.65.1",
+    "to-jyutping": "^3.1.1"
+  }
+}

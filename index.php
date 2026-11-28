@@ -1,0 +1,121 @@
+<?php
+/**
+ * Learn Chinese — Cantonese and Mandarin side by side.
+ * One entry file, no router, no Composer. PHP 7.4 and 8.x.
+ * From this folder: php -S localhost:8080   then open http://localhost:8080
+ * The page shell is rendered here; assets/app.js draws each view from data/phrases.json in the browser.
+ */
+
+require __DIR__ . '/lib/guard.php';
+lc_guard_request();
+
+const LC_VIEWS = array('home', 'scenario', 'phrase', 'settings', 'credits', 'diary', 'review', 'quiz', 'tones');
+
+function h($value)
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Cache-busting URL for a file next to index.php. */
+function asset($file)
+{
+    $path = __DIR__ . '/' . $file;
+    $v = is_file($path) ? (string) filemtime($path) : '0';
+    return $file . '?v=' . $v;
+}
+
+function lc_param($name)
+{
+    if (!isset($_GET[$name]) || !is_string($_GET[$name])) {
+        return '';
+    }
+    $v = trim($_GET[$name]);
+    return preg_match('/^[a-z0-9.\-]{1,80}$/', $v) ? $v : '';
+}
+
+function lc_load_phrases()
+{
+    $raw = @file_get_contents(__DIR__ . '/data/phrases.json');
+    $data = $raw === false ? null : json_decode($raw, true);
+    return is_array($data) ? $data : array('scenarios' => array());
+}
+
+/** Title for the <title> tag and the noscript fallback. */
+function lc_page_title($view, $id, array $data)
+{
+    $base = 'Learn Chinese: Cantonese and Mandarin side by side';
+    foreach ($data['scenarios'] as $sc) {
+        if ($view === 'scenario' && $sc['id'] === $id) {
+            return $sc['title'] . ' · ' . $base;
+        }
+        if ($view === 'phrase') {
+            foreach ($sc['topics'] as $t) {
+                foreach ($t['phrases'] as $p) {
+                    if ($p['id'] === $id) {
+                        return $p['en'] . ' · ' . $sc['title'] . ' · Learn Chinese';
+                    }
+                }
+            }
+        }
+    }
+    $names = array('settings' => 'Romanization and script', 'credits' => 'Data credits', 'diary' => 'Diary', 'review' => 'Review', 'quiz' => 'Quick check', 'tones' => 'Tones');
+    return isset($names[$view]) ? $names[$view] . ' · ' . $base : $base;
+}
+
+$view = lc_param('view');
+if (!in_array($view, LC_VIEWS, true)) {
+    $view = 'home';
+}
+$id = lc_param('id');
+$data = lc_load_phrases();
+$title = lc_page_title($view, $id, $data);
+$count = 0;
+foreach ($data['scenarios'] as $sc) {
+    foreach ($sc['topics'] as $t) {
+        $count += count($t['phrases']);
+    }
+}
+
+header('Content-Type: text/html; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: same-origin');
+?><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><?php echo h($title); ?></title>
+<meta name="description" content="Learn Cantonese and Mandarin side by side for family gatherings, travel, hospital care and customer service, with Jyutping, Yale, Pinyin, Zhuyin, Wade-Giles and more.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b03a2e'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='PingFang SC,sans-serif'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="<?php echo h(asset('assets/app.css')); ?>">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.php" aria-label="Learn Chinese home"><span class="brand-mark" aria-hidden="true">中</span><span class="brand-text">Learn Chinese<small>粵 · 普</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.php"<?php echo $view === 'home' ? ' aria-current="page"' : ''; ?>>Scenarios</a>
+      <a href="index.php?view=settings"<?php echo $view === 'settings' ? ' aria-current="page"' : ''; ?>>Romanization</a>
+      <a href="index.php?view=credits"<?php echo $view === 'credits' ? ' aria-current="page"' : ''; ?>>Credits</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="app" tabindex="-1" data-view="<?php echo h($view); ?>" data-id="<?php echo h($id); ?>"
+  data-phrases="<?php echo h(asset('data/phrases.json')); ?>" data-chars="<?php echo h(asset('data/chars.json')); ?>">
+  <noscript>
+    <h1>Learn Chinese</h1>
+    <p>This app needs JavaScript to draw the phrases, romanizations and audio. It has <?php echo (int) $count; ?> phrases across family, travel, hospital and customer service.</p>
+  </noscript>
+  <p class="loading" data-loading>Loading phrases…</p>
+</main>
+<footer class="foot">
+  <p>By Weng (Weng Fei Fung). Progress, settings and saved ChatGPT chats stay in this browser. Dictionary data: CC-CEDICT (CC BY-SA 4.0), to-jyutping, pinyin-pro. <a href="index.php?view=credits">Credits and licenses</a>.</p>
+</footer>
+<div id="sheet-root"></div>
+<script src="<?php echo h(asset('assets/romanize.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/chatgpt.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/app.js')); ?>"></script>
+</body>
+</html>

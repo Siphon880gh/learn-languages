@@ -1,0 +1,132 @@
+/**
+ * Phrase-pack parser shared by scripts/build-data.mjs and the tests.
+ * Format (content/*.txt):
+ *   # scenario: <id>        then key: value lines (title, zh, blurb, notice, order)
+ *   ## topic: <id>          then title, blurb
+ *   > phrase: <id>          then en, yue, cmn, note, who (you|them), replies (comma list)
+ *   @ dialogue: <id>        then title, then lines "- you: <English>" / "- them: <English>" followed by "  yue: ..." "  cmn: ..."
+ * Language lines: "<chars> | <syllables>" or "<chars> / <other script> | <syllables>".
+ * yue is written in Traditional (the optional second form is Simplified); cmn in Simplified (second form is Traditional).
+ */
+'use strict';
+
+var HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u{20000}-\u{2ffff}]/u;
+
+function isHan(ch) { return HAN.test(ch); }
+
+function parseLangLine(value) {
+  var bar = value.lastIndexOf('|');
+  if (bar < 0) return { error: 'missing "|" between characters and syllables' };
+  var text = value.slice(0, bar).trim();
+  var rom = value.slice(bar + 1).trim().split(/\s+/).filter(Boolean);
+  var alt = null;
+  var slash = text.indexOf(' / ');
+  if (slash >= 0) { alt = text.slice(slash + 3).trim(); text = text.slice(0, slash).trim(); }
+  return { text: text, alt: alt, rom: rom };
+}
+
+/** Split text into tokens, giving each Han character the next syllable. Returns { tokens, error }. */
+function align(text, rom) {
+  var chars = Array.from(text);
+  var tokens = [], i = 0;
+  chars.forEach(function (ch) {
+    if (isHan(ch)) { tokens.push({ c: ch, r: rom[i] }); i++; }
+    else tokens.push({ p: ch });
+  });
+  var han = tokens.filter(function (t) { return t.c; }).length;
+  if (han !== rom.length) return { tokens: tokens, error: han + ' characters but ' + rom.length + ' syllables' };
+  return { tokens: tokens, error: null };
+}
+
+function parse(source, fileName) {
+  var lines = source.split(/\r?\n/);
+  var scenarios = [], errors = [];
+  var sc = null, topic = null, item = null, dline = null;
+  function err(n, msg) { errors.push((fileName || 'content') + ':' + (n + 1) + ': ' + msg); }
+  lines.forEach(function (raw, n) {
+    var line = raw.replace(/\s+$/, '');
+    if (!line.trim() || /^\s*\/\//.test(line)) return;
+    var m;
+    if ((m = /^# scenario:\s*(\S+)/.exec(line))) {
+      sc = { id: m[1], title: '', zh: '', blurb: '', notice: '', order: scenarios.length + 1, topics: [] };
+      scenarios.push(sc); topic = null; item = null; dline = null; return;
+    }
+    if ((m = /^## topic:\s*(\S+)/.exec(line))) {
+      if (!sc) return err(n, 'topic before scenario');
+      topic = { id: m[1], title: '', blurb: '', phrases: [], dialogues: [] };
+      sc.topics.push(topic); item = null; dline = null; return;
+    }
+    if ((m = /^> phrase:\s*(\S+)/.exec(line))) {
+      if (!topic) return err(n, 'phrase before topic');
+      item = { kind: 'phrase', id: m[1], line: n + 1, en: '', note: '', who: 'you', replies: [], yue: null, cmn: null };
+      topic.phrases.push(item); dline = null; return;
+    }
+    if ((m = /^@ dialogue:\s*(\S+)/.exec(line))) {
+      if (!topic) return err(n, 'dialogue before topic');
+      item = { kind: 'dialogue', id: m[1], line: n + 1, title: '', lines: [] };
+      topic.dialogues.push(item); dline = null; return;
+    }
+    if ((m = /^- (you|them):\s*(.+)$/.exec(line))) {
+      if (!item || item.kind !== 'dialogue') return err(n, 'dialogue line outside a dialogue');
+      dline = { who: m[1], en: m[2].trim(), yue: null, cmn: null, line: n + 1 };
+      item.lines.push(dline); return;
+    }
+    if ((m = /^\s*([a-z-]+):\s*(.*)$/.exec(line))) {
+      var key = m[1], val = m[2].trim();
+      var target = dline && /^\s/.test(line) ? dline : (item || topic || sc);
+      if (!target) return err(n, 'key outside any block');
+      if (key === 'yue' || key === 'cmn') {
+        var L = parseLangLine(val);
+        if (L.error) return err(n, L.error);
+        var a = align(L.text, L.rom);
+        if (a.error) err(n, key + ': ' + a.error);
+        target[key] = { text: L.text, alt: L.alt, rom: L.rom, tokens: a.tokens };
+        return;
+      }
+      if (key === 'replies') { target.replies = val.split(',').map(function (s) { return s.trim(); }).filter(Boolean); return; }
+      if (key === 'order') { target.order = +val; return; }
+      target[key] = val;
+      return;
+    }
+    err(n, 'unrecognised line: ' + line);
+  });
+  return { scenarios: scenarios, errors: errors };
+}
+
+/** Structural checks across every scenario. Returns a list of error strings. */
+function validate(scenarios, R) {
+  var errors = [];
+  var ids = {};
+  scenarios.forEach(function (sc) {
+    if (!sc.title) errors.push(sc.id + ': scenario has no title');
+    sc.topics.forEach(function (t) {
+      if (!t.title) errors.push(sc.id + '/' + t.id + ': topic has no title');
+      t.phrases.forEach(function (p) {
+        var key = sc.id + '/' + p.id;
+        if (ids[key]) errors.push(key + ': duplicate phrase id');
+        ids[key] = true;
+        if (!p.en) errors.push(key + ': missing en');
+        ['yue', 'cmn'].forEach(function (lang) {
+          if (!p[lang]) { errors.push(key + ': missing ' + lang); return; }
+          p[lang].rom.forEach(function (s) { if (R && !R.parse(lang, s)) errors.push(key + ': invalid ' + lang + ' syllable "' + s + '"'); });
+        });
+      });
+      t.dialogues.forEach(function (d) {
+        d.lines.forEach(function (l) {
+          ['yue', 'cmn'].forEach(function (lang) {
+            if (!l[lang]) { errors.push(sc.id + '/' + d.id + ' line ' + l.line + ': missing ' + lang); return; }
+            l[lang].rom.forEach(function (s) { if (R && !R.parse(lang, s)) errors.push(sc.id + '/' + d.id + ': invalid ' + lang + ' syllable "' + s + '"'); });
+          });
+        });
+      });
+    });
+    sc.topics.forEach(function (t) {
+      t.phrases.forEach(function (p) {
+        p.replies.forEach(function (r) { if (!ids[sc.id + '/' + r]) errors.push(sc.id + '/' + p.id + ': reply "' + r + '" not found'); });
+      });
+    });
+  });
+  return errors;
+}
+
+module.exports = { parse: parse, validate: validate, align: align, isHan: isHan, parseLangLine: parseLangLine };

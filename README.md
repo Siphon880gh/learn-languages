@@ -1,0 +1,86 @@
+By Weng (Weng Fei Fung)
+![Last Commit](https://img.shields.io/github/last-commit/Siphon880gh/learn-chinese/main)
+<a target="_blank" href="https://github.com/Siphon880gh" rel="nofollow"><img src="https://img.shields.io/badge/GitHub--blue?style=social&logo=GitHub" alt="Github" data-canonical-src="https://img.shields.io/badge/GitHub--blue?style=social&logo=GitHub" style="max-width:8.5ch;"></a>
+<a target="_blank" href="https://www.linkedin.com/in/weng-fung/" rel="nofollow"><img src="https://img.shields.io/badge/LinkedIn-blue?style=flat&logo=linkedin&labelColor=blue" alt="Linked-In" data-canonical-src="https://img.shields.io/badge/LinkedIn-blue?style=flat&amp;logo=linkedin&amp;labelColor=blue" style="max-width:10ch;"></a>
+<a target="_blank" href="https://www.youtube.com/@WengTeachesCode/" rel="nofollow"><img src="https://img.shields.io/badge/Youtube-red?style=flat&logo=youtube&labelColor=red" alt="Youtube" data-canonical-src="https://img.shields.io/badge/Youtube-red?style=flat&amp;logo=youtube&amp;labelColor=red" style="max-width:10ch;"></a>
+
+# Learn Chinese: Cantonese and Mandarin, side by side
+
+Practical phrases for four real situations (family gatherings, travel, nursing and hospital care, customer service), each shown in Cantonese and Mandarin together. Every phrase has characters, the three most useful romanizations for each language, device audio at normal and slow speed, and a ChatGPT coach that says the phrase, listens to you and scores you.
+
+![Phrase page: Cantonese and Mandarin side by side](docs/screenshots/phrase-desktop.png)
+
+## What's inside
+
+- **211 phrases in 4 scenarios, 21 topics.** Family and holidays (59), Travel (65), Nursing and hospital (45), Customer service (42). Each phrase has a usage or politeness note, and many link to the replies you are likely to hear back ("You'll hear" phrases).
+- **Both languages, equal weight.** Cantonese is shown in Traditional characters and Mandarin in Simplified by default. Each card has its own 繁 / 简 switch, and the other script is always shown underneath.
+- **The top three romanizations per language**, under every character:
+  - Mandarin: Pinyin, Zhuyin (Bopomofo), Wade–Giles
+  - Cantonese: Jyutping, Yale, Cantonese Pinyin (教院式)
+  - More in the Romanization page: Pinyin with tone numbers, Mandarin Yale, Tongyong, IPA; Cantonese Yale with numbers, Sidney Lau, IPA. Pick up to four per language.
+- **Tap any character** for a Pleco-style sheet: Traditional and Simplified forms, an English gloss, the reading in both languages, a drawn tone contour, the reading in every system, other readings, Listen / Slow, and "Practice with ChatGPT".
+- **ChatGPT practice with saved chats** (same pattern as the Accent app). The button opens ChatGPT with a ready-made prompt asking it to say the phrase or character, have you say it, and score your initials, finals and tones. Paste the chat link back once and the button becomes "Continue in ChatGPT" for that phrase or character. The chevron starts a new chat or forgets the saved one. Links are kept in this browser (IndexedDB).
+- **Hospital pack safety.** It opens with "I'll get an interpreter for you" and shows a basic-care-only notice on every page.
+- **Tone colors** are always paired with tone marks or numbers, never color alone. Light and dark themes, 44px touch targets, keyboard support (← → between phrases, Esc closes the sheet), reduced motion respected.
+
+| Home | Character sheet | Phone |
+| --- | --- | --- |
+| ![Home](docs/screenshots/home-desktop.png) | ![Character sheet](docs/screenshots/character-sheet.png) | ![Phone](docs/screenshots/phrase-phone.png) |
+
+| Hospital scenario | iPad | Dark |
+| --- | --- | --- |
+| ![Hospital](docs/screenshots/scenario-hospital.png) | ![iPad](docs/screenshots/phrase-ipad.png) | ![Dark](docs/screenshots/phrase-dark.png) |
+
+## Run it
+
+Any PHP 7.4 or 8.x. No Composer, no build step for the app itself, no database.
+
+```bash
+cd learn-chinese
+php -S localhost:8080
+# open http://localhost:8080
+```
+
+With MAMP (document root at `~/dev/web`): http://localhost:8888/weng/app/learn-chinese/
+
+**Deploy:** upload the folder (no `node_modules` needed) to any PHP host, for example `wengindustries.com/app/learn-chinese/`. Pages are `index.php?view=...` query strings, so no rewrite rules are needed.
+
+## Security: no uploads
+
+The app takes no uploads or form posts, and refuses them anyway to block "upload a PHP file and run it" attacks:
+
+- `.user.ini` (PHP-FPM / CGI hosts): `file_uploads = Off`, `upload_max_filesize = 1K`, `post_max_size = 64K`, `max_file_uploads = 0`.
+- `.htaccess` (Apache): the same settings inside `<IfModule mod_php7.c>` / `<IfModule mod_php.c>`, plus `LimitRequestBody 65536`. No rewrite rules.
+- `lib/guard.php`, run first by `index.php`: any request with files, a multipart body or more than 64 KB gets **413**; any other non-GET/HEAD request gets **405**.
+- `tests/guard.test.js` checks the guard on every installed PHP version, including a live `php -S` server receiving a multipart `shell.php` upload.
+
+## Develop
+
+```bash
+npm install                 # build-time tools only (opencc-js, pinyin-pro, to-jyutping, playwright)
+npx playwright install chromium-headless-shell
+npm run build:data          # content/*.txt -> data/phrases.json + data/chars.json
+npm test                    # romanization, content, ChatGPT helpers, upload guard (PHP 7.4 + 8.x)
+npm run smoke               # headless browser walk-through; add -- --shots to refresh docs/screenshots
+npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smoke on 7.4 and 8.x
+```
+
+- Phrases are written in `content/*.txt` (format described at the top of `scripts/content.js`). The build checks every syllable, the character/syllable count, Traditional/Simplified alignment, and cross-checks each reading against to-jyutping and pinyin-pro.
+- `scripts/fetch-cedict.sh` downloads CC-CEDICT into `.tmp/` for the English glosses.
+- Romanization conversion lives in `assets/romanize.js` with golden-value tests in `tests/romanize.test.js`.
+- Plan and milestones: [docs/PLAN.md](docs/PLAN.md). Loop prompts: [docs/prompts/](docs/prompts/).
+
+**Verified (Nov 28, 2026):** `php -l` clean on PHP 7.4.33, 8.1.13, 8.2.0 and 8.4.14; the guard tests pass on 7.4.33, 8.1.13, 8.2.0 and 8.4.14; the browser smoke (all 211 phrase pages, no console errors) passes on 7.4.33 and 8.4.14.
+
+### The ChatGPT link parameter
+
+`assets/chatgpt.js` builds every link with one helper, `chatgptUrl(prompt)`, using `https://chatgpt.com/?prompt=...`. ChatGPT also prefills from `?q=` on many builds. The Accent app uses `?m=`, which has **not** been verified to prefill. If ChatGPT stops filling in the prompt, switch the format on the Romanization page (Display and ChatGPT) or change `DEFAULT_PARAM` in `assets/chatgpt.js`.
+
+## Data credits and licenses
+
+- **CC-CEDICT** (© MDBG, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)): English glosses. `data/chars.json` is derived from it and shared under the same license.
+- **to-jyutping** (BSD-2-Clause) and **pinyin-pro** (MIT): build-time reading cross-checks and alternate readings.
+- **OpenCC** via **opencc-js** (Apache-2.0 / MIT): build-time Traditional ↔ Simplified conversion.
+- Reference: Unicode Unihan, words.hk, Tatoeba, Mozilla Common Voice.
+- Phrases, notes and the romanization converters are original to this project.
+- Audio uses your device's built-in voices (for example Sin-Ji for Cantonese and Ting-Ting or Mei-Jia for Mandarin on Apple devices).

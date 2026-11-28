@@ -130,6 +130,12 @@ async function run() {
   await page.locator('[data-sys="cmn:pinyinNum"]').check();
   await page.goto(base + 'index.php?view=phrase&id=family.speak-slowly'); await ready(page);
   check(await page.locator('.lang-cmn .legend .lgd').count() === 4, 'a 4th Mandarin system appears after choosing it');
+  await page.goto(base + 'index.php?view=settings'); await ready(page);
+  check(await page.locator('.compare').count() === 2, 'Romanization page compares every system for both languages');
+  await page.goto(base + 'index.php?view=tones'); await ready(page);
+  check(await page.locator('.lang-cmn .tone-card').count() === 5 && await page.locator('.lang-yue .tone-card').count() === 6, 'tone guide shows 5 Mandarin and 6 Cantonese tones');
+  check(await page.locator('.tone-card .tone-svg').count() === 11, 'every tone card draws its contour');
+  if (shots) await page.screenshot({ path: path.join(shotDir, 'tones.png'), fullPage: true });
   await page.goto(base + 'index.php?view=credits'); await ready(page);
   check(/CC-CEDICT/.test(await page.locator('#app').textContent()), 'credits name CC-CEDICT');
   await page.goto(base + 'index.php?view=phrase&id=nope'); await ready(page);

@@ -1,0 +1,304 @@
+# scenario: hospital
+title: Nursing & hospital
+zh: 護理 · 醫院
+blurb: Build rapport and handle basic care with Cantonese- and Mandarin-speaking patients and their families.
+notice: For low-risk, basic care only. Use a qualified medical interpreter for consent, diagnosis, medication changes, discharge teaching and anything where a misunderstanding could cause harm. Follow your facility's interpreter policy.
+order: 3
+
+## topic: first
+title: First words: language and interpreter
+blurb: Learn these before anything else. Find out which language the patient prefers, and offer an interpreter.
+
+> phrase: get-interpreter
+en: I'll get an interpreter for you.
+yue: 我去幫你搵傳譯員。 | ngo5 heoi3 bong1 nei5 wan2 cyun4 jik6 jyun4
+cmn: 我去给您找翻译。 / 我去給您找翻譯。 | wo3 qu4 gei3 nin2 zhao3 fan1 yi4
+note: The most important phrase in this pack. Say it whenever the conversation goes beyond basic care.
+
+> phrase: cantonese-or-mandarin
+en: Do you speak Cantonese or Mandarin?
+yue: 你講廣東話定普通話呀？ | nei5 gong2 gwong2 dung1 waa2 ding6 pou2 tung1 waa2 aa3
+cmn: 您说广东话还是普通话？ / 您說廣東話還是普通話？ | nin2 shuo1 guang3 dong1 hua4 hai2 shi4 pu3 tong1 hua4
+note: Many older patients from Guangdong or Hong Kong prefer Cantonese; others speak Mandarin, Taishanese or another variety.
+replies: speak-cantonese, speak-mandarin
+
+> phrase: speak-cantonese
+who: them
+en: I speak Cantonese.
+yue: 我講廣東話。 | ngo5 gong2 gwong2 dung1 waa2
+cmn: 我说广东话。 / 我說廣東話。 | wo3 shuo1 guang3 dong1 hua4
+note: Ask for a Cantonese interpreter specifically; a Mandarin interpreter may not be understood.
+
+> phrase: speak-mandarin
+who: them
+en: I speak Mandarin.
+yue: 我講普通話。 | ngo5 gong2 pou2 tung1 waa2
+cmn: 我说普通话。 / 我說普通話。 | wo3 shuo1 pu3 tong1 hua4
+note: In Taiwan it's often called 國語 (guóyǔ); same language.
+
+> phrase: phone-interpreter
+en: We'll use a phone interpreter now.
+yue: 我哋而家用電話傳譯。 | ngo5 dei6 ji4 gaa1 jung6 din6 waa2 cyun4 jik6
+cmn: 我们现在用电话翻译。 / 我們現在用電話翻譯。 | wo3 men5 xian4 zai4 yong4 dian4 hua4 fan1 yi4
+note: Prepares the patient for a speakerphone or video interpreter.
+
+> phrase: im-your-nurse
+en: Hello, I'm your nurse.
+yue: 你好，我係你嘅護士。 | nei5 hou2 ngo5 hai6 nei5 ge3 wu6 si6
+cmn: 您好，我是您的护士。 / 您好，我是您的護士。 | nin2 hao3 wo3 shi4 nin2 de5 hu4 shi5
+note: Use 您 in Mandarin with patients and families.
+
+> phrase: my-name-is
+en: My name is Weng.
+yue: 我叫 Weng。 | ngo5 giu3
+cmn: 我叫 Weng。 | wo3 jiao4
+note: Say your name the way you like to be called; most patients will remember it.
+
+> phrase: your-name
+en: What is your name?
+yue: 你叫乜嘢名呀？ | nei5 giu3 mat1 je5 meng2 aa3
+cmn: 您叫什么名字？ / 您叫什麼名字？ | nin2 jiao4 shen2 me5 ming2 zi5
+note: Part of patient identification. Always confirm against the wristband.
+
+> phrase: date-of-birth
+en: What is your date of birth?
+yue: 你幾時出世㗎？ | nei5 gei2 si4 ceot1 sai3 gaa3
+cmn: 您的出生日期是什么？ / 您的出生日期是什麼？ | nin2 de5 chu1 sheng1 ri4 qi1 shi4 shen2 me5
+note: Cantonese asks "when were you born?" Expect year, month, day in that order.
+
+> phrase: be-right-back
+en: I'll be right back.
+yue: 我好快返嚟。 | ngo5 hou2 faai3 faan1 lei4
+cmn: 我马上回来。 / 我馬上回來。 | wo3 ma3 shang4 hui2 lai2
+note: Reassures patients that you haven't forgotten them.
+
+## topic: pain
+title: Pain and how they feel
+blurb: Location, intensity and the 0–10 scale. Point and use gestures together with the words.
+
+> phrase: in-pain
+en: Are you in pain?
+yue: 你有冇痛呀？ | nei5 jau5 mou5 tung3 aa3
+cmn: 您疼吗？ / 您疼嗎？ | nin2 teng2 ma5
+note: Mandarin speakers say 疼 or 痛; both are understood.
+replies: hurts-little, hurts-lot, no-pain
+
+> phrase: where-hurt
+en: Where does it hurt?
+yue: 邊度痛呀？ | bin1 dou6 tung3 aa3
+cmn: 哪里疼？ / 哪裡疼？ | na3 li3 teng2
+note: Follow with "please point to it".
+
+> phrase: point-to-it
+en: Please point to where it hurts.
+yue: 唔該指畀我睇邊度痛。 | m4 goi1 zi2 bei2 ngo5 tai2 bin1 dou6 tung3
+cmn: 请指给我看哪里疼。 / 請指給我看哪裡疼。 | qing3 zhi3 gei3 wo3 kan4 na3 li3 teng2
+note: Pointing avoids body-part vocabulary entirely.
+
+> phrase: hurt-here
+en: Does it hurt here?
+yue: 呢度痛唔痛呀？ | ni1 dou6 tung3 m4 tung3 aa3
+cmn: 这里疼吗？ / 這裡疼嗎？ | zhe4 li3 teng2 ma5
+note: Touch gently or point while you ask.
+
+> phrase: pain-scale
+en: From zero to ten, ten being the worst pain, how bad is it?
+yue: 由零到十，十係最痛，你有幾痛？ | jau4 ling4 dou3 sap6 sap6 hai6 zeoi3 tung3 nei5 jau5 gei2 tung3
+cmn: 从零到十，十是最疼，您有多疼？ / 從零到十，十是最疼，您有多疼？ | cong2 ling2 dao4 shi2 shi2 shi4 zui4 teng2 nin2 you3 duo1 teng2
+note: Show a printed 0–10 scale or faces scale at the same time if you have one.
+
+> phrase: hurts-little
+who: them
+en: It hurts a little.
+yue: 有少少痛。 | jau5 siu2 siu2 tung3
+cmn: 有点疼。 / 有點疼。 | you3 dian3 teng2
+note: Patients often understate pain; ask for a number as well.
+
+> phrase: hurts-lot
+who: them
+en: It hurts a lot.
+yue: 好痛呀。 | hou2 tung3 aa3
+cmn: 很疼。 | hen3 teng2
+note: Follow up with location and the 0–10 scale.
+
+> phrase: no-pain
+who: them
+en: It doesn't hurt.
+yue: 唔痛。 | m4 tung3
+cmn: 不疼。 | bu4 teng2
+note: 唔 / 不 simply negate the verb.
+
+> phrase: feel-dizzy
+who: them
+en: I feel dizzy.
+yue: 我覺得頭暈。 | ngo5 gok3 dak1 tau4 wan4
+cmn: 我觉得头晕。 / 我覺得頭暈。 | wo3 jue2 de5 tou2 yun1
+note: A fall-risk cue. Help them sit or lie down and tell the team.
+
+> phrase: feel-nauseous
+who: them
+en: I feel like vomiting.
+yue: 我想嘔。 | ngo5 soeng2 au2
+cmn: 我想吐。 | wo3 xiang3 tu4
+note: Have an emesis bag ready.
+
+> phrase: hard-to-breathe
+who: them
+en: It's hard to breathe.
+yue: 我好難唞氣。 | ngo5 hou2 naan4 tau2 hei3
+cmn: 我呼吸困难。 / 我呼吸困難。 | wo3 hu1 xi1 kun4 nan2
+note: Urgent. Escalate according to your unit's protocol.
+
+> phrase: want-pain-medicine
+en: Would you like pain medicine?
+yue: 你想唔想食止痛藥？ | nei5 soeng2 m4 soeng2 sik6 zi2 tung3 joek6
+cmn: 您需要止疼药吗？ / 您需要止疼藥嗎？ | nin2 xu1 yao4 zhi3 teng2 yao4 ma5
+note: Cantonese says 食 ("eat") medicine. Use an interpreter for medication teaching and changes.
+
+## topic: instructions
+title: Simple instructions
+blurb: Short commands for routine care. Pair each with a gesture or demonstration.
+
+> phrase: sit-up
+en: Please sit up.
+yue: 唔該坐起身。 | m4 goi1 co5 hei2 san1
+cmn: 请坐起来。 / 請坐起來。 | qing3 zuo4 qi3 lai5
+note: Offer a hand or raise the head of the bed.
+
+> phrase: lie-down
+en: Please lie down.
+yue: 唔該瞓低。 | m4 goi1 fan3 dai1
+cmn: 请躺下。 / 請躺下。 | qing3 tang3 xia4
+note: 瞓 is the everyday Cantonese verb for lying down or sleeping.
+
+> phrase: turn-side
+en: Please turn onto your side.
+yue: 唔該轉側身。 | m4 goi1 zyun3 zak1 san1
+cmn: 请侧过身来。 / 請側過身來。 | qing3 ce4 guo4 shen1 lai5
+note: For repositioning, skin checks or injections.
+
+> phrase: deep-breath
+en: Take a deep breath.
+yue: 深呼吸。 | sam1 fu1 kap1
+cmn: 深呼吸。 | shen1 hu1 xi1
+note: Same characters, very different sounds. Good pair to compare side by side.
+
+> phrase: open-mouth
+en: Please open your mouth.
+yue: 唔該擘大個口。 | m4 goi1 maak3 daai6 go3 hau2
+cmn: 请张开嘴。 / 請張開嘴。 | qing3 zhang1 kai1 zui3
+note: 擘大 is colloquial Cantonese for "open wide".
+
+> phrase: dont-move
+en: Please don't move.
+yue: 唔好郁。 | m4 hou2 juk1
+cmn: 请不要动。 / 請不要動。 | qing3 bu2 yao4 dong4
+note: Say it calmly before a needle or a scan. Add 一陣就得 (jat1 zan6 zau6 dak1, "it'll be quick").
+
+> phrase: take-blood
+en: I need to take a blood sample.
+yue: 我要同你抽血。 | ngo5 jiu3 tung4 nei5 cau1 hyut3
+cmn: 我要给您抽血。 / 我要給您抽血。 | wo3 yao4 gei3 nin2 chou1 xie3
+note: Statement of intent before a procedure. Mandarin 血 is xiě in speech, xuè in formal words.
+
+> phrase: check-bp
+en: I'm going to check your blood pressure.
+yue: 我同你量吓血壓。 | ngo5 tung4 nei5 loeng4 haa5 hyut3 aat3
+cmn: 我给您量一下血压。 / 我給您量一下血壓。 | wo3 gei3 nin2 liang2 yi2 xia4 xue4 ya1
+note: Swap in 體溫 (tai2 wan1) / 体温 (tǐwēn) for temperature.
+
+> phrase: call-button
+en: If you need anything, press this button.
+yue: 有乜嘢需要就撳呢個掣。 | jau5 mat1 je5 seoi1 jiu3 zau6 gam6 ni1 go3 zai3
+cmn: 有需要请按这个按钮。 / 有需要請按這個按鈕。 | you3 xu1 yao4 qing3 an4 zhe4 ge5 an4 niu3
+note: Put the call bell in their hand and let them try it while you watch.
+
+> phrase: dont-get-up
+en: Please don't get out of bed by yourself.
+yue: 唔好自己落床。 | m4 hou2 zi6 gei2 lok6 cong4
+cmn: 请不要自己下床。 / 請不要自己下床。 | qing3 bu2 yao4 zi4 ji3 xia4 chuang2
+note: Fall prevention. Follow with the call-button phrase.
+
+> phrase: nothing-to-eat
+en: Nothing to eat or drink after midnight.
+yue: 半夜十二點之後唔好食嘢飲嘢。 | bun3 je6 sap6 ji6 dim2 zi1 hau6 m4 hou2 sik6 je5 jam2 je5
+cmn: 半夜十二点以后不要吃东西、喝水。 / 半夜十二點以後不要吃東西、喝水。 | ban4 ye4 shi2 er4 dian3 yi3 hou4 bu2 yao4 chi1 dong1 xi5 he1 shui3
+note: Before procedures. Confirm understanding with an interpreter; NPO mistakes can cancel surgery.
+
+## topic: comfort
+title: Comfort and everyday needs
+blurb: Check on comfort, food, the bathroom and family, and reassure.
+
+> phrase: hungry
+en: Are you hungry?
+yue: 你肚唔肚餓呀？ | nei5 tou5 m4 tou5 ngo6 aa3
+cmn: 您饿吗？ / 您餓嗎？ | nin2 e4 ma5
+note: Cantonese says "is your stomach hungry" (肚餓).
+
+> phrase: thirsty
+en: Are you thirsty? Would you like some water?
+yue: 你口唔口渴呀？要唔要飲水？ | nei5 hau2 m4 hau2 hot3 aa3 jiu3 m4 jiu3 jam2 seoi2
+cmn: 您渴吗？要不要喝水？ / 您渴嗎？要不要喝水？ | nin2 ke3 ma5 yao4 bu5 yao4 he1 shui3
+note: Many older Chinese patients prefer warm water (暖水 nyun5 seoi2 / 温水 wēnshuǐ) to cold.
+
+> phrase: cold
+en: Are you cold? Do you want a blanket?
+yue: 你凍唔凍呀？要唔要張被？ | nei5 dung3 m4 dung3 aa3 jiu3 m4 jiu3 zoeng1 pei5
+cmn: 您冷吗？要不要毯子？ / 您冷嗎？要不要毯子？ | nin2 leng3 ma5 yao4 bu5 yao4 tan3 zi5
+note: Cantonese 凍 = cold (to the touch and weather).
+
+> phrase: toilet
+en: Do you need to use the toilet?
+yue: 你使唔使去廁所呀？ | nei5 sai2 m4 sai2 heoi3 ci3 so2 aa3
+cmn: 您要上厕所吗？ / 您要上廁所嗎？ | nin2 yao4 shang4 ce4 suo3 ma5
+note: Offer help walking or a bedpan/urinal if they're not allowed up.
+
+> phrase: need-toilet
+who: them
+en: I need to go to the toilet.
+yue: 我想去廁所。 | ngo5 soeng2 heoi3 ci3 so2
+cmn: 我想上厕所。 / 我想上廁所。 | wo3 xiang3 shang4 ce4 suo3
+note: Respond quickly; delays are a common cause of falls.
+
+> phrase: call-family
+en: Would you like me to call your family?
+yue: 使唔使我幫你打電話畀你屋企人？ | sai2 m4 sai2 ngo5 bong1 nei5 daa2 din6 waa2 bei2 nei5 uk1 kei2 jan4
+cmn: 要我帮您给家人打电话吗？ / 要我幫您給家人打電話嗎？ | yao4 wo3 bang1 nin2 gei3 jia1 ren2 da3 dian4 hua4 ma5
+note: Family often handles communication for elders; still speak to the patient directly.
+
+> phrase: family-coming
+who: them
+en: My son is coming this afternoon.
+yue: 我個仔今日晏晝嚟。 | ngo5 go3 zai2 gam1 jat6 aan3 zau3 lei4
+cmn: 我儿子今天下午来。 / 我兒子今天下午來。 | wo3 er2 zi5 jin1 tian1 xia4 wu3 lai2
+note: Daughter: 個女 (go3 neoi2) / 女儿 (nǚ'ér).
+
+> phrase: doing-well
+en: You're doing very well.
+yue: 你做得好好。 | nei5 zou6 dak1 hou2 hou2
+cmn: 您做得很好。 | nin2 zuo4 de5 hen3 hao3
+note: Encouragement after walking, exercises or a hard procedure.
+
+> phrase: dont-worry
+en: Don't worry, the doctor will come soon.
+yue: 唔使擔心，醫生好快嚟。 | m4 sai2 daam1 sam1 ji1 sang1 hou2 faai3 lei4
+cmn: 别担心，医生马上就来。 / 別擔心，醫生馬上就來。 | bie2 dan1 xin1 yi1 sheng1 ma3 shang4 jiu4 lai2
+note: Only promise what's true; "soon" is safer than a specific time.
+
+> phrase: rest-well
+en: Get some good rest.
+yue: 好好休息吓。 | hou2 hou2 jau1 sik1 haa5
+cmn: 好好休息。 | hao3 hao3 xiu1 xi5
+note: A warm way to end a visit to the bedside.
+
+> phrase: feel-better
+en: Are you feeling better today?
+yue: 你今日好啲未呀？ | nei5 gam1 jat6 hou2 di1 mei6 aa3
+cmn: 您今天好点了吗？ / 您今天好點了嗎？ | nin2 jin1 tian1 hao3 dian3 le5 ma5
+note: A natural opener on morning rounds.
+
+> phrase: glasses-hearing
+en: Do you wear glasses or a hearing aid?
+yue: 你有冇戴眼鏡或者助聽器？ | nei5 jau5 mou5 daai3 ngaan5 geng2 waak6 ze2 zo6 ting3 hei3
+cmn: 您戴眼镜或者助听器吗？ / 您戴眼鏡或者助聽器嗎？ | nin2 dai4 yan3 jing4 huo4 zhe3 zhu4 ting1 qi4 ma5
+note: Communication works much better once these are on. Mandarin 镜 is often light: yǎnjing.

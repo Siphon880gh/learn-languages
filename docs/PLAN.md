@@ -43,7 +43,7 @@ A milestone **WINS** only if a fresh critic, looking at screenshots and using th
 - Content: 211 phrases, 21 topics, with notes, "You'll hear" replies, hospital basic-care notice and the interpreter phrase first.
 - PHP 7.4/8.x, upload guard (`.user.ini`, `.htaccess`, `lib/guard.php`, tests), README with real screenshots.
 
-### M2: Retention (learning-retention skill)
+### M2: Retention (learning-retention skill) ✅ (Nov 28, 2026)
 - Copy `retention-core.js` from the Accent app verbatim, plus a `learn-chinese-retention.js` adapter. Unit = phrase; categories = [scenario, topic].
 - "Mark practiced" on every phrase; default pace 1 new phrase a day; short sessions; "Welcome back" instead of streak guilt.
 - Welcome popover, corner progress and diary buttons, 30-day activity strip, forecasts, badges with a gallery, days-ago recency on rows and tiles, opt-in reminders, diary page.

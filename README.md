@@ -20,6 +20,7 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
   - More in the Romanization page: Pinyin with tone numbers, Mandarin Yale, Tongyong, IPA; Cantonese Yale with numbers, Sidney Lau, IPA. Pick up to four per language.
 - **Tap any character** for a Pleco-style sheet: Traditional and Simplified forms, an English gloss, the reading in both languages, a drawn tone contour, the reading in every system, other readings, Listen / Slow, and "Practice with ChatGPT".
 - **ChatGPT practice with saved chats** (same pattern as the Accent app). The button opens ChatGPT with a ready-made prompt asking it to say the phrase or character, have you say it, and score your initials, finals and tones. Paste the chat link back once and the button becomes "Continue in ChatGPT" for that phrase or character. The chevron starts a new chat or forgets the saved one. Links are kept in this browser (IndexedDB).
+- **One new phrase a day** (learning-retention): "Mark practiced" at the end of every phrase (opening, audio or ChatGPT never counts; a phrase practiced on an earlier day can be marked reviewed for half credit), a welcome summary once a day (can be turned off), corner buttons for streak, diary and badges, a 30-day activity strip, finish-date forecasts per scenario, days-ago badges on phrases and topics, a highlight for practiced / not yet practiced phrases, a practice diary, opt-in reminders, and "welcome back" instead of streak guilt. Progress feeds Weng's learning dashboard (`learn-chinese`).
 - **Hospital pack safety.** It opens with "I'll get an interpreter for you" and shows a basic-care-only notice on every page.
 - **Tone colors** are always paired with tone marks or numbers, never color alone. Light and dark themes, 44px touch targets, keyboard support (← → between phrases, Esc closes the sheet), reduced motion respected.
 
@@ -30,6 +31,10 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 | Hospital scenario | iPad | Dark |
 | --- | --- | --- |
 | ![Hospital](docs/screenshots/scenario-hospital.png) | ![iPad](docs/screenshots/phrase-ipad.png) | ![Dark](docs/screenshots/phrase-dark.png) |
+
+| Daily summary | Progress panel | Diary and badges |
+| --- | --- | --- |
+| ![Welcome summary](docs/screenshots/welcome-popover.png) | ![Progress panel](docs/screenshots/progress-panel.png) | ![Diary](docs/screenshots/diary.png) |
 
 ## Run it
 
@@ -60,13 +65,14 @@ The app takes no uploads or form posts, and refuses them anyway to block "upload
 npm install                 # build-time tools only (opencc-js, pinyin-pro, to-jyutping, playwright)
 npx playwright install chromium-headless-shell
 npm run build:data          # content/*.txt -> data/phrases.json + data/chars.json
-npm test                    # romanization, content, ChatGPT helpers, upload guard (PHP 7.4 + 8.x)
+npm test                    # romanization, content, ChatGPT helpers, retention core, upload guard (PHP 7.4 + 8.x)
 npm run smoke               # headless browser walk-through; add -- --shots to refresh docs/screenshots
 npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smoke on 7.4 and 8.x
 ```
 
 - Phrases are written in `content/*.txt` (format described at the top of `scripts/content.js`). The build checks every syllable, the character/syllable count, Traditional/Simplified alignment, and cross-checks each reading against to-jyutping and pinyin-pro.
 - `scripts/fetch-cedict.sh` downloads CC-CEDICT into `.tmp/` for the English glosses.
+- Retention: `assets/retention-core.js` is copied verbatim from the Accent app (core build v21); `assets/learn-chinese-retention.js` is the adapter (unit = phrase, path = scenario > topic, pace 1 a day). Progress lives in localStorage `learn-chinese-retention-v1`.
 - Romanization conversion lives in `assets/romanize.js` with golden-value tests in `tests/romanize.test.js`.
 - Plan and milestones: [docs/PLAN.md](docs/PLAN.md). Loop prompts: [docs/prompts/](docs/prompts/).
 

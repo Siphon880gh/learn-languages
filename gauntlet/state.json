@@ -30,9 +30,46 @@
         }
       ]
     },
-    { "id": "M2", "title": "Retention", "status": "todo", "rounds": [] },
-    { "id": "M3", "title": "Systems and script extras", "status": "todo", "rounds": [] },
-    { "id": "M4", "title": "Dialogues, quizzes and review", "status": "todo", "rounds": [] },
-    { "id": "M5", "title": "Dashboard and polish", "status": "todo", "rounds": [] }
+    {
+      "id": "M2",
+      "title": "Retention",
+      "status": "won",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "LOSE",
+          "date": "2026-11-28",
+          "fixes": [
+            "Progress panel check toggled the sheet closed (double click); test a single click",
+            "Home retention panel stretched its two stat tiles across a wide card; cap the panel width"
+          ]
+        },
+        {
+          "round": 2,
+          "verdict": "WIN",
+          "date": "2026-11-28",
+          "note": "Self-review against screenshots (welcome-popover, mark-practiced, progress-panel, diary).",
+          "evidence": "70 unit tests incl. 37 retention-core tests; smoke checks for popover once a day, Mark practiced, reload persistence, days-ago badges, topic done/total, highlight button, diary, badge gallery, Continue, progress panel"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Systems and script extras",
+      "status": "todo",
+      "rounds": []
+    },
+    {
+      "id": "M4",
+      "title": "Dialogues, quizzes and review",
+      "status": "todo",
+      "rounds": []
+    },
+    {
+      "id": "M5",
+      "title": "Dashboard and polish",
+      "status": "todo",
+      "rounds": []
+    }
   ]
 }

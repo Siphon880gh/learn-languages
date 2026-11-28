@@ -1,0 +1,331 @@
+# scenario: travel
+title: Travel
+zh: 旅行
+blurb: Hong Kong, Macau and Guangzhou speak Cantonese; mainland China and Taiwan speak Mandarin. Order food, get around, shop and get help in both.
+order: 2
+
+## topic: basics
+title: Travel basics
+blurb: The ten phrases you'll use every single day of a trip.
+
+> phrase: excuse-me
+en: Excuse me… (to get someone's attention)
+yue: 唔該，請問… | m4 goi1 cing2 man6
+cmn: 你好，请问… / 你好，請問… | ni3 hao3 qing3 wen4
+note: In Hong Kong 唔該 opens almost any request. In Mandarin, 你好 + 请问 is the polite way to start a question.
+
+> phrase: thank-you-service
+en: Thank you! (for a service or small favour)
+yue: 唔該晒！ | m4 goi1 saai3
+cmn: 谢谢！ / 謝謝！ | xie4 xie5
+note: Cantonese has two thank-yous: 唔該 for service (a waiter, a door held), 多謝 for gifts and compliments.
+
+> phrase: dont-understand
+en: Sorry, I don't understand.
+yue: 唔好意思，我唔明。 | m4 hou2 ji3 si1 ngo5 m4 ming4
+cmn: 不好意思，我听不懂。 / 不好意思，我聽不懂。 | bu4 hao3 yi4 si5 wo3 ting1 bu4 dong3
+note: Mandarin 听不懂 is specifically "I can't understand what I hear".
+
+> phrase: speak-english
+en: Do you speak English?
+yue: 你識唔識講英文呀？ | nei5 sik1 m4 sik1 gong2 jing1 man2 aa3
+cmn: 你会说英语吗？ / 你會說英語嗎？ | ni3 hui4 shuo1 ying1 yu3 ma5
+note: Cantonese often asks "know / not know" (識唔識) instead of adding a question particle.
+
+> phrase: how-much
+en: How much is it?
+yue: 幾多錢呀？ | gei2 do1 cin2 aa3
+cmn: 多少钱？ / 多少錢？ | duo1 shao3 qian2
+note: Point at the item while you ask. Prices are said in dollars (蚊 man1 in HK) or yuan (块 kuài in mainland speech).
+
+> phrase: where-toilet
+en: Where is the restroom?
+yue: 請問洗手間喺邊度？ | cing2 man6 sai2 sau2 gaan1 hai2 bin1 dou6
+cmn: 请问洗手间在哪里？ / 請問洗手間在哪裡？ | qing3 wen4 xi3 shou3 jian1 zai4 na3 li3
+note: 洗手間 is the polite word everywhere. In Hong Kong signs also say 廁所 (ci3 so2).
+
+> phrase: this-one
+en: This one, please.
+yue: 呢個，唔該。 | ni1 go3 m4 goi1
+cmn: 这个，谢谢。 / 這個，謝謝。 | zhe4 ge5 xie4 xie5
+note: Pointing plus "this one" gets you through most menus and shops.
+
+> phrase: no-thanks
+en: No, thank you.
+yue: 唔使喇，唔該。 | m4 sai2 laa3 m4 goi1
+cmn: 不用了，谢谢。 / 不用了，謝謝。 | bu2 yong4 le5 xie4 xie5
+note: Polite way to turn down an offer, a flyer or an extra bag.
+
+> phrase: write-it-down
+en: Could you write it down for me?
+yue: 可唔可以寫低畀我？ | ho2 m4 ho2 ji5 se2 dai1 bei2 ngo5
+cmn: 可以写下来给我吗？ / 可以寫下來給我嗎？ | ke3 yi3 xie3 xia4 lai2 gei3 wo3 ma5
+note: Handy for addresses and prices; you can then paste the characters into a map app.
+
+> phrase: i-am-tourist
+en: I'm a tourist. It's my first time here.
+yue: 我係遊客，第一次嚟。 | ngo5 hai6 jau4 haak3 dai6 jat1 ci3 lei4
+cmn: 我是游客，第一次来。 / 我是遊客，第一次來。 | wo3 shi4 you2 ke4 di4 yi1 ci4 lai2
+note: People are often extra patient once they know.
+
+## topic: food
+title: Restaurants and dim sum
+blurb: Get a table, order, handle spice and allergies, and pay.
+
+> phrase: table-for-two
+en: A table for two, please.
+yue: 兩位，唔該。 | loeng5 wai2 m4 goi1
+cmn: 两位，谢谢。 / 兩位，謝謝。 | liang3 wei4 xie4 xie5
+note: Just say the number of people + 位. Staff will ask 幾位呀？ / 几位？ ("how many?").
+
+> phrase: menu-please
+en: Could I see the menu, please?
+yue: 唔該，畀個餐牌我睇吓。 | m4 goi1 bei2 go3 caan1 paai2 ngo5 tai2 haa5
+cmn: 请给我看一下菜单。 / 請給我看一下菜單。 | qing3 gei3 wo3 kan4 yi2 xia4 cai4 dan1
+note: Many places now use a QR code: 掃碼 (sou3 maa5 / sǎo mǎ) means "scan the code".
+
+> phrase: recommend
+en: What do you recommend?
+yue: 有乜嘢推介呀？ | jau5 mat1 je5 teoi1 gaai3 aa3
+cmn: 有什么推荐的？ / 有什麼推薦的？ | you3 shen2 me5 tui1 jian4 de5
+note: Hong Kong says 推介, the mainland says 推荐 for "recommend".
+
+> phrase: not-spicy
+en: Not spicy, please.
+yue: 唔要辣，唔該。 | m4 jiu3 laat6 m4 goi1
+cmn: 不要辣，谢谢。 / 不要辣，謝謝。 | bu2 yao4 la4 xie4 xie5
+note: In Sichuan or Hunan restaurants you may want 微辣 (wēi là, mildly spicy) instead.
+
+> phrase: allergy-peanut
+en: I'm allergic to peanuts.
+yue: 我對花生敏感。 | ngo5 deoi3 faa1 sang1 man5 gam2
+cmn: 我对花生过敏。 / 我對花生過敏。 | wo3 dui4 hua1 sheng1 guo4 min3
+note: Cantonese uses 敏感 for allergies. Show it written down too if the allergy is serious.
+
+> phrase: vegetarian
+en: I'm vegetarian.
+yue: 我食齋。 | ngo5 sik6 zaai1
+cmn: 我吃素。 | wo3 chi1 su4
+note: Ask about hidden meat stock: 有冇肉㗎？ / 有肉吗？
+
+> phrase: pot-of-tea
+en: A pot of pu'er tea, please.
+yue: 唔該，一壺普洱。 | m4 goi1 jat1 wu4 pou2 nei2
+cmn: 请来一壶普洱茶。 / 請來一壺普洱茶。 | qing3 lai2 yi4 hu2 pu3 er3 cha2
+note: At Cantonese dim sum the first question is always which tea. Others: 鐵觀音, 香片 (jasmine), 菊花.
+
+> phrase: har-gow
+en: One basket of shrimp dumplings, please.
+yue: 唔該，一籠蝦餃。 | m4 goi1 jat1 lung4 haa1 gaau2
+cmn: 请来一笼虾饺。 / 請來一籠蝦餃。 | qing3 lai2 yi4 long2 xia1 jiao3
+note: 籠 is the bamboo steamer basket. 燒賣 (siu1 maai2) and 叉燒包 (caa1 siu1 baau1) are the other classics.
+
+> phrase: more-water
+en: Could we have some more water?
+yue: 唔該，畀多啲水。 | m4 goi1 bei2 do1 di1 seoi2
+cmn: 请再给我们一点水。 / 請再給我們一點水。 | qing3 zai4 gei3 wo3 men5 yi4 dian3 shui3
+note: Hot water or tea is the default; ask for 凍水 (dung3 seoi2) / 冰水 (bīng shuǐ) if you want it cold.
+
+> phrase: bill-please
+en: The bill, please.
+yue: 唔該，埋單。 | m4 goi1 maai4 daan1
+cmn: 服务员，买单。 / 服務員，買單。 | fu2 wu4 yuan2 mai3 dan1
+note: In Hong Kong you can also make a "writing" gesture in the air. Tipping isn't expected in most places.
+
+> phrase: pay-card
+en: Can I pay by card?
+yue: 可唔可以碌卡呀？ | ho2 m4 ho2 ji5 luk1 kaat1 aa3
+cmn: 可以刷卡吗？ / 可以刷卡嗎？ | ke3 yi3 shua1 ka3 ma5
+note: 碌卡 (HK) and 刷卡 (mainland) both mean "swipe a card". Mainland shops often prefer mobile pay (扫码支付).
+
+## topic: getting-around
+title: Getting around
+blurb: Directions, the MTR or subway, taxis and buses.
+
+> phrase: how-get-to
+en: How do I get to the MTR station?
+yue: 請問港鐵站點去呀？ | cing2 man6 gong2 tit3 zaam6 dim2 heoi3 aa3
+cmn: 请问地铁站怎么走？ / 請問地鐵站怎麼走？ | qing3 wen4 di4 tie3 zhan4 zen3 me5 zou3
+note: Hong Kong calls its subway 港鐵 (MTR); mainland cities say 地铁.
+
+> phrase: is-it-far
+en: Is it far from here?
+yue: 離呢度遠唔遠呀？ | lei4 ni1 dou6 jyun5 m4 jyun5 aa3
+cmn: 离这里远吗？ / 離這裡遠嗎？ | li2 zhe4 li3 yuan3 ma5
+note: Answers to listen for: 好近 / 很近 (very close), 行路十分鐘 / 走路十分钟 (ten minutes' walk).
+
+> phrase: go-to-address
+en: Please take me to this address.
+yue: 唔該，去呢個地址。 | m4 goi1 heoi3 ni1 go3 dei6 zi2
+cmn: 师傅，请去这个地址。 / 師傅，請去這個地址。 | shi1 fu5 qing3 qu4 zhe4 ge5 di4 zhi3
+note: Show the address in characters. Mainland taxi drivers are politely called 师傅 (shīfu).
+
+> phrase: stop-here
+en: Please stop here.
+yue: 唔該，呢度落車。 | m4 goi1 ni1 dou6 lok6 ce1
+cmn: 师傅，这里停车。 / 師傅，這裡停車。 | shi1 fu5 zhe4 li3 ting2 che1
+note: On Hong Kong minibuses you shout 有落！ (jau5 lok6, "getting off!") to the driver.
+
+> phrase: turn-left
+en: Turn left at the corner, please.
+yue: 唔該，前面轉左。 | m4 goi1 cin4 min6 zyun3 zo2
+cmn: 前面左转。 / 前面左轉。 | qian2 mian4 zuo3 zhuan3
+note: Right is 右 (jau6 / yòu); straight ahead is 直去 (zik6 heoi3) / 一直走 (yìzhí zǒu).
+
+> phrase: which-exit
+en: Which exit should I take?
+yue: 我應該行邊個出口？ | ngo5 jing1 goi1 haang4 bin1 go3 ceot1 hau2
+cmn: 我应该走哪个出口？ / 我應該走哪個出口？ | wo3 ying1 gai1 zou3 na3 ge5 chu1 kou3
+note: Big stations have lettered exits (A1, B2). Signs list landmarks for each exit.
+
+> phrase: which-bus
+en: Which bus goes to the airport?
+yue: 搭邊架巴士去機場呀？ | daap3 bin1 gaa3 baa1 si2 heoi3 gei1 coeng4 aa3
+cmn: 坐几路车去机场？ / 坐幾路車去機場？ | zuo4 ji3 lu4 che1 qu4 ji1 chang3
+note: Mandarin asks "which number route" (几路). Cantonese borrows 巴士 from English "bus".
+
+> phrase: how-long
+en: How long does it take?
+yue: 要幾耐呀？ | jiu3 gei2 noi6 aa3
+cmn: 要多长时间？ / 要多長時間？ | yao4 duo1 chang2 shi2 jian1
+note: Listen for a number + 分鐘 (fan1 zung1 / fēnzhōng, minutes).
+
+> phrase: one-ticket
+en: One ticket to Shenzhen, please.
+yue: 一張去深圳嘅飛，唔該。 | jat1 zoeng1 heoi3 sam1 zan3 ge3 fei1 m4 goi1
+cmn: 一张去深圳的票，谢谢。 / 一張去深圳的票，謝謝。 | yi4 zhang1 qu4 shen1 zhen4 de5 piao4 xie4 xie5
+note: Hong Kong Cantonese calls a ticket 飛 (from English "fare"); Mandarin says 票.
+
+> phrase: lost
+en: I'm lost. Can you help me?
+yue: 我蕩失路，你可唔可以幫吓我？ | ngo5 dong6 sat1 lou6 nei5 ho2 m4 ho2 ji5 bong1 haa5 ngo5
+cmn: 我迷路了，你能帮我一下吗？ / 我迷路了，你能幫我一下嗎？ | wo3 mi2 lu4 le5 ni3 neng2 bang1 wo3 yi2 xia4 ma5
+note: 蕩失路 is the everyday Cantonese for "lost my way".
+
+## topic: shopping
+title: Shopping and markets
+blurb: Browse, ask for sizes, bargain at markets and pay.
+
+> phrase: just-looking
+en: I'm just looking, thanks.
+yue: 我睇吓先，唔該。 | ngo5 tai2 haa5 sin1 m4 goi1
+cmn: 我随便看看，谢谢。 / 我隨便看看，謝謝。 | wo3 sui2 bian4 kan4 kan5 xie4 xie5
+note: Stops an eager salesperson politely.
+
+> phrase: too-expensive
+en: That's too expensive. Can you make it cheaper?
+yue: 太貴喇，平啲得唔得呀？ | taai3 gwai3 laa3 peng4 di1 dak1 m4 dak1 aa3
+cmn: 太贵了，便宜一点可以吗？ / 太貴了，便宜一點可以嗎？ | tai4 gui4 le5 pian2 yi5 yi4 dian3 ke3 yi3 ma5
+note: Fine at street markets (Ladies' Market, night markets), not in malls or supermarkets.
+
+> phrase: try-on
+en: Can I try it on?
+yue: 可唔可以試吓呀？ | ho2 m4 ho2 ji5 si3 haa5 aa3
+cmn: 可以试一下吗？ / 可以試一下嗎？ | ke3 yi3 shi4 yi2 xia4 ma5
+note: The fitting room is 試身室 (si3 san1 sat1) / 试衣间 (shìyījiān).
+
+> phrase: bigger-size
+en: Do you have a bigger size?
+yue: 有冇大啲嘅碼呀？ | jau5 mou5 daai6 di1 ge3 maa5 aa3
+cmn: 有大一点的吗？ / 有大一點的嗎？ | you3 da4 yi4 dian3 de5 ma5
+note: Smaller: 細啲 (sai3 di1) / 小一点 (xiǎo yìdiǎn).
+
+> phrase: other-colour
+en: Do you have it in another colour?
+yue: 有冇第二隻顏色呀？ | jau5 mou5 dai6 ji6 zek3 ngaan4 sik1 aa3
+cmn: 有别的颜色吗？ / 有別的顏色嗎？ | you3 bie2 de5 yan2 se4 ma5
+note: Cantonese uses 隻 as the measure word for colours.
+
+> phrase: ill-take-it
+en: I'll take it.
+yue: 我要呢個。 | ngo5 jiu3 ni1 go3
+cmn: 我要这个。 / 我要這個。 | wo3 yao4 zhe4 ge5
+note: Short and clear. Add 唔該 / 谢谢 to sound friendly.
+
+> phrase: need-bag
+en: I need a bag, please.
+yue: 我要個膠袋，唔該。 | ngo5 jiu3 go3 gaau1 doi2 m4 goi1
+cmn: 我要一个袋子，谢谢。 / 我要一個袋子，謝謝。 | wo3 yao4 yi2 ge4 dai4 zi5 xie4 xie5
+note: Plastic bags usually cost a small fee in Hong Kong and mainland shops.
+
+> phrase: receipt
+en: Can I have a receipt?
+yue: 可唔可以畀張收據我？ | ho2 m4 ho2 ji5 bei2 zoeng1 sau1 geoi3 ngo5
+cmn: 可以给我收据吗？ / 可以給我收據嗎？ | ke3 yi3 gei3 wo3 shou1 ju4 ma5
+note: Mainland business receipts for expenses are called 发票 (fāpiào).
+
+> phrase: discount
+en: Is there any discount?
+yue: 有冇折呀？ | jau5 mou5 zit3 aa3
+cmn: 有折扣吗？ / 有折扣嗎？ | you3 zhe2 kou4 ma5
+note: Chinese discounts count what you pay: 八折 (baat3 zit3 / bā zhé) means 20% off.
+
+> phrase: open-hours
+en: What time do you close?
+yue: 你哋幾點閂門呀？ | nei5 dei6 gei2 dim2 saan1 mun4 aa3
+cmn: 你们几点关门？ / 你們幾點關門？ | ni3 men5 ji3 dian3 guan1 men2
+note: 閂門 is colloquial Cantonese for "close the door / close for the day".
+
+## topic: help
+title: Hotel and getting help
+blurb: Check in, fix small problems, and get help in an emergency.
+
+> phrase: check-in
+en: Hi, I'd like to check in. I have a reservation.
+yue: 你好，我想登記入住，我有訂房。 | nei5 hou2 ngo5 soeng2 dang1 gei3 jap6 zyu6 ngo5 jau5 deng6 fong2
+cmn: 你好，我想办理入住，我有预订。 / 你好，我想辦理入住，我有預訂。 | ni3 hao3 wo3 xiang3 ban4 li3 ru4 zhu4 wo3 you3 yu4 ding4
+note: Have your passport ready: 護照 (wu6 ziu3) / 护照 (hùzhào).
+
+> phrase: wifi-password
+en: What's the Wi-Fi password?
+yue: Wi-Fi密碼係乜嘢呀？ | mat6 maa5 hai6 mat1 je5 aa3
+cmn: Wi-Fi密码是多少？ / Wi-Fi密碼是多少？ | mi4 ma3 shi4 duo1 shao5
+note: Mandarin asks "how much" (多少) for any number, including passwords and phone numbers.
+
+> phrase: room-problem
+en: The air conditioning in my room isn't working.
+yue: 我間房嘅冷氣壞咗。 | ngo5 gaan1 fong2 ge3 laang5 hei3 waai6 zo2
+cmn: 我房间的空调坏了。 / 我房間的空調壞了。 | wo3 fang2 jian1 de5 kong1 tiao2 huai4 le5
+note: Swap in 熱水 (hot water: jit6 seoi2 / rè shuǐ) or 燈 (light: dang1 / dēng).
+
+> phrase: luggage
+en: Can I leave my luggage here?
+yue: 可唔可以寄存行李呀？ | ho2 m4 ho2 ji5 gei3 cyun4 hang4 lei5 aa3
+cmn: 可以寄存行李吗？ / 可以寄存行李嗎？ | ke3 yi3 ji4 cun2 xing2 li5 ma5
+note: Useful after check-out before a late flight.
+
+> phrase: help
+en: Help!
+yue: 救命呀！ | gau3 meng6 aa3
+cmn: 救命啊！ | jiu4 ming4 a5
+note: Only for real emergencies. It literally means "save life".
+
+> phrase: call-police
+en: Please call the police!
+yue: 唔該幫我報警！ | m4 goi1 bong1 ngo5 bou3 ging2
+cmn: 请帮我报警！ / 請幫我報警！ | qing3 bang1 wo3 bao4 jing3
+note: Emergency numbers: 999 in Hong Kong, 110 police / 120 ambulance in mainland China, 110 / 119 in Taiwan.
+
+> phrase: lost-passport
+en: I've lost my passport.
+yue: 我唔見咗本護照。 | ngo5 m4 gin3 zo2 bun2 wu6 ziu3
+cmn: 我的护照丢了。 / 我的護照丟了。 | wo3 de5 hu4 zhao4 diu1 le5
+note: Go to the police for a report, then your consulate.
+
+> phrase: need-doctor
+en: I need a doctor.
+yue: 我要睇醫生。 | ngo5 jiu3 tai2 ji1 sang1
+cmn: 我需要看医生。 / 我需要看醫生。 | wo3 xu1 yao4 kan4 yi1 sheng1
+note: "See a doctor" is literally "look at doctor" in both languages: 睇醫生 / 看医生.
+
+> phrase: nearest-pharmacy
+en: Where's the nearest pharmacy?
+yue: 最近嘅藥房喺邊度呀？ | zeoi3 kan5 ge3 joek6 fong4 hai2 bin1 dou6 aa3
+cmn: 最近的药店在哪里？ / 最近的藥店在哪裡？ | zui4 jin4 de5 yao4 dian4 zai4 na3 li3
+note: Cantonese 近 is kan5 ("near"); the gan6 reading appears in 最近 meaning "lately".
+
+> phrase: feel-sick
+en: I don't feel well.
+yue: 我覺得唔舒服。 | ngo5 gok3 dak1 m4 syu1 fuk6
+cmn: 我觉得不舒服。 / 我覺得不舒服。 | wo3 jue2 de5 bu4 shu1 fu5
+note: The all-purpose way to say you're unwell, in a hotel, a taxi or a shop.

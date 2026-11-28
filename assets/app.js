@@ -350,7 +350,7 @@
     return '<section class="sheet-lang lang-' + lang + (primary ? ' primary' : '') + '">' +
       '<h3><span class="lang-badge">' + L.short + '</span>' + L.name + (rd.inPhrase ? '' : ' <small>dictionary reading</small>') + '</h3>' +
       '<div class="sheet-reading"><span class="big-rom tone-' + lang + '-' + tone + '">' + esc(conv(lang, rd.syl, chosen[0])) + '</span>' + toneSvg(lang, tone) +
-      '<span class="tone-text"><strong>Tone ' + tone + '</strong> · ' + esc(info.hint) + (info.chao && info.chao !== '–' ? ' <span class="chao">(' + esc(info.chao) + ')</span>' : '') + '</span></div>' +
+      '<span class="tone-text"><a href="' + href('tones') + '#tn-' + lang + '"><strong>Tone ' + tone + '</strong></a> · ' + esc(info.hint) + (info.chao && info.chao !== '–' ? ' <span class="chao">(' + esc(info.chao) + ')</span>' : '') + '</span></div>' +
       '<div class="actions"><button type="button" class="btn" data-say="' + lang + '" data-text="' + esc(glyph) + '">' + ICONS.play + 'Listen</button>' +
       '<button type="button" class="btn" data-say="' + lang + '" data-slow="1" data-text="' + esc(glyph) + '">' + ICONS.slow + 'Slow</button>' +
       chatButton(G.threadKey('char', lang, c.t), prompt, 'Practice ' + glyph + ' with ChatGPT', true) + '</div>' +
@@ -577,6 +577,8 @@
           }).join('') + '</fieldset>' +
           '<button type="button" class="btn ghost" data-reset-sys="' + L.id + '">Back to the top 3</button></section>';
       }).join('') + '</div>' +
+      '<section class="set-card wide compare-card" aria-labelledby="s-cmp"><h2 id="s-cmp">Compare every system</h2><p class="muted">The same syllables in each system, so you can read whichever one your textbook, keyboard or family uses. Pinyin and Jyutping are the modern standards; Zhuyin is what Taiwan schools teach; Yale, Wade–Giles and Sidney Lau fill older textbooks and place names.</p>' +
+      LANGS.map(function (L) { return '<h3 class="cmp-h"><span class="lang-badge">' + L.short + '</span>' + L.name + '</h3>' + compareTable(L.id); }).join('') + '</section>' +
       '<section class="set-card wide" aria-labelledby="s-more"><h2 id="s-more">Display and ChatGPT</h2>' +
       '<label class="switch"><input type="checkbox" id="tone-colors"' + (prefs.toneColors ? ' checked' : '') + '> Color characters by tone <small class="muted">(tone numbers and marks always show too)</small></label>' +
       '<fieldset class="param-set"><legend>ChatGPT link format</legend><p class="muted">If ChatGPT opens without your practice prompt filled in, try another format.</p>' +
@@ -672,6 +674,58 @@
       '<div id="rt-diary"></div>';
   }
 
+  /* Tone guide: contours, minimal pairs and the common tone changes. */
+  var TONE_SETS = {
+    cmn: { pairs: [['妈', 'ma1', 'mother'], ['麻', 'ma2', 'hemp; numb'], ['马', 'ma3', 'horse'], ['骂', 'ma4', 'to scold'], ['吗', 'ma5', 'question particle']],
+      notes: [
+        ['Two third tones in a row', 'The first becomes a rising second tone: 你好 nǐ hǎo is said ní hǎo. Pages here show the written tone.'],
+        ['一 yī changes', 'Before a fourth tone it is yí (一定 yídìng); before tones 1–3 it is yì (一点 yìdiǎn). Counting, it stays yī.'],
+        ['不 bù changes', 'Before another fourth tone it becomes bú: 不是 búshì, 不要 búyào.'],
+        ['The neutral tone', 'Short and light, its pitch set by the syllable before: 吗 ma, 的 de, the second 谢 in 谢谢.']
+      ] },
+    yue: { pairs: [['詩', 'si1', 'poem'], ['史', 'si2', 'history'], ['試', 'si3', 'to try'], ['時', 'si4', 'time'], ['市', 'si5', 'market; city'], ['事', 'si6', 'matter; thing']],
+      checked: [['色', 'sik1', 'colour'], ['錫', 'sek3', 'tin; to kiss (slang)'], ['食', 'sik6', 'to eat']],
+      notes: [
+        ['Six tones, plus short ones', 'Syllables ending in -p, -t or -k are short ("checked") and only use tones 1, 3 and 6. Some older systems number them 7, 8 and 9 (Cantonese Pinyin does).'],
+        ['High level vs high falling', 'Tone 1 is said high and level by most Hong Kong speakers today. Older speakers and Yale also mark a high falling tone (à vs ā).'],
+        ['Changed tones', 'Some words shift to a rising tone in speech: 位 wai6 becomes wai2 in 幾多位, 錢 cin4 becomes cin2 in 幾多錢. Pages here show the spoken tone.'],
+        ['Tone 4 vs tone 6', 'Both are low. Tone 4 falls a little at the end; tone 6 stays level. Listen to 時 si4 and 事 si6 back to back.']
+      ] }
+  };
+  function toneCard(lang, tone, sample) {
+    var info = R.TONES[lang][tone];
+    var sys = prefs.systems[lang];
+    return '<li class="tone-card tone-c-' + lang + '-' + tone + '"><div class="tc-top"><span class="tc-num tone-' + lang + '-' + tone + '">' + tone + '</span>' + toneSvg(lang, tone) + '</div>' +
+      '<p class="tc-name">' + esc(info.name.charAt(0).toUpperCase() + info.name.slice(1)) + (info.chao && info.chao !== '–' ? ' <span class="chao">' + esc(info.chao) + '</span>' : '') + '</p>' +
+      '<p class="tc-hint">' + esc(info.hint) + '</p>' +
+      (sample ? '<p class="tc-ex"><span class="tc-ch tone-' + lang + '-' + tone + '" lang="' + LANG[lang].htmlLang[lang === 'yue' ? 'trad' : 'simp'] + '">' + esc(sample[0]) + '</span><span class="tc-rd">' + sys.map(function (x) { return esc(conv(lang, sample[1], x)); }).join(' · ') + '</span><span class="tc-gl">' + esc(sample[2]) + '</span></p>' +
+        '<button type="button" class="btn small" data-say="' + lang + '" data-text="' + esc(sample[0]) + '">' + ICONS.play + 'Listen</button>' : '') + '</li>';
+  }
+  function renderTones() {
+    document.title = 'Tones · Learn Chinese';
+    main.innerHTML = crumbs([['Scenarios', href('home')], ['Tones', '']]) +
+      '<header class="page-head plain"><div><h1>Tones, side by side</h1><p class="lede">Mandarin has four tones and a light neutral tone; Cantonese has six, plus short checked syllables. The lines show pitch on a five-level scale (5 is highest). Colors match the characters on every phrase page, and the tone number or mark is always written too.</p></div></header>' +
+      LANGS.map(function (L) {
+        var set = TONE_SETS[L.id];
+        var tones = Object.keys(R.TONES[L.id]).map(Number).sort();
+        return '<section class="tone-sec lang-' + L.id + '" aria-labelledby="tn-' + L.id + '"><h2 id="tn-' + L.id + '"><span class="lang-badge">' + L.short + '</span>' + L.name + ' tones</h2>' +
+          '<ol class="tone-grid">' + tones.map(function (t, i) { return toneCard(L.id, t, set.pairs[i]); }).join('') + '</ol>' +
+          '<div class="pair-drill"><p><strong>Minimal set:</strong> <span lang="' + LANG[L.id].htmlLang[L.id === 'yue' ? 'trad' : 'simp'] + '">' + set.pairs.map(function (x) { return esc(x[0]); }).join(' ') + '</span></p>' +
+          '<button type="button" class="btn primary" data-say="' + L.id + '" data-text="' + esc(set.pairs.map(function (x) { return x[0]; }).join('，')) + '">' + ICONS.play + 'Hear all ' + set.pairs.length + '</button>' +
+          '<button type="button" class="btn" data-say="' + L.id + '" data-slow="1" data-text="' + esc(set.pairs.map(function (x) { return x[0]; }).join('，')) + '">' + ICONS.slow + 'Slow</button></div>' +
+          (set.checked ? '<p class="checked-row"><strong>Short (checked) syllables:</strong> ' + set.checked.map(function (x) { return '<span class="chip"><span lang="zh-HK" class="tone-yue-' + toneOf('yue', x[1]) + '">' + esc(x[0]) + '</span> ' + esc(conv('yue', x[1], prefs.systems.yue[0])) + ' · ' + esc(x[2]) + '</span>'; }).join(' ') + '</p>' : '') +
+          '<dl class="tone-notes">' + set.notes.map(function (n) { return '<div><dt>' + esc(n[0]) + '</dt><dd>' + esc(n[1]) + '</dd></div>'; }).join('') + '</dl></section>';
+      }).join('');
+  }
+
+  /* Every system for a handful of tricky syllables, on the Romanization page. */
+  var COMPARE = { cmn: ['zhong1', 'xue2', 'qu4', 'ri4', 'nv3', 'si4', 'er2', 'jiong3'], yue: ['zoeng1', 'ceot1', 'joeng4', 'nei5', 'sik6', 'gwong2', 'jyut6', 'm4'] };
+  function compareTable(lang) {
+    var sys = R.SYSTEMS[lang];
+    return '<div class="table-wrap" tabindex="0" role="region" aria-label="' + LANG[lang].name + ' systems compared"><table class="compare"><thead><tr>' + sys.map(function (x) { return '<th scope="col">' + esc(x.short) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      COMPARE[lang].map(function (syl) { return '<tr>' + sys.map(function (x) { return '<td>' + esc(conv(lang, syl, x.id)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+
   function renderSoon() {
     main.innerHTML = crumbs([['Scenarios', href('home')], ['Coming soon', '']]) +
       '<header class="page-head plain"><div><h1>Coming soon</h1><p class="lede">Reviews, quick checks, tone drills and the practice diary arrive in the next update. For now, pick a scenario and practice phrases.</p><p><a class="btn primary" href="' + href('home') + '">Back to scenarios</a></p></div></header>';
@@ -702,6 +756,7 @@
     else if (VIEW === 'credits') renderCredits();
     else if (VIEW === 'home') renderHome();
     else if (VIEW === 'diary') renderDiary();
+    else if (VIEW === 'tones') renderTones();
     else renderSoon();
     if (window.LCRetention && DATA) window.LCRetention.afterRender(VIEW, ID);
   }

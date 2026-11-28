@@ -1,0 +1,30 @@
+# No routing here on purpose: index.php reads ?view= itself.
+# This app takes no uploads or form posts; keep uploads off and request bodies tiny.
+<IfModule mod_php7.c>
+  php_flag file_uploads Off
+  php_value upload_max_filesize 1K
+  php_value post_max_size 64K
+  php_value max_file_uploads 0
+</IfModule>
+<IfModule mod_php.c>
+  php_flag file_uploads Off
+  php_value upload_max_filesize 1K
+  php_value post_max_size 64K
+  php_value max_file_uploads 0
+</IfModule>
+
+# Refuse request bodies over 64 KB at the web server (core directive).
+LimitRequestBody 65536
+
+Options -Indexes
+
+# Build tooling and config are not for the browser.
+<FilesMatch "\.(sh|mjs|ini|lock|log|txt)$|^package(-lock)?\.json$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

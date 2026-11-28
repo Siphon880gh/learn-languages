@@ -43,8 +43,12 @@ async function run() {
   const browser = await chromium.launch();
   const errors = [];
 
-  async function newPage(opts) {
+  async function newPage(opts, keepPopover) {
     const ctx = await browser.newContext(Object.assign({ viewport: { width: 1280, height: 860 } }, opts || {}));
+    // The welcome popover shows once a day; most checks turn it off so it cannot block clicks.
+    if (!keepPopover) await ctx.addInitScript(() => {
+      if (!localStorage.getItem('learn-chinese-retention-v1')) localStorage.setItem('learn-chinese-retention-v1', JSON.stringify({ version: 1, retention: { popover: { onLoad: false, lastShownOn: null } } }));
+    });
     ctx.on('page', async (p) => { if (await p.opener()) { await p.waitForLoadState().catch(() => {}); p.close().catch(() => {}); } });
     await ctx.route('https://chatgpt.com/**', (r) => r.fulfill({ status: 200, body: 'stub' }));
     const page = await ctx.newPage();
@@ -144,6 +148,59 @@ async function run() {
   }
   check(rendered === ids.length, `all ${ids.length} phrase pages render`);
   await ctx.close();
+
+
+  // ---- Retention (M2)
+  {
+    const fresh = await newPage(null, true);
+    const pg = fresh.page;
+    await pg.goto(base); await ready(pg);
+    await pg.waitForSelector('.rt-pop[role=dialog]', { timeout: 5000 });
+    check(true, 'welcome popover shows on the first load of the day');
+    if (shots) { await pg.waitForTimeout(350); await pg.screenshot({ path: path.join(shotDir, 'welcome-popover.png') }); }
+    await pg.keyboard.press('Escape');
+    check(await pg.locator('.rt-pop').count() === 0, 'Esc closes the welcome popover');
+    await pg.reload(); await ready(pg); await pg.waitForTimeout(800);
+    check(await pg.locator('.rt-pop').count() === 0, 'popover does not show again the same day');
+    check(await pg.locator('[data-rt-progress-btn]').count() === 1 && await pg.locator('[data-rt-diary-btn]').count() === 1 && await pg.locator('[data-rt-badges-btn]').count() === 1, 'corner buttons: streak, diary, badges');
+    check(await pg.locator('#rt-home').count() === 1 && (await pg.locator('#rt-home').textContent()).length > 20, 'home shows the retention panel');
+    const paceText = (await pg.locator('#rt-home').textContent()) || '';
+    check(/phrase/.test(paceText), 'pace is counted in phrases');
+
+    await pg.goto(base + 'index.php?view=phrase&id=family.speak-slowly'); await ready(pg);
+    await pg.waitForSelector('#rt-complete [data-rt-mark-complete]');
+    check(await pg.locator('#rt-complete [data-rt-mark-complete]').textContent().then((t) => /Mark practiced/.test(t)), 'phrase page has Mark practiced');
+    await pg.mouse.wheel(0, 3000); await pg.waitForTimeout(300);
+    check(await pg.locator('#rt-complete[data-rt-state="open"]').count() === 1, 'scrolling does not mark the phrase practiced');
+    await pg.click('#rt-complete [data-rt-mark-complete]');
+    await pg.waitForSelector('#rt-complete[data-rt-state="done"]');
+    check(true, 'Mark practiced completes the phrase');
+    await pg.reload(); await ready(pg);
+    await pg.waitForSelector('#rt-complete[data-rt-state="done"]');
+    check(await pg.locator('#rt-complete .rt-ago').count() === 1, 'completion survives reload with a days-ago badge');
+    if (shots) { await pg.locator('#rt-complete').scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(shotDir, 'mark-practiced.png') }); }
+
+    await pg.goto(base + 'index.php?view=scenario&id=family'); await ready(pg);
+    check(await pg.locator('.row[data-unit="phrase:family.speak-slowly"] .rt-ago').count() === 1, 'scenario row shows the days-ago badge');
+    check(await pg.locator('h2[data-rt-cat] .rt-cat').first().textContent().then((t) => /1\/\d+ done/.test(t)), 'topic heading shows done/total');
+    check(await pg.locator('.rt-hl-btn').count() >= 1, 'highlight button on the scenario list');
+
+    await pg.goto(base + 'index.php?view=diary'); await ready(pg);
+    await pg.waitForSelector('#rt-diary');
+    check(/Could you say that a little more slowly/.test(await pg.locator('#rt-diary').textContent()), 'diary lists the practiced phrase');
+    check(await pg.locator('#rt-diary-badges').count() === 1, 'diary shows the badge gallery');
+    if (shots) await pg.screenshot({ path: path.join(shotDir, 'diary.png'), fullPage: true });
+
+    await pg.goto(base); await ready(pg);
+    const cta = await pg.locator('.hero-actions .btn.primary').getAttribute('href');
+    check(/family\.say-again|id=family\./.test(cta) && !/speak-slowly/.test(cta), 'Continue moves on to the next unpracticed phrase');
+    await pg.click('[data-rt-progress-btn]');
+    await pg.waitForSelector('#rt-sheet', { timeout: 3000 }).catch(() => {});
+    await pg.waitForTimeout(400);
+    check(await pg.locator('#rt-sheet').count() === 1, 'streak button opens the progress panel');
+    if (shots) await pg.screenshot({ path: path.join(shotDir, 'progress-panel.png') });
+    await fresh.ctx.close();
+  }
 
   // Other sizes and dark mode
   if (shots) {

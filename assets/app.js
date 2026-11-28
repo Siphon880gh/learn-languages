@@ -465,7 +465,7 @@
     var e = PH[id];
     if (!e) return '';
     var p = e.p;
-    return '<a class="row" href="' + href('phrase', id) + '"><span class="row-en">' + esc(p.en) + whoTag(p) + '</span>' +
+    return '<a class="row" data-unit="phrase:' + esc(id) + '" href="' + href('phrase', id) + '"><span class="row-en" data-rt-unit="phrase:' + esc(id) + '">' + esc(p.en) + whoTag(p) + '</span>' +
       LANGS.map(function (L) {
         var side = p[L.id];
         return '<span class="row-zh lang-' + L.id + '"><span class="row-chars" lang="' + htmlLang(L.id) + '">' + esc(scriptText(side, L.id)) + '</span><span class="row-rom">' + esc(romLine(L.id, side, prefs.systems[L.id][0])) + '</span></span>';
@@ -476,6 +476,10 @@
   function renderHome() {
     var last = prefs.last && PH[prefs.last] ? PH[prefs.last] : null;
     var startId = last ? last.p.id : ORDER[0];
+    var cont = window.LCRetention ? window.LCRetention.continueHref() : null;
+    var started = window.LCRetention && Object.keys(window.LCRetention.get().completions).length > 0;
+    var contId = cont ? decodeURIComponent((/[?&]id=([^&]+)/.exec(cont) || [])[1] || '') : '';
+    if (started && contId && PH[contId]) { last = PH[contId]; startId = contId; }
     var sample = PH['family.long-time'] ? PH['family.long-time'].p : PH[ORDER[0]].p;
     var total = ORDER.length;
     document.title = 'Learn Chinese: Cantonese and Mandarin side by side';
@@ -485,7 +489,7 @@
       '<p class="lede">Everyday phrases for family gatherings, travel, the hospital ward and the service desk. Every phrase shows Cantonese and Mandarin together, with characters, the three most useful romanizations for each language, audio, and a ChatGPT coach that listens and scores you.</p>' +
       '<div class="hero-actions"><a class="btn primary lg" href="' + href('phrase', startId) + '">' + (last ? 'Continue: ' + esc(last.p.en) : 'Start with family') + ICONS.arrowR + '</a>' +
       '<a class="btn lg" href="' + href('settings') + '">Romanization systems</a></div>' +
-      '<p class="stats">' + total + ' phrases · 4 scenarios · ' + Object.keys(CHARS).length + ' characters with readings</p></div>' +
+      '<p class="stats">' + total + ' phrases · 4 scenarios · ' + Object.keys(CHARS).length + ' characters with readings · one new phrase a day</p></div>' +
       '<a class="hero-card" href="' + href('phrase', sample.id) + '" aria-label="Example phrase: ' + esc(sample.en) + '"><p class="hc-en">' + esc(sample.en) + '</p>' +
       LANGS.map(function (L) {
         var side = sample[L.id];
@@ -495,13 +499,14 @@
           return '<span class="hc-cell"><span class="hc-ch tone-' + L.id + '-' + tone + '">' + esc(prefs.script[L.id] === 'simp' ? tk.s : tk.t) + '</span><span class="hc-rd" lang="en">' + esc(conv(L.id, tk.r, prefs.systems[L.id][0])) + '</span></span>';
         }).join('') + '</div></div>';
       }).join('') + '<span class="hc-hint">Tap any character for tones, readings and practice</span></a></section>' +
+      '<section id="rt-home" class="rt-slot home-panel"></section>' +
       '<section class="tiles-wrap" aria-labelledby="pick"><h2 id="pick" class="section-title">Pick a scenario</h2><div class="tiles">' +
       DATA.scenarios.map(function (sc) {
         return '<a class="tile tile-' + esc(sc.id) + '" href="' + href('scenario', sc.id) + '"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span>' +
           '<span class="tile-zh" lang="zh-HK">' + esc(sc.zh) + '</span><span class="tile-title">' + esc(sc.title) + '</span>' +
           '<span class="tile-blurb">' + esc(sc.blurb) + '</span>' +
           '<span class="tile-topics">' + sc.topics.map(function (t) { return '<span class="chip">' + esc(t.title) + '</span>'; }).join('') + '</span>' +
-          '<span class="tile-foot">' + plural(sc.count, 'phrase', 'phrases') + ' · ' + plural(sc.topics.length, 'topic', 'topics') + (sc.notice ? ' · basic care only' : '') + '</span></a>';
+          '<span class="tile-foot" data-rt-cat="' + esc(sc.title) + '">' + plural(sc.count, 'phrase', 'phrases') + ' · ' + plural(sc.topics.length, 'topic', 'topics') + (sc.notice ? ' · basic care only' : '') + '</span></a>';
       }).join('') + '</div></section>' +
       '<section class="how" aria-labelledby="how"><h2 id="how" class="section-title">How it works</h2><ol class="how-list">' +
       '<li><strong>Read both languages at once.</strong> Cantonese is written in Traditional characters and Mandarin in Simplified by default; switch either with 繁 / 简.</li>' +
@@ -521,7 +526,7 @@
       '<nav class="topic-nav" aria-label="Topics">' + sc.topics.map(function (t) { return '<a class="chip" href="#t-' + esc(t.id) + '">' + esc(t.title) + ' <span class="n">' + t.phrases.length + '</span></a>'; }).join('') + '</nav>' +
       '<div class="row-head" aria-hidden="true"><span>English</span><span><span class="lang-badge">粵</span>Cantonese</span><span><span class="lang-badge">普</span>Mandarin</span></div>' +
       sc.topics.map(function (t) {
-        return '<section class="topic" id="t-' + esc(t.id) + '"><h2>' + esc(t.title) + '</h2>' + (t.blurb ? '<p class="muted">' + esc(t.blurb) + '</p>' : '') +
+        return '<section class="topic" id="t-' + esc(t.id) + '"><h2 data-rt-cat="' + esc(sc.title + ' > ' + t.title) + '">' + esc(t.title) + '</h2>' + (t.blurb ? '<p class="muted">' + esc(t.blurb) + '</p>' : '') +
           '<div class="rows">' + t.phrases.map(function (p) { return miniRow(p.id); }).join('') + '</div></section>';
       }).join('');
   }
@@ -542,6 +547,7 @@
       '<p class="ph-who">' + (p.who === 'them' ? '<span class="who them">You’ll hear this</span>' : '<span class="who you">You say this</span>') + '</p></header>' +
       '<div class="pair">' + langCard(p, 'yue', sc) + langCard(p, 'cmn', sc) + '</div>' +
       '<section class="note-card" aria-labelledby="h-note"><h2 id="h-note">How to use it</h2><p>' + esc(p.note) + '</p></section>' +
+      '<section id="rt-complete" class="rt-slot" aria-label="Mark this phrase practiced"></section>' +
       (p.replies.length ? '<section class="replies" aria-labelledby="h-rep"><h2 id="h-rep">Replies you might hear</h2><div class="rows">' + p.replies.map(miniRow).join('') + '</div></section>' : '') +
       (answers.length ? '<section class="replies" aria-labelledby="h-ans"><h2 id="h-ans">This answers</h2><div class="rows">' + answers.map(miniRow).join('') + '</div></section>' : '') +
       '<nav class="pager" aria-label="Phrase navigation">' +
@@ -658,6 +664,14 @@
       '<p class="muted">Made by Weng (Weng Fei Fung) · <a href="https://github.com/Siphon880gh/learn-chinese" target="_blank" rel="noopener">Source on GitHub</a></p></div>';
   }
 
+  function renderDiary() {
+    document.title = 'Diary · Learn Chinese';
+    main.innerHTML = crumbs([['Scenarios', href('home')], ['Diary', '']]) +
+      '<header class="page-head plain"><div><h1>Practice diary</h1><p class="lede">Every phrase you marked practiced, newest first, with your badges. Kept in this browser.</p></div></header>' +
+      '<ul id="rt-diary-topics" class="rt-topics" aria-label="Topics you have practiced" hidden></ul>' +
+      '<div id="rt-diary"></div>';
+  }
+
   function renderSoon() {
     main.innerHTML = crumbs([['Scenarios', href('home')], ['Coming soon', '']]) +
       '<header class="page-head plain"><div><h1>Coming soon</h1><p class="lede">Reviews, quick checks, tone drills and the practice diary arrive in the next update. For now, pick a scenario and practice phrases.</p><p><a class="btn primary" href="' + href('home') + '">Back to scenarios</a></p></div></header>';
@@ -687,13 +701,16 @@
     else if (VIEW === 'settings') renderSettings();
     else if (VIEW === 'credits') renderCredits();
     else if (VIEW === 'home') renderHome();
+    else if (VIEW === 'diary') renderDiary();
     else renderSoon();
+    if (window.LCRetention && DATA) window.LCRetention.afterRender(VIEW, ID);
   }
 
   Promise.all([getJson(main.getAttribute('data-phrases')), getJson(main.getAttribute('data-chars'))]).then(function (res) {
     DATA = res[0];
     CHARS = res[1].chars || {};
     indexData();
+    if (window.LCRetention) window.LCRetention.setData(DATA);
     render();
     main.setAttribute('data-ready', '1');
   })['catch'](function (err) {

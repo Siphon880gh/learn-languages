@@ -97,6 +97,7 @@ header('Referrer-Policy: same-origin');
     <a class="brand" href="index.php" aria-label="Learn Chinese home"><span class="brand-mark" aria-hidden="true">中</span><span class="brand-text">Learn Chinese<small>粵 · 普</small></span></a>
     <nav class="nav" aria-label="Main">
       <a href="index.php"<?php echo $view === 'home' ? ' aria-current="page"' : ''; ?>>Scenarios</a>
+      <a href="index.php?view=diary"<?php echo $view === 'diary' ? ' aria-current="page"' : ''; ?>>Diary</a>
       <a href="index.php?view=settings"<?php echo $view === 'settings' ? ' aria-current="page"' : ''; ?>>Romanization</a>
       <a href="index.php?view=credits"<?php echo $view === 'credits' ? ' aria-current="page"' : ''; ?>>Credits</a>
     </nav>
@@ -116,6 +117,8 @@ header('Referrer-Policy: same-origin');
 <div id="sheet-root"></div>
 <script src="<?php echo h(asset('assets/romanize.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/chatgpt.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/retention-core.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/learn-chinese-retention.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/app.js')); ?>"></script>
 </body>
 </html>

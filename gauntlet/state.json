@@ -1,0 +1,38 @@
+{
+  "bar": "HelloChinese lesson UX + Pleco character sheet + Accent polish",
+  "maxRounds": 4,
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Viewable MVP",
+      "status": "won",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "LOSE",
+          "date": "2026-11-28",
+          "fixes": [
+            "Lone punctuation wrapped onto its own line under the ruby rows; group punctuation with its character",
+            "ChatGPT chevron showed before a chat was saved ([hidden] overridden by .btn display)",
+            "Legend markers looked like checkboxes; use plain labels",
+            "Hero sample phrase wrapped; use a short phrase",
+            "Phone header wrapped onto two lines",
+            "Cards stacked on iPad width; keep side by side down to 700px",
+            "Travel had no 'You'll hear' replies; add a replies topic and link it"
+          ]
+        },
+        {
+          "round": 2,
+          "verdict": "WIN",
+          "date": "2026-11-28",
+          "note": "Self-review against screenshots: no subagent was available for a separate critic context.",
+          "evidence": "scripts/verify.sh passed (php -l 7.4.33/8.1.13/8.2.0/8.4.14, 35 tests, smoke on 7.4.33 and 8.4.14, 211 phrase pages, no console errors)"
+        }
+      ]
+    },
+    { "id": "M2", "title": "Retention", "status": "todo", "rounds": [] },
+    { "id": "M3", "title": "Systems and script extras", "status": "todo", "rounds": [] },
+    { "id": "M4", "title": "Dialogues, quizzes and review", "status": "todo", "rounds": [] },
+    { "id": "M5", "title": "Dashboard and polish", "status": "todo", "rounds": [] }
+  ]
+}

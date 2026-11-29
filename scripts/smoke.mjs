@@ -91,6 +91,17 @@ async function run() {
   await page.click('.lang-yue [data-script="yue:trad"]');
   check(await page.locator('.lang-yue .chat-main').getAttribute('href').then((h) => h.startsWith('https://chatgpt.com/?prompt=')), 'phrase ChatGPT link uses ?prompt=');
   if (shots) await page.screenshot({ path: path.join(shotDir, 'phrase-desktop.png'), fullPage: true });
+  const pagerKids = await page.locator('.pager').evaluate((nav) => Array.from(nav.children).map((el) => el.hasAttribute('data-prev') ? 'prev' : el.hasAttribute('data-next') ? 'next' : el.hasAttribute('data-phrase-list') ? 'list' : 'pad'));
+  check(pagerKids[1] === 'list', 'phrase list button sits between previous and next');
+  check(/1 of \d+/.test(((await page.locator('[data-phrase-list]').innerText()) || '').replace(/\s+/g, ' ')), 'phrase list button shows the position in this topic');
+  await page.click('[data-phrase-list]');
+  await page.waitForSelector('.phrase-sheet');
+  const listed = await page.locator('.phrase-list a').count();
+  const counted = Number((((await page.locator('.phrase-sheet .muted').innerText()) || '').match(/of (\d+)/) || [])[1]);
+  check(listed === counted && listed > 1, 'phrase list shows every phrase in the topic');
+  check(/slowly/i.test(await page.locator('.phrase-list a[aria-current="page"]').innerText()), 'phrase list marks the open phrase');
+  await page.keyboard.press('Escape');
+  check(await page.locator('.sheet').count() === 0, 'Escape closes the phrase list');
 
   // Character sheet
   await page.locator('.lang-yue .glyph').first().click();

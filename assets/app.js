@@ -390,7 +390,38 @@
     if (!root.innerHTML) return;
     root.innerHTML = '';
     document.body.classList.remove('sheet-open');
+    var jump = q('[data-phrase-list]');
+    if (jump) jump.setAttribute('aria-expanded', 'false');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function openPhraseList(id) {
+    var e = PH[id];
+    if (!e) return;
+    var t = e.topic, n = t.phrases.length;
+    lastFocus = document.activeElement;
+    var root = q('#sheet-root');
+    var items = t.phrases.map(function (p, i) {
+      var current = p.id === id;
+      return '<li><a href="' + href('phrase', p.id) + '"' + (current ? ' aria-current="page"' : '') + '><span class="phrase-n">' + (i + 1) + '</span><span class="phrase-en">' + esc(p.en) + whoTag(p) + '</span></a></li>';
+    }).join('');
+    root.innerHTML =
+      '<div class="sheet-backdrop" data-close></div>' +
+      '<div class="sheet phrase-sheet" role="dialog" aria-modal="true" aria-labelledby="phrase-list-title">' +
+      '<div class="sheet-head"><div class="sheet-meta"><p class="eyebrow">Phrases</p><h2 id="phrase-list-title">' + esc(t.title) + '</h2>' +
+      '<p class="muted">' + (e.i + 1) + ' of ' + n + '</p></div>' +
+      '<button type="button" class="icon-btn" data-close aria-label="Close">' + ICONS.close + '</button></div>' +
+      '<div class="sheet-body"><ol class="phrase-list">' + items + '</ol></div></div>';
+    document.body.classList.add('sheet-open');
+    var jump = q('[data-phrase-list]');
+    if (jump) jump.setAttribute('aria-expanded', 'true');
+    var cur = q('.phrase-list [aria-current="page"]', root);
+    var sheet = q('.phrase-sheet', root);
+    if (cur && sheet && cur.getBoundingClientRect) {
+      var c = cur.getBoundingClientRect(), s = sheet.getBoundingClientRect();
+      var topLimit = s.top + 96;
+      if (c.top < topLimit || c.bottom > s.bottom - 24) sheet.scrollTop += c.top - topLimit;
+      cur.focus();
+    }
   }
 
   document.addEventListener('click', function (e) {
@@ -398,6 +429,8 @@
     if (!t.closest) return;
     var g = t.closest('[data-char]');
     if (g) { openSheet(g.getAttribute('data-char'), g.getAttribute('data-lang'), g.getAttribute('data-phrase')); return; }
+    var listBtn = t.closest('[data-phrase-list]');
+    if (listBtn) { openPhraseList(listBtn.getAttribute('data-phrase-list')); return; }
     if (t.closest('[data-close]')) { closeSheet(); return; }
     var say = t.closest('[data-say]');
     if (say) { speak(say.getAttribute('data-say'), say.getAttribute('data-text'), !!say.getAttribute('data-slow')); return; }
@@ -704,6 +737,7 @@
       (answers.length ? '<section class="replies" aria-labelledby="h-ans"><h2 id="h-ans">This answers</h2><div class="rows">' + answers.map(miniRow).join('') + '</div></section>' : '') +
       '<nav class="pager" aria-label="Phrase navigation">' +
       (prev ? '<a class="btn" data-prev href="' + href('phrase', prev) + '">' + ICONS.arrowL + '<span><small>Previous</small>' + esc(PH[prev].p.en) + '</span></a>' : '<span></span>') +
+      '<button type="button" class="btn pager-jump" data-phrase-list="' + esc(id) + '" aria-haspopup="dialog" aria-expanded="false"><span><small>Phrases</small>' + (e.i + 1) + ' of ' + n + '</span></button>' +
       (next ? '<a class="btn" data-next href="' + href('phrase', next) + '"><span><small>Next</small>' + esc(PH[next].p.en) + '</span>' + ICONS.arrowR + '</a>' : '<span></span>') +
       '</nav>';
     hydrateChat(main);

@@ -473,3 +473,13 @@ test('hub: publish respects cfg.hub false and the dashboard tracking switch', ()
     assert.strictEqual(C.hub.enabled('q'), true);
   } finally { delete global.localStorage; }
 });
+
+test('phone layout: the corner docks as a bottom bar and honors --rt-dock', () => {
+  const src = require('fs').readFileSync(require.resolve(path.join(__dirname, "..", "assets", "retention-core.js")), 'utf8');
+  assert.ok(/@media \(max-width:560px\)/.test(src), 'has a phone breakpoint');
+  assert.ok(/flex-direction:row;align-items:center;justify-content:flex-end/.test(src), 'phone corner is a row');
+  assert.ok(/left:0;right:0;padding:6px/.test(src), 'phone corner spans the bottom edge');
+  assert.ok(/bottom:calc\(var\(--rt-base-bottom\) \+ var\(--rt-dock,0px\)\)/.test(src), 'sits above an app dock');
+  assert.ok(/data-rt-ignore/.test(src), 'a dock can opt out of corner dodging');
+  assert.ok(/innerWidth <= 560\) \{ dodge = 0/.test(src), 'no completion-button dodge on phones');
+});

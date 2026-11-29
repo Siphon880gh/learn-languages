@@ -59,6 +59,11 @@
   function qa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function href(view, id) { return 'index.php' + (view && view !== 'home' ? '?view=' + view + (id ? '&id=' + encodeURIComponent(id) : '') : ''); }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  /* A romanization system's name that opens its guide (assets/systems-ui.js): learn the whole system in a window. */
+  function sysLink(lang, id, label) {
+    var s = systemById(lang, id);
+    return '<button type="button" class="sys-link" data-system="' + lang + ':' + id + '" aria-haspopup="dialog" title="Learn ' + esc(s ? s.name : label) + '">' + esc(label) + '</button>';
+  }
   function conv(lang, syl, sys) { return R.convert(lang, syl, sys) || syl; }
   function toneOf(lang, syl) { return R.toneOf(lang, syl) || 0; }
   function scriptText(side, lang) { return prefs.script[lang] === 'simp' ? side.simp : side.trad; }
@@ -78,6 +83,7 @@
     close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     arrowL: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     arrowR: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>',
     info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg>'
   };
 
@@ -334,7 +340,7 @@
     var rows = chosen.concat(R.SYSTEMS[lang].map(function (s) { return s.id; }).filter(function (id) { return chosen.indexOf(id) < 0; }));
     var table = '<table class="sys-table"><caption class="sr">' + L.name + ' readings of ' + esc(glyph) + ' in every system</caption><tbody>' + rows.map(function (id) {
       var s = systemById(lang, id);
-      return '<tr' + (chosen.indexOf(id) >= 0 ? ' class="chosen"' : '') + '><th scope="row">' + esc(s.short) + '</th><td>' + esc(conv(lang, rd.syl, id)) + '</td></tr>';
+      return '<tr' + (chosen.indexOf(id) >= 0 ? ' class="chosen"' : '') + '><th scope="row">' + sysLink(lang, id, s.short) + '</th><td>' + esc(conv(lang, rd.syl, id)) + '</td></tr>';
     }).join('') + '</tbody></table>';
     var others = (c[lang] || []).filter(function (s) { return s !== rd.syl; });
     var prompt = G.charPrompt({
@@ -450,14 +456,14 @@
       '<div class="seg" role="group" aria-label="' + L.name + ' script">' +
       '<button type="button" data-script="' + lang + ':trad" aria-pressed="' + (prefs.script[lang] === 'trad') + '" title="Traditional characters">繁</button>' +
       '<button type="button" data-script="' + lang + ':simp" aria-pressed="' + (prefs.script[lang] === 'simp') + '" title="Simplified characters">简</button></div></header>' +
-      '<p class="legend" aria-label="Rows under each character">' + systems.map(function (s, i) { return '<span class="lgd lgd' + i + '">' + esc(systemById(lang, s).short) + '</span>'; }).join('') +
+      '<p class="legend" aria-label="Rows under each character">' + systems.map(function (s, i) { return '<span class="lgd lgd' + i + '">' + sysLink(lang, s, systemById(lang, s).short) + '</span>'; }).join('') +
       '<a class="lgd-edit" href="' + href('settings') + '">Change</a></p>' +
       rubyBlock(lang, side, p.id) +
       (other !== text ? '<p class="alt-script" lang="' + LANG[lang].htmlLang[prefs.script[lang] === 'simp' ? 'trad' : 'simp'] + '"><span class="muted" lang="en">' + (prefs.script[lang] === 'simp' ? 'Traditional' : 'Simplified') + ':</span> ' + esc(other) + '</p>' : '') +
       '<div class="actions"><button type="button" class="btn primary" data-say="' + lang + '" data-text="' + esc(text) + '">' + ICONS.play + 'Listen</button>' +
       '<button type="button" class="btn" data-say="' + lang + '" data-slow="1" data-text="' + esc(text) + '">' + ICONS.slow + 'Slow</button>' +
       chatButton(G.threadKey('phrase', p.id, lang), prompt, 'Practice with ChatGPT') + '</div>' +
-      '<dl class="lines">' + systems.map(function (s) { return '<div><dt>' + esc(systemById(lang, s).short) + '</dt><dd>' + esc(romLine(lang, side, s)) + '</dd></div>'; }).join('') + '</dl>' +
+      '<dl class="lines">' + systems.map(function (s) { return '<div><dt>' + sysLink(lang, s, systemById(lang, s).short) + '</dt><dd>' + esc(romLine(lang, side, s)) + '</dd></div>'; }).join('') + '</dl>' +
       '</section>';
   }
 
@@ -706,7 +712,7 @@
   function renderSettings() {
     var sampleSyl = { yue: ['nei5', 'hou2'], cmn: ['ni3', 'hao3'] };
     main.innerHTML = crumbs([['Scenarios', href('home')], ['Romanization', '']]) +
-      '<header class="page-head plain"><div><h1>Romanization and script</h1><p class="lede">Choose which spelling systems appear under each character (up to ' + MAX_SYSTEMS + ' per language) and which characters each language uses. Saved in this browser.</p></div></header>' +
+      '<header class="page-head plain"><div><h1>Romanization and script</h1><p class="lede">Choose which spelling systems appear under each character (up to ' + MAX_SYSTEMS + ' per language) and which characters each language uses. Saved in this browser. Tap Learn beside any system, or tap any system name in the app, to study that whole system in a window you can minimize.</p></div></header>' +
       '<div class="settings-grid">' + LANGS.map(function (L) {
         var chosen = prefs.systems[L.id];
         return '<section class="set-card lang-' + L.id + '" aria-labelledby="s-' + L.id + '"><h2 id="s-' + L.id + '"><span class="lang-badge">' + L.short + '</span>' + L.name + '</h2>' +
@@ -716,10 +722,11 @@
           '<fieldset class="sys-set"><legend>Systems <span class="muted">· shown in this order</span></legend>' +
           R.SYSTEMS[L.id].map(function (s) {
             var on = chosen.indexOf(s.id) >= 0;
-            return '<label class="sys-opt"><input type="checkbox" data-sys="' + L.id + ':' + s.id + '"' + (on ? ' checked' : '') + '>' +
+            return '<div class="sys-row"><label class="sys-opt"><input type="checkbox" data-sys="' + L.id + ':' + s.id + '"' + (on ? ' checked' : '') + '>' +
               '<span class="sys-main"><span class="sys-name">' + esc(s.name) + (s.top ? ' <span class="tag">Top 3</span>' : '') + '</span>' +
               '<span class="sys-ex" lang="en">' + (L.id === 'yue' ? '你好 ' : '你好 ') + esc(sampleSyl[L.id].map(function (x) { return conv(L.id, x, s.id); }).join(' ')) + '</span>' +
-              '<span class="sys-note">' + esc(s.note) + '</span></span></label>';
+              '<span class="sys-note">' + esc(s.note) + '</span></span></label>' +
+              '<button type="button" class="btn small sys-learn" data-system="' + L.id + ':' + s.id + '" aria-haspopup="dialog" aria-label="Learn ' + esc(s.name) + '">' + ICONS.book + 'Learn</button></div>';
           }).join('') + '</fieldset>' +
           '<button type="button" class="btn ghost" data-reset-sys="' + L.id + '">Back to the top 3</button></section>';
       }).join('') + '</div>' +
@@ -868,7 +875,7 @@
   var COMPARE = { cmn: ['zhong1', 'xue2', 'qu4', 'ri4', 'nv3', 'si4', 'er2', 'jiong3'], yue: ['zoeng1', 'ceot1', 'joeng4', 'nei5', 'sik6', 'gwong2', 'jyut6', 'm4'] };
   function compareTable(lang) {
     var sys = R.SYSTEMS[lang];
-    return '<div class="table-wrap" tabindex="0" role="region" aria-label="' + LANG[lang].name + ' systems compared"><table class="compare"><thead><tr>' + sys.map(function (x) { return '<th scope="col">' + esc(x.short) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    return '<div class="table-wrap" tabindex="0" role="region" aria-label="' + LANG[lang].name + ' systems compared"><table class="compare"><thead><tr>' + sys.map(function (x) { return '<th scope="col">' + sysLink(lang, x.id, x.short) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       COMPARE[lang].map(function (syl) { return '<tr>' + sys.map(function (x) { return '<td>' + esc(conv(lang, syl, x.id)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   }
 
@@ -921,5 +928,5 @@
     main.setAttribute('data-ready', 'error');
   });
 
-  window.LearnChinese = { speak: speak, openSheet: openSheet, prefs: function () { return prefs; } };
+  window.LearnChinese = { speak: speak, openSheet: openSheet, prefs: function () { return prefs; }, toast: toast, toneSvg: toneSvg, chatButton: chatButton, hydrateChat: hydrateChat };
 })();

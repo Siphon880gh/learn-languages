@@ -119,6 +119,9 @@ header('Referrer-Policy: same-origin');
 <script src="<?php echo h(asset('assets/romanize.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/chatgpt.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/quiz.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/systems-data.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/systems.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/systems-ui.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/retention-core.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/learn-chinese-retention.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/app.js')); ?>"></script>

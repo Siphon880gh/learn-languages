@@ -1241,7 +1241,9 @@
     '.rt-ui :focus-visible{outline:2px solid var(--rt-accent);outline-offset:2px}',
     '.rt-ui ::selection{background:var(--rt-accent-soft)}',
     // corner
-    '.rt-ui .rt-corner,.rt-corner.rt-ui{position:fixed;z-index:9990;display:flex;flex-direction:column;gap:10px;bottom:max(18px,env(safe-area-inset-bottom))}',
+    '.rt-ui{--rt-base-bottom:max(18px,env(safe-area-inset-bottom))}',
+    // --rt-dock: height of any fixed bar the app docks at the bottom (set on :root by the app); the corner sits above it.
+    '.rt-ui .rt-corner,.rt-corner.rt-ui{position:fixed;z-index:9990;display:flex;flex-direction:column;gap:10px;bottom:calc(var(--rt-base-bottom) + var(--rt-dock,0px))}',
     '.rt-ui .rt-corner--bottom-right,.rt-corner--bottom-right.rt-ui{right:max(18px,env(safe-area-inset-right));align-items:flex-end}',
     '.rt-ui .rt-corner--bottom-left,.rt-corner--bottom-left.rt-ui{left:max(18px,env(safe-area-inset-left));align-items:flex-start}',
     '.rt-ui .rt-cbtn,.rt-cbtn.rt-ui{font:600 15px/1 var(--rt-font,inherit);color:var(--rt-heading);background:var(--rt-surface);border:1px solid var(--rt-line);box-shadow:var(--rt-shadow);height:46px;min-width:46px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px 0 13px;cursor:pointer;text-decoration:none;transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .18s}',
@@ -1419,6 +1421,14 @@
     '.rt-diary.rt-ui .rt-gallery ul{display:grid;gap:10px;border:0;border-radius:0;background:none;overflow:visible}',
     '.rt-diary.rt-ui .rt-gallery .rt-sec-h{margin-top:0}',
     '.rt-ui .rt-list li b{text-transform:none}',
+    // Phones: a slim bar docked along the bottom edge (with room reserved under the page) instead of floating buttons down the right edge, so it never sits over card edges and links.
+    '@media (max-width:560px){',
+    '.rt-ui{--rt-base-bottom:0px}',
+    '.rt-ui .rt-corner,.rt-corner.rt-ui,.rt-ui .rt-corner--bottom-right,.rt-corner--bottom-right.rt-ui,.rt-ui .rt-corner--bottom-left,.rt-corner--bottom-left.rt-ui{flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;left:0;right:0;padding:6px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:var(--rt-surface);border-top:1px solid var(--rt-line)}',
+    '.rt-ui .rt-cbtn.rt-xb,.rt-cbtn.rt-xb.rt-ui{min-width:40px;height:40px;box-shadow:none}',
+    '.rt-ui .rt-xb .rt-ic{flex-basis:38px;width:38px;height:38px}',
+    '.rt-ui .rt-xb[data-rt-open="1"] .rt-lbl{max-width:150px;padding-right:12px}',
+    '}',
     '@media (max-width:480px){.rt-pop{padding:22px 18px 14px}.rt-big b{font-size:30px}.rt-stats{gap:8px}.rt-stat{padding:12px}}',
     '@media (prefers-reduced-motion:no-preference){',
     '.rt-ui .rt-backdrop,.rt-backdrop.rt-ui{animation:rt-fade .24s ease-out}',
@@ -1559,6 +1569,7 @@
     var cs = global.getComputedStyle(n);
     if (cs.position !== 'fixed' && cs.position !== 'sticky') return false;
     if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+    if (n.hasAttribute('data-rt-ignore')) return false; // a bottom dock the app already reserves with --rt-dock
     return true;
   }
   /** Rects of visible fixed/sticky UI in the bottom half of the viewport (wrappers with pointer-events:none count by their visible children). */
@@ -1748,21 +1759,26 @@
         badgeBtn.setAttribute('aria-label', aria);
       }
     }
+    function readDock() {
+      var v = 0; try { v = parseFloat(global.getComputedStyle(doc.documentElement).getPropertyValue('--rt-dock')) || 0; } catch (e) { v = 0; }
+      return v > 0 ? v : 0;
+    }
     function place() {
+      var dock = readDock();
       var skip = function (n) { return stack.contains(n) || (sheet && sheet.contains(n)) || n.classList.contains('rt-banner') || n.classList.contains('rt-backdrop'); };
       var b = stack.getBoundingClientRect();
-      var res = cfg.corner ? { corner: cfg.corner, lift: 0 } : pickCorner(occupiedRects(skip, cfg.avoid), { w: Math.max(b.width, 60), h: Math.max(b.height, 46) }, { vw: global.innerWidth, vh: global.innerHeight, order: cfg.order, margin: 18 });
+      var res = cfg.corner ? { corner: cfg.corner, lift: 0 } : pickCorner(occupiedRects(skip, cfg.avoid), { w: Math.max(b.width, 60), h: Math.max(b.height, 46) }, { vw: global.innerWidth, vh: global.innerHeight - dock, order: cfg.order, margin: global.innerWidth <= 560 ? 0 : 18 });
       corner = res.corner; lift = res.lift || 0;
       try { global.localStorage.setItem(CORNER_KEY, corner); } catch (e) { /* private mode */ }
       stack.className = 'rt-ui rt-corner rt-corner--' + corner;
       stack.setAttribute('data-rt-corner', corner);
       apply();
-      spacer.style.height = Math.round(b.height + lift + 36) + 'px';
+      spacer.style.height = Math.round(b.height + lift + dock + 36) + 'px';
       if (sheet) placeSheet();
     }
     function apply() {
       var off = lift + dodge;
-      stack.style.bottom = off ? 'calc(max(18px, env(safe-area-inset-bottom)) + ' + Math.round(off) + 'px)' : '';
+      stack.style.bottom = off ? 'calc(var(--rt-base-bottom) + var(--rt-dock, 0px) + ' + Math.round(off) + 'px)' : '';
     }
     function placeSheet() {
       var b = stack.getBoundingClientRect();
@@ -1777,6 +1793,8 @@
       ticking = false;
       var prev = dodge; dodge = 0; apply();
       var b = stack.getBoundingClientRect(), need = 0;
+      // On phones the bar is docked and the page scrolls past it, so nothing needs to be dodged.
+      if (global.innerWidth <= 560) { dodge = 0; if (prev) apply(); return; }
       Array.prototype.forEach.call(doc.querySelectorAll('[data-rt-mark-complete],[data-rt-mark-again],[data-rt-complete-control]'), function (n) {
         var r = n.getBoundingClientRect();
         if (r.width && overlaps({ left: b.left, right: b.right, top: b.top, bottom: b.bottom }, r)) need = Math.max(need, b.bottom - r.top + 10);

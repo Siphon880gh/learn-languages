@@ -85,7 +85,26 @@
   }
 
   function threadKey(kind, a, b) {
+    if (kind === 'system') return 'system:' + a;
     return kind === 'char' ? 'char:' + a + ':' + b : 'phrase:' + a + ':' + b;
+  }
+
+  /* opts: {lang, name, short, base (the system the examples are listed in), samples:[{char, spelling}]} */
+  function systemPrompt(opts) {
+    var lang = LANG_NAME[opts.lang] || 'Chinese';
+    var nm = opts.short || opts.name;
+    var lines = [];
+    lines.push('Teach me ' + opts.name + ', a romanization system for ' + lang + ', as a patient tutor.');
+    if (opts.samples && opts.samples.length) {
+      lines.push('Examples in ' + nm + ': ' + opts.samples.map(function (x) { return x.char + ' = ' + x.spelling; }).join(', ') + '.');
+    }
+    lines.push('');
+    lines.push('1. In five short points, explain how ' + nm + ' writes the initials, the finals and the tones, and where it differs from ' + (opts.base || 'the other systems') + '.');
+    lines.push('2. Quiz me one item at a time: show a syllable in ' + nm + ' and have me say it out loud, then say it for me and score me from 1 to 10 on the initial, the final and the tone.');
+    lines.push('3. If I miss a tone, replay it slowly and give me a minimal pair so I can hear the difference.');
+    lines.push('4. After five items, tell me which sounds or symbols to review.');
+    lines.push('Keep each turn short and wait for my answer before moving on.');
+    return lines.join('\n');
   }
 
   /* ---- IndexedDB thread store {key, url, label, updatedAt}; falls back to memory if IndexedDB is blocked ---- */
@@ -183,6 +202,7 @@
     chatgptUrl: chatgptUrl,
     charPrompt: charPrompt,
     phrasePrompt: phrasePrompt,
+    systemPrompt: systemPrompt,
     parseThreadUrl: parseThreadUrl,
     threadKey: threadKey,
     getThread: getThread,

@@ -72,6 +72,23 @@ async function run() {
   const firstRow = await page.locator('.row .row-en').first().textContent();
   check(/interpreter/i.test(firstRow), 'hospital teaches the interpreter phrase first');
   check(await page.locator('.row').count() >= 40, 'hospital lists 40+ phrases');
+  check(await page.locator('.toc .is-collection').count() >= 4, 'scenario toc lists phrase collections');
+  check(await page.locator('.toc .is-conversation').count() >= 4, 'scenario toc lists conversations');
+  check(await page.locator('.toc .is-collection .toc-ico').count() >= 4 && await page.locator('.toc .is-conversation .toc-ico').count() >= 4, 'toc icons differ for collections and conversations');
+  const ellipsis = await page.locator('.toc-label').first().evaluate((el) => getComputedStyle(el).textOverflow);
+  check(ellipsis === 'ellipsis', 'toc titles truncate with an ellipsis');
+  const longTitle = await page.locator('.toc .is-collection').first().locator('a').getAttribute('title');
+  check(longTitle && longTitle.length > 12, 'toc keeps the full title for the hover tip');
+  await page.locator('[id="dl-hospital.pain-check"]').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page.waitForTimeout(80);
+  check(await page.locator('.toc a[aria-current="location"]').getAttribute('href') === '#dl-hospital.pain-check', 'toc follows the conversation in view');
+  await page.locator('#t-pain').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page.waitForTimeout(80);
+  check(await page.locator('.toc a[aria-current="location"]').getAttribute('href') === '#t-pain', 'toc follows the phrase collection in view');
+  await page.click('.toc-toggle');
+  check(await page.locator('.toc.is-collapsed').count() === 1, 'toc collapses');
+  await page.click('.toc-toggle');
+  check(await page.locator('.toc.is-collapsed').count() === 0, 'toc expands');
   if (shots) await page.screenshot({ path: path.join(shotDir, 'scenario-hospital.png') });
 
   // Phrase page

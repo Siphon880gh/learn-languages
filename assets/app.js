@@ -84,7 +84,9 @@
     arrowL: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     arrowR: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>',
-    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg>'
+    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg>',
+    list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h8"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg>',
+    talk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.2 4 19.5l3.1-1.2A8 8 0 1 0 5 16.2z"/></svg>'
   };
 
   /* ---------- data ---------- */
@@ -697,6 +699,103 @@
       '</ol></section>';
   }
 
+  /* Right-hand contents: phrase collections and the conversation under each one.
+     Collapsed state stays in this browser. Unset means open on a wide window. */
+  var TOC_KEY = 'learn-chinese-toc-v1';
+  function tocCollapsed() {
+    try {
+      var v = localStorage.getItem(TOC_KEY);
+      if (v === 'open') return false;
+      if (v === 'shut') return true;
+    } catch (e) {}
+    return window.innerWidth < 1100;
+  }
+  function setTocCollapsed(nav, collapsed, save) {
+    nav.classList.toggle('is-collapsed', collapsed);
+    var btn = q('.toc-toggle', nav);
+    if (btn) {
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.setAttribute('title', collapsed ? 'Expand contents' : 'Collapse contents');
+      var lab = q('.toc-toggle-label', btn);
+      if (lab) lab.textContent = collapsed ? 'Expand contents' : 'Collapse contents';
+    }
+    if (save) { try { localStorage.setItem(TOC_KEY, collapsed ? 'shut' : 'open'); } catch (e2) {} }
+  }
+  function tocLink(kind, id, title) {
+    var conversation = kind === 'conversation';
+    var label = (conversation ? 'Conversation: ' : 'Phrase collection: ') + title;
+    return '<li class="toc-item ' + (conversation ? 'is-conversation' : 'is-collection') + '">' +
+      '<a href="#' + esc(id) + '" data-toc-link="' + esc(id) + '" aria-label="' + esc(label) + '" title="' + esc(title) + '">' +
+      '<span class="toc-mark" aria-hidden="true"></span>' +
+      '<span class="toc-ico" aria-hidden="true">' + (conversation ? ICONS.talk : ICONS.list) + '</span>' +
+      '<span class="toc-label">' + esc(title) + '</span></a></li>';
+  }
+  function tocHtml(sc) {
+    var collapsed = tocCollapsed();
+    var items = [];
+    sc.topics.forEach(function (t) {
+      items.push(tocLink('collection', 't-' + t.id, t.title));
+      (t.dialogues || []).forEach(function (d) {
+        items.push(tocLink('conversation', 'dl-' + d.id, d.title));
+      });
+    });
+    return '<nav class="toc' + (collapsed ? ' is-collapsed' : '') + '" aria-label="On this page">' +
+      '<div class="toc-head"><p class="toc-kicker">On this page</p>' +
+      '<button type="button" class="toc-toggle" aria-expanded="' + (collapsed ? 'false' : 'true') + '" aria-controls="toc-list" title="' + (collapsed ? 'Expand contents' : 'Collapse contents') + '">' +
+      '<span class="toc-ico-open" aria-hidden="true">' + ICONS.chevron + '</span>' +
+      '<span class="toc-ico-shut" aria-hidden="true">' + ICONS.list + '</span>' +
+      '<span class="sr toc-toggle-label">' + (collapsed ? 'Expand contents' : 'Collapse contents') + '</span></button></div>' +
+      '<ol class="toc-list" id="toc-list">' + items.join('') + '</ol></nav>';
+  }
+  function focusHash() {
+    var id = (location.hash || '').slice(1);
+    if (!id) return;
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var el = document.getElementById(id);
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  /* The section whose heading has passed the top band is the current one. */
+  function updateToc() {
+    var nav = q('.toc');
+    if (!nav) return;
+    var links = qa('[data-toc-link]', nav);
+    if (!links.length) return;
+    var line = 132;
+    var current = links[0].getAttribute('data-toc-link');
+    var i, id, el, top;
+    for (i = 0; i < links.length; i++) {
+      id = links[i].getAttribute('data-toc-link');
+      el = document.getElementById(id);
+      if (!el) continue;
+      top = el.getBoundingClientRect().top;
+      if (top <= line) current = id;
+    }
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 8) {
+      current = links[links.length - 1].getAttribute('data-toc-link');
+    }
+    var currentLink = null;
+    for (i = 0; i < links.length; i++) {
+      var on = links[i].getAttribute('data-toc-link') === current;
+      links[i].parentNode.classList.toggle('is-current', on);
+      if (on) {
+        links[i].setAttribute('aria-current', 'location');
+        currentLink = links[i];
+      } else links[i].removeAttribute('aria-current');
+    }
+    if (!currentLink) return;
+    var nb = nav.getBoundingClientRect();
+    var lb = currentLink.getBoundingClientRect();
+    if (lb.top < nb.top) nav.scrollTop -= (nb.top - lb.top);
+    else if (lb.bottom > nb.bottom) nav.scrollTop += (lb.bottom - nb.bottom);
+  }
+  var tocTick = 0;
+  function onTocScroll() {
+    if (tocTick) return;
+    var schedule = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+    tocTick = schedule(function () { tocTick = 0; updateToc(); });
+  }
+
   function renderScenario(id) {
     var sc = null;
     DATA.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
@@ -707,13 +806,18 @@
       noticeBox(sc) +
       '<div class="sc-actions"><a class="btn primary" href="' + href('quiz', sc.id) + '">Quick check: 8 questions</a>' +
       (window.LCRetention && window.LCRetention.dueCount() ? '<a class="btn" href="' + href('review') + '">Review missed questions (' + window.LCRetention.dueCount() + ')</a>' : '') + '</div>' +
+      '<div class="sc-body">' + tocHtml(sc) +
+      '<div class="sc-main">' +
       '<nav class="topic-nav" aria-label="Topics">' + sc.topics.map(function (t) { return '<a class="chip" href="#t-' + esc(t.id) + '">' + esc(t.title) + ' <span class="n">' + t.phrases.length + '</span></a>'; }).join('') + '</nav>' +
       '<div class="row-head" aria-hidden="true"><span>English</span><span><span class="lang-badge">粵</span>Cantonese</span><span><span class="lang-badge">普</span>Mandarin</span></div>' +
       sc.topics.map(function (t) {
         return '<section class="topic" id="t-' + esc(t.id) + '"><h2 data-rt-cat="' + esc(sc.title + ' > ' + t.title) + '">' + esc(t.title) + '</h2>' + (t.blurb ? '<p class="muted">' + esc(t.blurb) + '</p>' : '') +
           '<div class="rows">' + t.phrases.map(function (p) { return miniRow(p.id); }).join('') + '</div>' +
           (t.dialogues || []).map(dialogueCard).join('') + '</section>';
-      }).join('');
+      }).join('') +
+      '</div></div>';
+    focusHash();
+    updateToc();
   }
 
   function renderPhrase(id) {
@@ -921,6 +1025,23 @@
   function renderMissing() {
     main.innerHTML = '<header class="page-head plain"><div><h1>Not found</h1><p class="lede">That phrase or scenario does not exist (it may have been renamed).</p><p><a class="btn primary" href="' + href('home') + '">Back to scenarios</a></p></div></header>';
   }
+
+  window.addEventListener('scroll', onTocScroll, false);
+  window.addEventListener('resize', onTocScroll, false);
+  window.addEventListener('hashchange', updateToc, false);
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var nav = q('.toc');
+    if (!nav) return;
+    if (e.target.closest('.toc-toggle')) {
+      setTocCollapsed(nav, !nav.classList.contains('is-collapsed'), true);
+      return;
+    }
+    if (window.innerWidth >= 1100) return;
+    if (e.target.closest('.toc a') || !e.target.closest('.toc')) {
+      if (!nav.classList.contains('is-collapsed')) setTocCollapsed(nav, true, true);
+    }
+  });
 
   /* Script toggles on the phrase page re-render in place. */
   main.addEventListener('click', function (e) {

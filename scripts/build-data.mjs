@@ -86,11 +86,17 @@ for (const sc of scenarios.sort((x, y) => x.order - y.order)) {
       to.phrases.push(po); phraseCount++;
     }
     for (const d of t.dialogues) {
-      const dd = { id: sc.id + '.' + d.id, title: d.title || d.id, lines: [] };
+      const dd = { id: sc.id + '.' + d.id, title: d.title || d.id, blurb: d.blurb || '', lines: [] };
       d.lines.forEach((l, k) => {
-        if (!l.yue || !l.cmn) return;
+        let src = l;
+        if (l.ref) {
+          for (const tt of sc.topics) for (const pp of tt.phrases) if (pp.id === l.ref) src = pp;
+          if (src === l) return;
+        }
+        if (!src.yue || !src.cmn) return;
         const where = sc.id + '/' + d.id + '#' + (k + 1);
-        const lo = { who: l.who, en: l.en, yue: scripts('yue', l.yue, where), cmn: scripts('cmn', l.cmn, where) };
+        const lo = { who: l.who, en: src.en, yue: scripts('yue', src.yue, where), cmn: scripts('cmn', src.cmn, where) };
+        if (l.ref) lo.ref = sc.id + '.' + l.ref;
         crossCheck(where, 'yue', lo.yue); crossCheck(where, 'cmn', lo.cmn);
         for (const L of [lo.yue, lo.cmn]) L.tokens.forEach((x) => { if (x.t) { charSet.add(x.t); charSet.add(x.s); } });
         dd.lines.push(lo);

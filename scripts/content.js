@@ -5,6 +5,7 @@
  *   ## topic: <id>          then title, blurb
  *   > phrase: <id>          then en, yue, cmn, note, who (you|them), replies (comma list)
  *   @ dialogue: <id>        then title, then lines "- you: <English>" / "- them: <English>" followed by "  yue: ..." "  cmn: ..."
+ *                           or "- you: =<phrase id>" to reuse a phrase from the same scenario (it links to that phrase)
  * Language lines: "<chars> | <syllables>" or "<chars> / <other script> | <syllables>".
  * yue is written in Traditional (the optional second form is Simplified); cmn in Simplified (second form is Traditional).
  */
@@ -66,6 +67,11 @@ function parse(source, fileName) {
       item = { kind: 'dialogue', id: m[1], line: n + 1, title: '', lines: [] };
       topic.dialogues.push(item); dline = null; return;
     }
+    if ((m = /^- (you|them):\s*=(\S+)$/.exec(line))) {
+      if (!item || item.kind !== 'dialogue') return err(n, 'dialogue line outside a dialogue');
+      dline = { who: m[1], ref: m[2], en: '', yue: null, cmn: null, line: n + 1 };
+      item.lines.push(dline); return;
+    }
     if ((m = /^- (you|them):\s*(.+)$/.exec(line))) {
       if (!item || item.kind !== 'dialogue') return err(n, 'dialogue line outside a dialogue');
       dline = { who: m[1], en: m[2].trim(), yue: null, cmn: null, line: n + 1 };
@@ -112,7 +118,10 @@ function validate(scenarios, R) {
         });
       });
       t.dialogues.forEach(function (d) {
+        if (!d.title) errors.push(sc.id + '/' + d.id + ': dialogue has no title');
+        if (d.lines.length < 3) errors.push(sc.id + '/' + d.id + ': a dialogue needs at least 3 lines');
         d.lines.forEach(function (l) {
+          if (l.ref) return;
           ['yue', 'cmn'].forEach(function (lang) {
             if (!l[lang]) { errors.push(sc.id + '/' + d.id + ' line ' + l.line + ': missing ' + lang); return; }
             l[lang].rom.forEach(function (s) { if (R && !R.parse(lang, s)) errors.push(sc.id + '/' + d.id + ': invalid ' + lang + ' syllable "' + s + '"'); });
@@ -123,6 +132,9 @@ function validate(scenarios, R) {
     sc.topics.forEach(function (t) {
       t.phrases.forEach(function (p) {
         p.replies.forEach(function (r) { if (!ids[sc.id + '/' + r]) errors.push(sc.id + '/' + p.id + ': reply "' + r + '" not found'); });
+      });
+      t.dialogues.forEach(function (d) {
+        d.lines.forEach(function (l) { if (l.ref && !ids[sc.id + '/' + l.ref]) errors.push(sc.id + '/' + d.id + ' line ' + l.line + ': phrase "' + l.ref + '" not found'); });
       });
     });
   });

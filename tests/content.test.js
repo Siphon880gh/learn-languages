@@ -79,3 +79,27 @@ test('align gives each Han character one syllable and skips punctuation and Lati
   assert.deepStrictEqual(a.tokens.filter((t) => t.c).map((t) => t.r), ['nei5', 'hou2']);
   assert.ok(C.align('你好', ['nei5']).error);
 });
+
+test('every topic has a dialogue of 3+ lines, and phrase references resolve', () => {
+  for (const sc of data.scenarios) for (const t of sc.topics) {
+    assert.ok(t.dialogues.length >= 1, sc.id + '/' + t.id + ' has no dialogue');
+    for (const d of t.dialogues) {
+      assert.ok(d.title, d.id + ' title');
+      assert.ok(d.lines.length >= 3, d.id + ' lines');
+      for (const l of d.lines) {
+        assert.ok(l.en && l.yue && l.cmn, d.id + ' line');
+        assert.ok(l.who === 'you' || l.who === 'them');
+        if (l.ref) assert.ok(data.scenarios.some((s) => s.topics.some((tt) => tt.phrases.some((p) => p.id === l.ref))), l.ref);
+      }
+    }
+  }
+});
+
+test('a dialogue line can reuse a phrase with =id, and a bad reference is an error', () => {
+  const src = '# scenario: s\ntitle: S\n## topic: t\ntitle: T\n> phrase: hi\nen: Hi\nyue: 你好 | nei5 hou2\ncmn: 你好 | ni3 hao3\nnote: n\n@ dialogue: d\ntitle: D\n- you: =hi\n- them: =hi\n- you: =nope\n';
+  const r = C.parse(src, 'x.txt');
+  assert.deepStrictEqual(r.errors, []);
+  const errs = C.validate(r.scenarios, R);
+  assert.strictEqual(errs.length, 1);
+  assert.match(errs[0], /phrase "nope" not found/);
+});

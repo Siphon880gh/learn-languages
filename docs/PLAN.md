@@ -59,9 +59,10 @@ A milestone **WINS** only if a fresh critic, looking at screenshots and using th
 - Missed questions feed `recordAnswer` (review after 1, 3, 7 days); `?view=review` re-asks due questions by their stable ids (`assets/quiz.js`, unit tested).
 - Tone drills live on the tone guide (minimal sets with audio) and in the tone questions.
 
-### M5: Dashboard and polish
+### M5: Dashboard and polish ✅ (Nov 28, 2026)
 - Add `{ id: 'learn-chinese', name: 'Learn Chinese', group: 'Apps', path: 'app/learn-chinese/' }` to the learning dashboard's `apps.js`.
 - Final critic pass on every page, refreshed screenshots, README update.
+- The hub snapshot reads the first module, so the first module is "every phrase" (211); the dashboard card shows done of 211.
 
 ## Loops
 

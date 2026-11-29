@@ -92,8 +92,26 @@
     {
       "id": "M5",
       "title": "Dashboard and polish",
-      "status": "todo",
-      "rounds": []
+      "status": "won",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "LOSE",
+          "date": "2026-11-28",
+          "fixes": [
+            "Dashboard card counted only the first scenario (59) because the hub reads modules[0]; add an 'every phrase' module first (211)",
+            "Home heading read 'Start with Could you say...?'; quote the phrase title",
+            "Smoke read the dashboard snapshot before its debounced write; wait for it"
+          ]
+        },
+        {
+          "round": 2,
+          "verdict": "WIN",
+          "date": "2026-11-28",
+          "note": "Self-review against screenshots (home, phrase desktop/phone, learning-dashboard). Known minor: on phones the faded corner buttons sit over the right edge of the cards, same as Accent.",
+          "evidence": "scripts/verify.sh passed: php -l 7.4.33/8.1.13/8.2.0/8.4.14, 81 tests, 56 smoke checks + all 211 phrase pages on 7.4.33 and 8.4.14; MAMP Apache PHP 7.4.33 serves the app, refuses a multipart upload with 413, and the learning dashboard shows the Learn Chinese card at 1 of 211"
+        }
+      ]
     }
   ]
 }

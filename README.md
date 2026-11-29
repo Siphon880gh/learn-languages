@@ -22,7 +22,7 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 - **Tone guide** with drawn contours, minimal sets (妈 麻 马 骂 吗 / 詩 史 試 時 市 事) you can hear, Cantonese short syllables, and notes on tone changes. The Romanization page also compares tricky syllables across all 13 systems.
 - **Tap any character** for a Pleco-style sheet: Traditional and Simplified forms, an English gloss, the reading in both languages, a drawn tone contour, the reading in every system, other readings, Listen / Slow, and "Practice with ChatGPT".
 - **ChatGPT practice with saved chats** (same pattern as the Accent app). The button opens ChatGPT with a ready-made prompt asking it to say the phrase or character, have you say it, and score your initials, finals and tones. Paste the chat link back once and the button becomes "Continue in ChatGPT" for that phrase or character. The chevron starts a new chat or forgets the saved one. Links are kept in this browser (IndexedDB).
-- **One new phrase a day** (learning-retention): "Mark practiced" at the end of every phrase (opening, audio or ChatGPT never counts; a phrase practiced on an earlier day can be marked reviewed for half credit), a welcome summary once a day (can be turned off), corner buttons for streak, diary and badges, a 30-day activity strip, finish-date forecasts per scenario, days-ago badges on phrases and topics, a highlight for practiced / not yet practiced phrases, a practice diary, opt-in reminders, and "welcome back" instead of streak guilt. Progress feeds Weng's learning dashboard (`learn-chinese`).
+- **One new phrase a day** (learning-retention): "Mark practiced" at the end of every phrase (opening, audio or ChatGPT never counts; a phrase practiced on an earlier day can be marked reviewed for half credit), a welcome summary once a day (can be turned off), corner buttons for streak, diary and badges, a 30-day activity strip, finish-date forecasts per scenario, days-ago badges on phrases and topics, a highlight for practiced / not yet practiced phrases, a practice diary, opt-in reminders, and "welcome back" instead of streak guilt. Progress feeds Weng's learning dashboard (`learn-chinese`, counted out of all 211 phrases) when both are served from the same host.
 - **Hospital pack safety.** It opens with "I'll get an interpreter for you" and shows a basic-care-only notice on every page.
 - **Tone colors** are always paired with tone marks or numbers, never color alone. Light and dark themes, 44px touch targets, keyboard support (← → between phrases, Esc closes the sheet), reduced motion respected.
 
@@ -41,6 +41,10 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 | Daily summary | Progress panel | Diary and badges |
 | --- | --- | --- |
 | ![Welcome summary](docs/screenshots/welcome-popover.png) | ![Progress panel](docs/screenshots/progress-panel.png) | ![Diary](docs/screenshots/diary.png) |
+
+| Learning dashboard |
+| --- |
+| ![Learning dashboard](docs/screenshots/learning-dashboard.png) |
 
 ## Run it
 
@@ -82,7 +86,7 @@ npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smok
 - Romanization conversion lives in `assets/romanize.js` with golden-value tests in `tests/romanize.test.js`.
 - Plan and milestones: [docs/PLAN.md](docs/PLAN.md). Loop prompts: [docs/prompts/](docs/prompts/).
 
-**Verified (Nov 28, 2026):** `php -l` clean on PHP 7.4.33, 8.1.13, 8.2.0 and 8.4.14; the guard tests pass on 7.4.33, 8.1.13, 8.2.0 and 8.4.14; the browser smoke (all 211 phrase pages, no console errors) passes on 7.4.33 and 8.4.14.
+**Verified (Nov 28, 2026):** `php -l` clean on PHP 7.4.33, 8.1.13, 8.2.0 and 8.4.14; 81 tests pass, including the upload guard on all four; the browser smoke (56 checks plus all 211 phrase pages, no console errors) passes on 7.4.33 and 8.4.14. Under MAMP Apache (PHP 7.4.33) the `.htaccess` loads cleanly and a multipart upload gets 413.
 
 ### The ChatGPT link parameter
 

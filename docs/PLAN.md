@@ -49,9 +49,9 @@ A milestone **WINS** only if a fresh critic, looking at screenshots and using th
 - Welcome popover, corner progress and diary buttons, 30-day activity strip, forecasts, badges with a gallery, days-ago recency on rows and tiles, opt-in reminders, diary page.
 - Hub id `learn-chinese` for the learning dashboard. Tests copied from Accent (`TZ=America/Los_Angeles`).
 
-### M3: Systems and script extras
-- Systems page examples for every syllable type, side-by-side comparison table, per-system notes on where each is used (Taiwan Zhuyin, HK Jyutping, older textbooks Yale / Wade–Giles / Sidney Lau).
-- Tone guide page with contours and minimal pairs for both languages.
+### M3: Systems and script extras ✅ (Nov 28, 2026)
+- Romanization page: a comparison table of tricky syllables in all 13 systems, with notes on where each is used (Taiwan Zhuyin, HK Jyutping, older textbooks Yale / Wade–Giles / Sidney Lau).
+- Tone guide (`?view=tones`): contours on the Chao scale, minimal sets (妈麻马骂吗, 詩史試時市事) with audio, Cantonese checked syllables, and notes on third-tone sandhi, 一/不, the neutral tone and Cantonese changed tones. The character sheet links to it.
 
 ### M4: Dialogues, quizzes and review
 - 1–2 short dialogues per topic (you / them lines in both languages).

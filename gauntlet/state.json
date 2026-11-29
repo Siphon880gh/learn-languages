@@ -56,8 +56,24 @@
     {
       "id": "M3",
       "title": "Systems and script extras",
-      "status": "todo",
-      "rounds": []
+      "status": "won",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "LOSE",
+          "date": "2026-11-28",
+          "fixes": [
+            "Smoke checked the comparison table on the wrong page; visit the Romanization page first"
+          ]
+        },
+        {
+          "round": 2,
+          "verdict": "WIN",
+          "date": "2026-11-28",
+          "note": "Self-review of tones.png and the Romanization page.",
+          "evidence": "smoke: 5 + 6 tone cards with contours, 2 comparison tables"
+        }
+      ]
     },
     {
       "id": "M4",

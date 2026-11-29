@@ -156,6 +156,49 @@ async function run() {
   await ctx.close();
 
 
+  // ---- Dialogues, quick check, review (M4)
+  {
+    const m4 = await newPage();
+    const pg = m4.page;
+    await pg.goto(base + 'index.php?view=scenario&id=family'); await ready(pg);
+    check(await pg.locator('.dialogue').count() === 6, 'family shows a conversation for each of its 6 topics');
+    check(await pg.locator('.dialogue').first().locator('.dl-line a').count() >= 3, 'conversation lines link to their phrases');
+    if (shots) { await pg.locator('.dialogue').first().scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(shotDir, 'dialogue.png') }); }
+    await pg.goto(base + 'index.php?view=quiz&id=travel'); await ready(pg);
+    let answered = 0;
+    for (let k = 0; k < 8; k++) {
+      await pg.waitForSelector('.q-opt');
+      if (k === 0 && shots) await pg.screenshot({ path: path.join(shotDir, 'quick-check.png') });
+      await pg.locator('.q-opt').first().click();
+      await pg.waitForSelector('.q-next');
+      if (k === 1 && shots) await pg.screenshot({ path: path.join(shotDir, 'quick-check-feedback.png') });
+      answered++;
+      await pg.click('.q-next');
+    }
+    await pg.waitForSelector('[data-quiz-result]');
+    check(answered === 8, 'quick check runs 8 questions to a result');
+    check(await pg.locator('#rt-quiz-complete [data-rt-mark-complete], #rt-quiz-complete[data-rt-state]').count() >= 1, 'quick check page shows its Complete card');
+    const rv = await pg.evaluate(() => { const d = JSON.parse(localStorage.getItem('learn-chinese-retention-v1')); return Object.keys(d.retention.review || {}).length; });
+    const res = await pg.locator('[data-quiz-result]').getAttribute('data-quiz-result');
+    check(rv > 0 || res === 'pass', 'missed questions are scheduled for review');
+    // make one question due today and review it
+    await pg.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('learn-chinese-retention-v1'));
+      const now = new Date(); const day = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      d.retention.review = { 'tone:family.speak-slowly:yue:4': { unitId: 'phrase:family.speak-slowly', title: 'x', href: null, dueOn: day, step: 0, wrongAt: now.toISOString() } };
+      localStorage.setItem('learn-chinese-retention-v1', JSON.stringify(d));
+    });
+    await pg.goto(base + 'index.php?view=review'); await ready(pg);
+    await pg.waitForSelector('.q-opt');
+    check((await pg.locator('.q-glyph').textContent()).trim() === '講', 'review asks the due tone question');
+    await pg.locator('.q-opt[data-answer="2"]').click();
+    await pg.click('.q-next');
+    await pg.waitForSelector('.q-result');
+    const step = await pg.evaluate(() => JSON.parse(localStorage.getItem('learn-chinese-retention-v1')).retention.review['tone:family.speak-slowly:yue:4']);
+    check(step && step.step === 1, 'a right answer moves the review to the next gap (3 days)');
+    await m4.ctx.close();
+  }
+
   // ---- Retention (M2)
   {
     const fresh = await newPage(null, true);

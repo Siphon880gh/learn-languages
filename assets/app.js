@@ -1026,6 +1026,42 @@
     main.innerHTML = '<header class="page-head plain"><div><h1>Not found</h1><p class="lede">That phrase or scenario does not exist (it may have been renamed).</p><p><a class="btn primary" href="' + href('home') + '">Back to scenarios</a></p></div></header>';
   }
 
+  function setScenarioMenu(open) {
+    var btn = q('.nav-caret');
+    var menu = document.getElementById('scenario-menu');
+    var drop = q('.nav-drop');
+    if (!btn || !menu) return;
+    if (drop) drop.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Hide conversations' : 'Conversations');
+    if (open) menu.removeAttribute('hidden');
+    else menu.setAttribute('hidden', '');
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    if (e.target.closest('.nav-caret')) {
+      var btn = q('.nav-caret');
+      setScenarioMenu(!btn || btn.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+    if (e.target.closest('#scenario-menu a')) {
+      setScenarioMenu(false);
+      return;
+    }
+    if (!e.target.closest('.nav-drop')) setScenarioMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var menu = document.getElementById('scenario-menu');
+    if (!menu || menu.hasAttribute('hidden')) return;
+    var inside = menu.contains(document.activeElement);
+    setScenarioMenu(false);
+    if (inside) {
+      var btn = q('.nav-caret');
+      if (btn) btn.focus();
+    }
+  });
+
   window.addEventListener('scroll', onTocScroll, false);
   window.addEventListener('resize', onTocScroll, false);
   window.addEventListener('hashchange', updateToc, false);

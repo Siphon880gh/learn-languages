@@ -62,6 +62,40 @@ function lc_page_title($view, $id, array $data)
     return isset($names[$view]) ? $names[$view] . ' · ' . $base : $base;
 }
 
+/** Conversations grouped under each scenario, for the nav dropdown. */
+function lc_conversation_menu(array $data)
+{
+    $talk = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.2 4 19.5l3.1-1.2A8 8 0 1 0 5 16.2z"/></svg>';
+    $html = '';
+    if (empty($data['scenarios']) || !is_array($data['scenarios'])) {
+        return '';
+    }
+    foreach ($data['scenarios'] as $sc) {
+        if (empty($sc['id']) || empty($sc['title']) || empty($sc['topics']) || !is_array($sc['topics'])) {
+            continue;
+        }
+        $links = '';
+        foreach ($sc['topics'] as $t) {
+            if (empty($t['dialogues']) || !is_array($t['dialogues'])) {
+                continue;
+            }
+            foreach ($t['dialogues'] as $d) {
+                if (empty($d['id']) || empty($d['title'])) {
+                    continue;
+                }
+                $href = 'index.php?view=scenario&id=' . rawurlencode($sc['id']) . '#dl-' . $d['id'];
+                $links .= '<a href="' . h($href) . '" title="' . h($d['title']) . '"><span class="nav-talk" aria-hidden="true">' . $talk . '</span><span class="nav-item-label">' . h($d['title']) . '</span></a>';
+            }
+        }
+        if ($links === '') {
+            continue;
+        }
+        $scHref = 'index.php?view=scenario&id=' . rawurlencode($sc['id']);
+        $html .= '<div class="nav-group"><a class="nav-group-name" href="' . h($scHref) . '">' . h($sc['title']) . '</a>' . $links . '</div>';
+    }
+    return $html;
+}
+
 $view = lc_param('view');
 if (!in_array($view, LC_VIEWS, true)) {
     $view = 'home';
@@ -96,7 +130,14 @@ header('Referrer-Policy: same-origin');
   <div class="top-in">
     <a class="brand" href="index.php" aria-label="Learn Chinese home"><span class="brand-mark" aria-hidden="true">中</span><span class="brand-text">Learn Chinese<small>粵 · 普</small></span></a>
     <nav class="nav" aria-label="Main">
-      <a href="index.php"<?php echo $view === 'home' ? ' aria-current="page"' : ''; ?>>Scenarios</a>
+      <div class="nav-drop">
+        <a href="index.php"<?php echo $view === 'home' ? ' aria-current="page"' : ''; ?>>Scenarios</a>
+        <button type="button" class="nav-caret" aria-expanded="false" aria-controls="scenario-menu" aria-label="Conversations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+        <div id="scenario-menu" class="nav-menu" hidden>
+          <p class="sr" id="scenario-menu-label">Conversations</p>
+          <div role="region" aria-labelledby="scenario-menu-label"><?php echo lc_conversation_menu($data); ?></div>
+        </div>
+      </div>
       <a href="index.php?view=tones"<?php echo $view === 'tones' ? ' aria-current="page"' : ''; ?>>Tones</a>
       <a href="index.php?view=diary"<?php echo $view === 'diary' ? ' aria-current="page"' : ''; ?>>Diary</a>
       <a href="index.php?view=settings"<?php echo $view === 'settings' ? ' aria-current="page"' : ''; ?>><span class="long">Romanization</span><span class="short">Systems</span></a>

@@ -306,7 +306,27 @@
   }
   function toneOf(lang, syl) { var p = parse(lang, syl); return p ? p.tone : null; }
 
-  var api = { SYSTEMS: SYSTEMS, TONES: TONES, parsePinyin: parsePinyin, parseJyutping: parseJyutping, parse: parse, convert: convert, toneOf: toneOf, placeMark: placeMark,
+  // Isolated initials and finals per system, so a guide can chart the symbols themselves (Mandarin keys are Pinyin units).
+  function identity(list) { var o = {}; list.forEach(function (k) { o[k] = k; }); return o; }
+  var PARTS = {
+    cmn: {
+      pinyin: { initial: identity(CMN_INITIALS), final: (function () { var o = identity(CMN_FINALS); o['-ir'] = 'i'; o['-iz'] = 'i'; return o; })() },
+      zhuyin: { initial: ZY_INIT, final: ZY_FIN },
+      wadeGiles: { initial: WG_INIT, final: WG_FIN },
+      yale: { initial: YALE_INIT, final: YALE_FIN },
+      tongyong: { initial: TY_INIT, final: TY_FIN },
+      ipa: { initial: IPA_CMN_INIT, final: IPA_CMN_FIN }
+    },
+    yue: {
+      jyutping: { initial: identity(YUE_INITIALS) },
+      yale: { initial: { z: 'j', c: 'ch', j: 'y' } },
+      cantonesePinyin: { initial: { z: 'dz', c: 'ts' } },
+      sidneyLau: { initial: { z: 'j', c: 'ch', j: 'y' } },
+      ipa: { initial: YUE_IPA_INIT, nucleus: YUE_IPA_NUC }
+    }
+  };
+
+  var api = { SYSTEMS: SYSTEMS, PARTS: PARTS, TONES: TONES, parsePinyin: parsePinyin, parseJyutping: parseJyutping, parse: parse, convert: convert, toneOf: toneOf, placeMark: placeMark,
     defaults: function (lang) { return SYSTEMS[lang].filter(function (s) { return s.top; }).map(function (s) { return s.id; }); } };
   global.Romanize = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -182,7 +182,28 @@
     return res;
   }
 
+  /** Finish a scenario's quick check: a quiz unit, completed on a pass (75%+), perfect when every answer is right. */
+  function quizUnit(scenarioId) {
+    var sc = null;
+    cat.scenarios.forEach(function (x) { if (x.id === scenarioId) sc = x; });
+    var title = sc ? sc.title : scenarioId;
+    return { id: 'quiz:' + scenarioId, title: 'Quick check: ' + title, path: [title, 'Quick check'], kind: 'quiz' };
+  }
+  function completeQuiz(scenarioId, score, perfect) {
+    var r = get();
+    var res = C.complete(r, quizUnit(scenarioId), { source: 'quiz', score: score, perfect: !!perfect });
+    earn(r); save(r); refresh();
+    return res;
+  }
+  function renderQuizComplete(el, scenarioId) {
+    if (!el) return;
+    C.ui.renderMarkComplete(el, { get: get, save: save, unit: quizUnit(scenarioId), label: 'Mark quick check complete', noun: 'quick check', theme: theme(), top: false,
+      onComplete: function () { var r = get(); earn(r); save(r); refresh(); } });
+  }
+  function dueList() { return C.dueReviews(get()); }
+
   global.LCRetention = {
+    quizUnit: quizUnit, completeQuiz: completeQuiz, renderQuizComplete: renderQuizComplete, dueList: dueList,
     KEY: KEY, get: get, save: save, setData: setData, afterRender: afterRender, homeCfg: homeCfg, unitFor: unitFor, unitId: unitId,
     continueHref: continueHref, recordAnswer: recordAnswer, completeFromQuiz: completeFromQuiz, dueCount: function () { return dueCount(get()); },
     refresh: refresh

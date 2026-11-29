@@ -70,6 +70,16 @@ yue: 我係遊客，第一次嚟。 | ngo5 hai6 jau4 haak3 dai6 jat1 ci3 lei4
 cmn: 我是游客，第一次来。 / 我是遊客，第一次來。 | wo3 shi4 you2 ke4 di4 yi1 ci4 lai2
 note: People are often extra patient once they know.
 
+@ dialogue: market-stall
+title: At a market stall
+blurb: When English runs out.
+- you: =excuse-me
+- you: =speak-english
+- you: =dont-understand
+- you: =write-it-down
+- them: =hear-no-problem
+- you: =thank-you-service
+
 ## topic: food
 title: Restaurants and dim sum
 blurb: Get a table, order, handle spice and allergies, and pay.
@@ -145,6 +155,18 @@ yue: 可唔可以碌卡呀？ | ho2 m4 ho2 ji5 luk1 kaat1 aa3
 cmn: 可以刷卡吗？ / 可以刷卡嗎？ | ke3 yi3 shua1 ka3 ma5
 note: 碌卡 (HK) and 刷卡 (mainland) both mean "swipe a card". Mainland shops often prefer mobile pay (扫码支付).
 
+@ dialogue: dim-sum
+title: Dim sum lunch
+blurb: Seated, served and paid.
+- them: =hear-how-many
+- you: =table-for-two
+- you: =pot-of-tea
+- you: =har-gow
+- them: =hear-anything-else
+- you: =bill-please
+- them: =hear-cash-or-card
+- you: =pay-card
+
 ## topic: getting-around
 title: Getting around
 blurb: Directions, the MTR or subway, taxis and buses.
@@ -212,6 +234,16 @@ en: I'm lost. Can you help me?
 yue: 我蕩失路，你可唔可以幫吓我？ | ngo5 dong6 sat1 lou6 nei5 ho2 m4 ho2 ji5 bong1 haa5 ngo5
 cmn: 我迷路了，你能帮我一下吗？ / 我迷路了，你能幫我一下嗎？ | wo3 mi2 lu4 le5 ni3 neng2 bang1 wo3 yi2 xia4 ma5
 note: 蕩失路 is the everyday Cantonese for "lost my way".
+
+@ dialogue: find-station
+title: Finding the station
+blurb: Ask, listen for the turn, check the distance.
+- you: =excuse-me
+- you: =how-get-to
+- them: =hear-go-straight
+- you: =is-it-far
+- them: =hear-ten-minutes
+- you: =thank-you-service
 
 ## topic: shopping
 title: Shopping and markets
@@ -284,6 +316,18 @@ yue: 你哋幾點閂門呀？ | nei5 dei6 gei2 dim2 saan1 mun4 aa3
 cmn: 你们几点关门？ / 你們幾點關門？ | ni3 men5 ji3 dian3 guan1 men2
 note: 閂門 is colloquial Cantonese for "close the door / close for the day".
 
+@ dialogue: jacket
+title: Buying a jacket
+blurb: Try it on, ask for a size, bargain once.
+- you: =try-on
+- them: =hear-fitting-room
+- you: =bigger-size
+- them: =hear-sold-out
+- you: =too-expensive
+- them: =hear-best-price
+- you: =ill-take-it
+- you: =need-bag
+
 ## topic: help
 title: Hotel and getting help
 blurb: Check in, fix small problems, and get help in an emergency.
@@ -352,6 +396,16 @@ en: I don't feel well.
 yue: 我覺得唔舒服。 | ngo5 gok3 dak1 m4 syu1 fuk6
 cmn: 我觉得不舒服。 / 我覺得不舒服。 | wo3 jue2 de5 bu4 shu1 fu5
 note: The all-purpose way to say you're unwell, in a hotel, a taxi or a shop.
+
+@ dialogue: hotel-check-in
+title: Hotel check-in
+blurb: Passport, Wi-Fi and the bags.
+- you: =check-in
+- them: =hear-passport-please
+- you: =wifi-password
+- them: =hear-password-on-card
+- you: =luggage
+- them: =hear-no-problem
 
 ## topic: hear
 title: What you'll hear back
@@ -454,3 +508,12 @@ en: Sure, no problem.
 yue: 得，冇問題。 | dak1 mou5 man6 tai4
 cmn: 可以，没问题。 / 可以，沒問題。 | ke3 yi3 mei2 wen4 ti2
 note: 得 dak1 on its own is a quick Cantonese "OK, can do".
+
+@ dialogue: lost-passport
+title: A lost passport
+blurb: Short phrases work best when you are stressed.
+- you: =help
+- them: =hear-what-happened
+- you: =lost-passport
+- you: =call-police
+- them: =hear-no-problem

@@ -72,6 +72,16 @@ yue: 我好快返嚟。 | ngo5 hou2 faai3 faan1 lei4
 cmn: 我马上回来。 / 我馬上回來。 | wo3 ma3 shang4 hui2 lai2
 note: Reassures patients that you haven't forgotten them.
 
+@ dialogue: first-meeting
+title: Meeting a new patient
+blurb: Find the language, then get the interpreter.
+- you: =im-your-nurse
+- you: =my-name-is
+- you: =cantonese-or-mandarin
+- them: =speak-cantonese
+- you: =get-interpreter
+- you: =be-right-back
+
 ## topic: pain
 title: Pain and how they feel
 blurb: Location, intensity and the 0–10 scale. Point and use gestures together with the words.
@@ -155,6 +165,17 @@ yue: 你想唔想食止痛藥？ | nei5 soeng2 m4 soeng2 sik6 zi2 tung3 joek6
 cmn: 您需要止疼药吗？ / 您需要止疼藥嗎？ | nin2 xu1 yao4 zhi3 teng2 yao4 ma5
 note: Cantonese says 食 ("eat") medicine. Use an interpreter for medication teaching and changes.
 
+@ dialogue: pain-check
+title: A pain check
+blurb: Location, scale, then offer relief.
+- you: =in-pain
+- them: =hurts-little
+- you: =where-hurt
+- you: =point-to-it
+- you: =pain-scale
+- them: =hurts-lot
+- you: =want-pain-medicine
+
 ## topic: instructions
 title: Simple instructions
 blurb: Short commands for routine care. Pair each with a gesture or demonstration.
@@ -224,6 +245,16 @@ en: Nothing to eat or drink after midnight.
 yue: 半夜十二點之後唔好食嘢飲嘢。 | bun3 je6 sap6 ji6 dim2 zi1 hau6 m4 hou2 sik6 je5 jam2 je5
 cmn: 半夜十二点以后不要吃东西、喝水。 / 半夜十二點以後不要吃東西、喝水。 | ban4 ye4 shi2 er4 dian3 yi3 hou4 bu2 yao4 chi1 dong1 xi5 he1 shui3
 note: Before procedures. Confirm understanding with an interpreter; NPO mistakes can cancel surgery.
+
+@ dialogue: blood-draw
+title: Blood pressure and a blood draw
+blurb: Clear, calm, one step at a time.
+- you: =check-bp
+- you: =sit-up
+- you: =dont-move
+- you: =take-blood
+- you: =deep-breath
+- you: =doing-well
 
 ## topic: comfort
 title: Comfort and everyday needs
@@ -302,3 +333,13 @@ en: Do you wear glasses or a hearing aid?
 yue: 你有冇戴眼鏡或者助聽器？ | nei5 jau5 mou5 daai3 ngaan5 geng2 waak6 ze2 zo6 ting3 hei3
 cmn: 您戴眼镜或者助听器吗？ / 您戴眼鏡或者助聽器嗎？ | nin2 dai4 yan3 jing4 huo4 zhe3 zhu4 ting1 qi4 ma5
 note: Communication works much better once these are on. Mandarin 镜 is often light: yǎnjing.
+
+@ dialogue: evening-round
+title: The evening round
+blurb: Comfort checks before the night.
+- you: =feel-better
+- them: =no-pain
+- you: =thirsty
+- them: =need-toilet
+- you: =dont-get-up
+- you: =call-button

@@ -59,6 +59,15 @@ cmn: 我的订单还没到。 / 我的訂單還沒到。 | wo3 de5 ding4 dan1 ha
 note: Respond with empathy first, then ask for the order number.
 replies: understand, order-number
 
+@ dialogue: call-opening
+title: Opening a call
+blurb: Greet, get the name, ask them to hold.
+- you: =how-can-help
+- them: =need-help
+- you: =may-i-have-name
+- you: =please-hold
+- you: =thanks-waiting
+
 ## topic: verify
 title: Verifying details
 blurb: Numbers, names and spelling. Read everything back.
@@ -118,6 +127,16 @@ en: What are the last four digits of your card?
 yue: 你張卡最後四個數字係乜嘢？ | nei5 zoeng1 kaat1 zeoi3 hau6 sei3 go3 sou3 zi6 hai6 mat1 je5
 cmn: 您卡号的最后四位是多少？ / 您卡號的最後四位是多少？ | nin2 ka3 hao4 de5 zui4 hou4 si4 wei4 shi4 duo1 shao5
 note: Never ask for a full card number or PIN unless your process requires it.
+
+@ dialogue: confirm-details
+title: Confirming details
+blurb: Read it back before you act.
+- you: =order-number
+- you: =let-me-repeat
+- you: =is-that-right
+- them: =yes-correct
+- you: =phone-number
+- you: =last-four
 
 ## topic: solve
 title: Solving the problem
@@ -193,6 +212,17 @@ cmn: 我要找你们经理。 / 我要找你們經理。 | wo3 yao4 zhao3 ni3 me
 note: Stay calm, acknowledge, and follow your escalation process.
 replies: understand, transfer
 
+@ dialogue: late-order
+title: A late order
+blurb: Empathy first, then the facts.
+- them: =order-not-arrived
+- you: =understand
+- you: =let-me-check
+- you: =two-minutes
+- you: =shipped
+- them: =want-refund
+- you: =refund
+
 ## topic: clarify
 title: When you can't understand
 blurb: Phone lines are hard. These keep you polite and in control.
@@ -232,6 +262,15 @@ en: I'll get a colleague who speaks Cantonese / Mandarin.
 yue: 我搵個識講廣東話嘅同事幫你。 | ngo5 wan2 go3 sik1 gong2 gwong2 dung1 waa2 ge3 tung4 si6 bong1 nei5
 cmn: 我找一位会说普通话的同事帮您。 / 我找一位會說普通話的同事幫您。 | wo3 zhao3 yi2 wei4 hui4 shuo1 pu3 tong1 hua4 de5 tong2 shi4 bang1 nin2
 note: The right move for complex or sensitive issues.
+
+@ dialogue: bad-line
+title: A bad line
+blurb: Ask for what you need, then hand over if needed.
+- you: =line-bad
+- you: =speak-up
+- you: =cs-slowly
+- you: =one-moment
+- you: =get-colleague
 
 ## topic: closing
 title: Closing the conversation
@@ -286,3 +325,12 @@ en: Sorry again, and thank you for your understanding.
 yue: 再次講聲唔好意思，多謝你嘅體諒。 | zoi3 ci3 gong2 seng1 m4 hou2 ji3 si1 do1 ze6 nei5 ge3 tai2 loeng6
 cmn: 再次抱歉，感谢您的理解。 / 再次抱歉，感謝您的理解。 | zai4 ci4 bao4 qian4 gan3 xie4 nin2 de5 li3 jie3
 note: Ends a complaint call on a respectful note.
+
+@ dialogue: wrap-up
+title: Wrapping up
+blurb: Close warmly and leave a reference.
+- you: =anything-else
+- them: =nothing-else
+- you: =case-number
+- you: =thanks-calling
+- you: =have-nice-day

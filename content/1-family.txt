@@ -70,6 +70,16 @@ yue: 邊度呀，我仲要學好多。 | bin1 dou6 aa3 ngo5 zung6 jiu3 hok6 hou2
 cmn: 哪里哪里，我还要多学习。 / 哪裡哪裡，我還要多學習。 | na3 li3 na3 li3 wo3 hai2 yao4 duo1 xue2 xi2
 note: Accepting a compliment directly can sound boastful to older relatives; deflecting is the polite move.
 
+@ dialogue: fast-talk
+title: When Grandpa talks fast
+blurb: Slow things down without losing the conversation.
+- them: =have-you-eaten
+- you: =speak-slowly
+- them: =have-you-eaten
+- you: =ate-already
+- them: =reply-speaks-well
+- you: =not-at-all
+
 ## topic: greet
 title: Greeting and addressing relatives
 blurb: Chinese kinship words say exactly which side and which generation someone is. Greeting each person by title matters more than "hi".
@@ -136,6 +146,15 @@ yue: 你好精神呀！ | nei5 hou2 zing1 san4 aa3
 cmn: 您气色真好！ / 您氣色真好！ | nin2 qi4 se4 zhen1 hao3
 note: The compliment elders like most. Avoid commenting on weight, even though relatives may comment on yours.
 
+@ dialogue: arriving
+title: Arriving at Grandma's
+blurb: The first minute at the door.
+- you: =hi-grandma-dad
+- them: =long-time
+- them: =how-been
+- you: =pretty-good
+- them: =look-healthy
+
 ## topic: holidays
 title: New Year and festival wishes
 blurb: Say the right four-character wishes, and thank people properly for red packets.
@@ -199,6 +218,15 @@ en: Merry Christmas!
 yue: 聖誕快樂！ | sing3 daan3 faai3 lok6
 cmn: 圣诞快乐！ / 聖誕快樂！ | sheng4 dan4 kuai4 le4
 note: Many overseas families celebrate both calendars.
+
+@ dialogue: new-year-visit
+title: A New Year visit
+blurb: Greetings go both ways, then the red packet.
+- you: =happy-new-year
+- them: =all-goes-well
+- you: =gung-hei
+- them: =study-progress
+- you: =thanks-red-packet
 
 ## topic: table
 title: At the dinner table
@@ -268,6 +296,16 @@ en: Let me pour you some tea.
 yue: 我同你斟茶。 | ngo5 tung4 nei5 zam1 caa4
 cmn: 我给您倒茶。 / 我給您倒茶。 | wo3 gei3 nin2 dao4 cha2
 note: Pour for elders before yourself. At dim sum, people tap two fingers on the table to say thanks.
+
+@ dialogue: big-table
+title: Dinner at the big table
+blurb: From "let's eat" to "I'm full".
+- them: =lets-eat
+- you: =so-delicious
+- you: =who-cooked
+- them: =eat-more
+- you: =just-a-little
+- you: =im-full
 
 ## topic: questions
 title: Questions relatives ask (and your answers)
@@ -343,6 +381,17 @@ yue: 你而家住喺邊度呀？ | nei5 ji4 gaa1 zyu6 hai2 bin1 dou6 aa3
 cmn: 你现在住在哪里？ / 你現在住在哪裡？ | ni3 xian4 zai4 zhu4 zai4 na3 li3
 note: Answer with a city name in English if you don't know its Chinese name; that's fine.
 
+@ dialogue: usual-questions
+title: The usual questions
+blurb: Work, dating and the wedding question, answered kindly.
+- them: =what-work
+- you: =work-hospital
+- you: =work-busy
+- them: =dating
+- you: =not-yet
+- them: =when-marry
+- you: =will-tell-you
+
 ## topic: goodbye
 title: Leaving and keeping in touch
 blurb: End the visit warmly. Leaving without saying goodbye to each elder is a classic family faux pas.
@@ -402,3 +451,13 @@ en: Let's video call when I'm back home.
 yue: 我返到屋企同你視像。 | ngo5 faan1 dou3 uk1 kei2 tung4 nei5 si6 zoeng6
 cmn: 我回家以后跟您视频。 / 我回家以後跟您視頻。 | wo3 hui2 jia1 yi3 hou4 gen1 nin2 shi4 pin2
 note: Many grandparents video call on WeChat or WhatsApp. 視像 (HK) and 视频 (mainland) both mean video call.
+
+@ dialogue: heading-home
+title: Heading home
+blurb: Leaving politely takes a few rounds.
+- you: =go-first
+- them: =walk-slowly
+- you: =thanks-hosting
+- you: =take-care
+- you: =visit-again
+- them: =bye

@@ -53,10 +53,11 @@ A milestone **WINS** only if a fresh critic, looking at screenshots and using th
 - Romanization page: a comparison table of tricky syllables in all 13 systems, with notes on where each is used (Taiwan Zhuyin, HK Jyutping, older textbooks Yale / Wade–Giles / Sidney Lau).
 - Tone guide (`?view=tones`): contours on the Chao scale, minimal sets (妈麻马骂吗, 詩史試時市事) with audio, Cantonese checked syllables, and notes on third-tone sandhi, 一/不, the neutral tone and Cantonese changed tones. The character sheet links to it.
 
-### M4: Dialogues, quizzes and review
-- 1–2 short dialogues per topic (you / them lines in both languages).
-- Quick checks: pick the meaning, pick the tone, match the romanization. Answers feed `recordAnswer` with reviews at 1, 3 and 7 days.
-- Tone drills using device audio.
+### M4: Dialogues, quizzes and review ✅ (Nov 28, 2026)
+- A conversation for every topic (21), built from the topic's phrases with `- you: =<phrase id>` lines so each line links to its phrase; play each language's conversation aloud.
+- Quick check per scenario (`?view=quiz&id=`): 8 questions mixing meaning, romanization and tone, alternating Cantonese and Mandarin, practiced phrases first; pass at 6/8 completes the quiz unit (perfect earns the badge); the Complete card is always visible.
+- Missed questions feed `recordAnswer` (review after 1, 3, 7 days); `?view=review` re-asks due questions by their stable ids (`assets/quiz.js`, unit tested).
+- Tone drills live on the tone guide (minimal sets with audio) and in the tone questions.
 
 ### M5: Dashboard and polish
 - Add `{ id: 'learn-chinese', name: 'Learn Chinese', group: 'Apps', path: 'app/learn-chinese/' }` to the learning dashboard's `apps.js`.

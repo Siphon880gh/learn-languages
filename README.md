@@ -12,12 +12,13 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 
 ## What's inside
 
-- **211 phrases in 4 scenarios, 21 topics.** Family and holidays (59), Travel (65), Nursing and hospital (45), Customer service (42). Each phrase has a usage or politeness note, and many link to the replies you are likely to hear back ("You'll hear" phrases).
+- **211 phrases and 21 conversations in 4 scenarios, 21 topics.** Family and holidays (59), Travel (65), Nursing and hospital (45), Customer service (42). Each phrase has a usage or politeness note, and many link to the replies you are likely to hear back ("You'll hear" phrases).
 - **Both languages, equal weight.** Cantonese is shown in Traditional characters and Mandarin in Simplified by default. Each card has its own 繁 / 简 switch, and the other script is always shown underneath.
 - **The top three romanizations per language**, under every character:
   - Mandarin: Pinyin, Zhuyin (Bopomofo), Wade–Giles
   - Cantonese: Jyutping, Yale, Cantonese Pinyin (教院式)
   - More in the Romanization page: Pinyin with tone numbers, Mandarin Yale, Tongyong, IPA; Cantonese Yale with numbers, Sidney Lau, IPA. Pick up to four per language.
+- **Conversations and quick checks.** Every topic ends with a short you / them conversation in both languages (each line opens its phrase; play either language aloud). Each scenario has an 8-question quick check (meaning, romanization, tone; both languages). Missed questions come back for review after 1, 3 and 7 days.
 - **Tone guide** with drawn contours, minimal sets (妈 麻 马 骂 吗 / 詩 史 試 時 市 事) you can hear, Cantonese short syllables, and notes on tone changes. The Romanization page also compares tricky syllables across all 13 systems.
 - **Tap any character** for a Pleco-style sheet: Traditional and Simplified forms, an English gloss, the reading in both languages, a drawn tone contour, the reading in every system, other readings, Listen / Slow, and "Practice with ChatGPT".
 - **ChatGPT practice with saved chats** (same pattern as the Accent app). The button opens ChatGPT with a ready-made prompt asking it to say the phrase or character, have you say it, and score your initials, finals and tones. Paste the chat link back once and the button becomes "Continue in ChatGPT" for that phrase or character. The chevron starts a new chat or forgets the saved one. Links are kept in this browser (IndexedDB).
@@ -32,6 +33,10 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 | Hospital scenario | iPad | Dark |
 | --- | --- | --- |
 | ![Hospital](docs/screenshots/scenario-hospital.png) | ![iPad](docs/screenshots/phrase-ipad.png) | ![Dark](docs/screenshots/phrase-dark.png) |
+
+| Conversation | Quick check | Answer feedback |
+| --- | --- | --- |
+| ![Conversation](docs/screenshots/dialogue.png) | ![Quick check](docs/screenshots/quick-check.png) | ![Feedback](docs/screenshots/quick-check-feedback.png) |
 
 | Daily summary | Progress panel | Diary and badges |
 | --- | --- | --- |

@@ -78,8 +78,16 @@
     {
       "id": "M4",
       "title": "Dialogues, quizzes and review",
-      "status": "todo",
-      "rounds": []
+      "status": "won",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "WIN",
+          "date": "2026-11-28",
+          "note": "Self-review of dialogue.png, quick-check.png and quick-check-feedback.png.",
+          "evidence": "79 unit tests (quiz builders, dialogue refs); smoke: 6 family conversations with phrase links, an 8-question quick check to a result, review scheduling, a due review re-asked and advanced to step 1"
+        }
+      ]
     },
     {
       "id": "M5",

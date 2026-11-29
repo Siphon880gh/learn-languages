@@ -472,6 +472,149 @@
       }).join('') + '</a>';
   }
 
+  /* A topic's conversation: each line in both languages, linked to its phrase page. */
+  function dialogueCard(d) {
+    var plays = LANGS.map(function (L) {
+      var text = d.lines.map(function (l) { return scriptText(l[L.id], L.id); }).join(' ');
+      return '<button type="button" class="btn small" data-say="' + L.id + '" data-text="' + esc(text) + '">' + ICONS.play + '<span class="lang-badge mini">' + L.short + '</span>Play</button>';
+    }).join('');
+    return '<section class="dialogue" aria-labelledby="dl-' + esc(d.id) + '"><header class="dl-head"><div><p class="eyebrow">Conversation</p><h3 id="dl-' + esc(d.id) + '">' + esc(d.title) + '</h3>' + (d.blurb ? '<p class="muted">' + esc(d.blurb) + '</p>' : '') + '</div><div class="dl-play">' + plays + '</div></header>' +
+      '<ol class="dl-lines">' + d.lines.map(function (l) {
+        var inner = '<span class="dl-who ' + l.who + '">' + (l.who === 'you' ? 'You' : 'Them') + '</span><span class="dl-en">' + esc(l.en) + '</span>' +
+          LANGS.map(function (L) { return '<span class="dl-zh lang-' + L.id + '"><span lang="' + htmlLang(L.id) + '" class="dl-chars">' + esc(scriptText(l[L.id], L.id)) + '</span><span class="dl-rom">' + esc(romLine(L.id, l[L.id], prefs.systems[L.id][0])) + '</span></span>'; }).join('');
+        return '<li class="dl-line ' + l.who + '">' + (l.ref ? '<a href="' + href('phrase', l.ref) + '">' + inner + '</a>' : '<div>' + inner + '</div>') + '</li>';
+      }).join('') + '</ol></section>';
+  }
+
+  /* ---------- quick checks and review ---------- */
+  function quizEnv(pool) {
+    return { phrase: function (id) { return PH[id] ? PH[id].p : null; }, pool: pool, R: R, system: function (l) { return prefs.systems[l][0]; }, rnd: Math.random };
+  }
+  function scenarioPool(sc) {
+    var out = [];
+    sc.topics.forEach(function (t) { t.phrases.forEach(function (p) { out.push(p); }); });
+    return out;
+  }
+  function questionHtml(q) {
+    var p = q.phrase, L = LANG[q.lang], side = p[q.lang];
+    var head = '<p class="q-lang"><span class="lang-badge">' + L.short + '</span>' + L.name + '</p><h2 class="q-ask">' + esc(q.ask) + '</h2>';
+    var body = '';
+    if (q.type === 'meaning') {
+      body = '<p class="q-zh" lang="' + htmlLang(q.lang) + '">' + esc(scriptText(side, q.lang)) + '</p><p class="q-rom">' + esc(romLine(q.lang, side, prefs.systems[q.lang][0])) + '</p>' +
+        '<button type="button" class="btn small" data-say="' + q.lang + '" data-text="' + esc(scriptText(side, q.lang)) + '">' + ICONS.play + 'Listen</button>';
+    } else if (q.type === 'rom') {
+      body = '<p class="q-en">' + esc(p.en) + '</p><p class="q-zh" lang="' + htmlLang(q.lang) + '">' + esc(scriptText(side, q.lang)) + '</p>';
+    } else {
+      var ch = prefs.script[q.lang] === 'simp' ? q.token.s : q.token.t;
+      body = '<p class="q-glyph" lang="' + htmlLang(q.lang) + '">' + esc(ch) + '</p><p class="q-rom">' + esc(q.bare) + ' <span class="muted">· tone?</span></p><p class="muted q-ctx">In: <span lang="' + htmlLang(q.lang) + '">' + esc(scriptText(side, q.lang)) + '</span> · ' + esc(p.en) + '</p>' +
+        '<button type="button" class="btn small" data-say="' + q.lang + '" data-text="' + esc(scriptText(side, q.lang)) + '">' + ICONS.play + 'Hear the phrase</button>';
+    }
+    var opts = '<div class="q-opts' + (q.type === 'tone' ? ' tones' : '') + '" role="group" aria-label="Answers">' + q.options.map(function (o) {
+      var label = q.type === 'tone' ? '<span class="tone-' + q.lang + '-' + o + ' q-tn">' + esc(o) + '</span>' + toneSvg(q.lang, Number(o)) + '<span class="q-tname">' + esc(R.TONES[q.lang][o].hint) + '</span>' : esc(o);
+      return '<button type="button" class="q-opt" data-answer="' + esc(o) + '">' + label + '</button>';
+    }).join('') + '</div>';
+    return head + '<div class="q-body">' + body + '</div>' + opts + '<div class="q-feedback" aria-live="polite"></div>';
+  }
+
+  function runQuiz(box, questions, opts) {
+    var i = 0, correct = 0, missed = [];
+    function draw() {
+      if (i >= questions.length) return opts.onFinish(correct, questions.length, missed);
+      var q = questions[i];
+      box.innerHTML = '<div class="q-progress" aria-label="Question ' + (i + 1) + ' of ' + questions.length + '"><span style="width:' + Math.round(100 * i / questions.length) + '%"></span></div>' +
+        '<p class="q-count">Question ' + (i + 1) + ' of ' + questions.length + '</p><div class="q-card">' + questionHtml(q) + '</div>';
+      var first = q && box.querySelector('.q-opt');
+      if (first && i > 0) first.focus();
+      qa('.q-opt', box).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (box.getAttribute('data-answered')) return;
+          box.setAttribute('data-answered', '1');
+          var ok = window.Quiz.grade(q, b.getAttribute('data-answer'));
+          if (ok) correct++; else missed.push(q);
+          qa('.q-opt', box).forEach(function (x) {
+            x.disabled = true;
+            var isAns = window.Quiz.grade(q, x.getAttribute('data-answer'));
+            if (isAns) x.classList.add('is-right');
+            if (x === b && !ok) x.classList.add('is-wrong');
+            x.setAttribute('aria-label', x.textContent + (isAns ? ' (correct answer)' : x === b ? ' (your answer, wrong)' : ''));
+          });
+          if (window.LCRetention) window.LCRetention.recordAnswer({ id: q.id, correct: ok, unitId: 'phrase:' + q.phraseId, title: q.phrase.en, href: href('phrase', q.phraseId) });
+          var fb = q.type === 'tone' ? (ok ? 'Right: tone ' + q.answer + '.' : 'Not quite. It is tone ' + q.answer + ', ' + R.TONES[q.lang][q.answer].hint + '.') + ' ' + esc(conv(q.lang, q.token.r, prefs.systems[q.lang][0])) :
+            ok ? 'Right.' : 'Not quite. The answer is: ' + esc(q.answer);
+          q.ok = ok;
+          q.fbHtml = fb;
+          q_feedback(box, q, ok, fb);
+        });
+      });
+    }
+    function q_feedback(box, q, ok, fb) {
+      var el = q && box.querySelector('.q-feedback');
+      el.className = 'q-feedback ' + (ok ? 'ok' : 'no');
+      el.innerHTML = '<p>' + fb + (ok ? '' : ' <span class="muted">It will come back for review tomorrow.</span>') + '</p><p class="q-links"><a href="' + href('phrase', q.phraseId) + '" target="_blank" rel="noopener">Open the phrase</a></p>' +
+        '<button type="button" class="btn primary q-next">' + (i + 1 < questions.length ? 'Next question' : 'See results') + ICONS.arrowR + '</button>';
+      var nx = box.querySelector('.q-next');
+      nx.focus();
+      nx.addEventListener('click', function () { box.removeAttribute('data-answered'); i++; draw(); });
+    }
+    draw();
+  }
+
+  function renderQuiz(id) {
+    var sc = null;
+    DATA.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
+    if (!sc) {
+      main.innerHTML = crumbs([['Scenarios', href('home')], ['Quick check', '']]) +
+        '<header class="page-head plain"><div><h1>Quick check</h1><p class="lede">Eight questions on meanings, romanization and tones, in both languages. Missed questions come back for review after 1, 3 and 7 days.</p></div></header>' +
+        '<div class="tiles">' + DATA.scenarios.map(function (s) { return '<a class="tile tile-' + esc(s.id) + '" href="' + href('quiz', s.id) + '"><span class="tile-icon">' + (ICONS[s.id] || '') + '</span><span class="tile-title">' + esc(s.title) + '</span><span class="tile-foot">8 questions</span></a>'; }).join('') + '</div>';
+      return;
+    }
+    document.title = 'Quick check: ' + sc.title + ' · Learn Chinese';
+    var practiced = {};
+    if (window.LCRetention) Object.keys(window.LCRetention.get().completions).forEach(function (k) { if (k.indexOf('phrase:') === 0) practiced[k.slice(7)] = true; });
+    var pool = scenarioPool(sc);
+    var qs = window.Quiz.build(pool, practiced, 8, quizEnv(pool));
+    main.innerHTML = crumbs([['Scenarios', href('home')], [sc.title, href('scenario', sc.id)], ['Quick check', '']]) +
+      '<header class="page-head plain"><div><p class="eyebrow">Quick check</p><h1>' + esc(sc.title) + '</h1><p class="lede">' + (Object.keys(practiced).length ? 'Mostly phrases you have practiced. ' : 'Practice a few phrases first for an easier check. ') + 'Pass with 6 of 8. Missed questions come back for review.</p></div></header>' +
+      '<div id="quiz" class="quiz"></div><section id="rt-quiz-complete" class="rt-slot quiz-complete" aria-label="Mark this quick check complete"></section>';
+    var box = q('#quiz');
+    runQuiz(box, qs, { onFinish: function (correct, total, missed) {
+      var pass = window.Quiz.passed(correct, total), perfect = correct === total;
+      if (pass && window.LCRetention) window.LCRetention.completeQuiz(sc.id, Math.round(100 * correct / total), perfect);
+      box.innerHTML = '<div class="q-card q-result" data-quiz-result="' + (pass ? 'pass' : 'retry') + '"><h2>' + correct + ' of ' + total + (perfect ? ', perfect!' : pass ? ', passed.' : '.') + '</h2>' +
+        '<p class="lede">' + (pass ? 'Nice work. This quick check counts toward your progress.' : 'Close. The ones you missed come back for review tomorrow; try again any time.') + '</p>' +
+        (missed.length ? '<h3>To review</h3><div class="rows">' + missed.map(function (m) { return miniRow(m.phraseId); }).join('') + '</div>' : '') +
+        '<div class="actions"><a class="btn primary" href="' + href('quiz', sc.id) + '">Another quick check</a><a class="btn" href="' + href('scenario', sc.id) + '">Back to ' + esc(sc.title) + '</a></div></div>';
+      if (window.LCRetention) window.LCRetention.renderQuizComplete(q('#rt-quiz-complete'), sc.id);
+      if (window.LCRetention) window.LCRetention.afterRender('quiz-done', sc.id);
+    } });
+    if (window.LCRetention) window.LCRetention.renderQuizComplete(q('#rt-quiz-complete'), sc.id);
+  }
+
+  function renderReview() {
+    document.title = 'Review · Learn Chinese';
+    var due = window.LCRetention ? window.LCRetention.dueList() : [];
+    var all = [];
+    DATA.scenarios.forEach(function (s) { all = all.concat(scenarioPool(s)); });
+    var qs = [];
+    due.forEach(function (d) {
+      var pid = String(d.id).split(':')[1];
+      var e = PH[pid];
+      if (!e) return;
+      var qq = window.Quiz.fromId(d.id, quizEnv(scenarioPool(e.sc)));
+      if (qq) qs.push(qq);
+    });
+    main.innerHTML = crumbs([['Scenarios', href('home')], ['Review', '']]) +
+      '<header class="page-head plain"><div><h1>Review</h1><p class="lede">Questions you missed come back after 1 day, then 3, then 7. Get one right when it is due and it moves to the next step.</p></div></header><div id="quiz" class="quiz"></div>';
+    var box = q('#quiz');
+    if (!qs.length) {
+      box.innerHTML = '<div class="q-card q-result" data-review-empty="1"><h2>Nothing to review right now.</h2><p class="lede">Missed quick-check questions show up here when they are due.</p><div class="actions"><a class="btn primary" href="' + href('quiz') + '">Take a quick check</a></div></div>';
+      return;
+    }
+    runQuiz(box, qs, { onFinish: function (correct, total) {
+      box.innerHTML = '<div class="q-card q-result"><h2>' + correct + ' of ' + total + ' reviewed correctly.</h2><p class="lede">Right answers move to a longer gap; missed ones start again tomorrow.</p><div class="actions"><a class="btn primary" href="' + href('home') + '">Back to scenarios</a></div></div>';
+    } });
+  }
+
   /* ---------- views ---------- */
   function renderHome() {
     var last = prefs.last && PH[prefs.last] ? PH[prefs.last] : null;
@@ -523,11 +666,14 @@
     main.innerHTML = crumbs([['Scenarios', href('home')], [sc.title, '']]) +
       '<header class="page-head"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span><div><p class="eyebrow" lang="zh-HK">' + esc(sc.zh) + '</p><h1>' + esc(sc.title) + '</h1><p class="lede">' + esc(sc.blurb) + '</p></div></header>' +
       noticeBox(sc) +
+      '<div class="sc-actions"><a class="btn primary" href="' + href('quiz', sc.id) + '">Quick check: 8 questions</a>' +
+      (window.LCRetention && window.LCRetention.dueCount() ? '<a class="btn" href="' + href('review') + '">Review missed questions (' + window.LCRetention.dueCount() + ')</a>' : '') + '</div>' +
       '<nav class="topic-nav" aria-label="Topics">' + sc.topics.map(function (t) { return '<a class="chip" href="#t-' + esc(t.id) + '">' + esc(t.title) + ' <span class="n">' + t.phrases.length + '</span></a>'; }).join('') + '</nav>' +
       '<div class="row-head" aria-hidden="true"><span>English</span><span><span class="lang-badge">粵</span>Cantonese</span><span><span class="lang-badge">普</span>Mandarin</span></div>' +
       sc.topics.map(function (t) {
         return '<section class="topic" id="t-' + esc(t.id) + '"><h2 data-rt-cat="' + esc(sc.title + ' > ' + t.title) + '">' + esc(t.title) + '</h2>' + (t.blurb ? '<p class="muted">' + esc(t.blurb) + '</p>' : '') +
-          '<div class="rows">' + t.phrases.map(function (p) { return miniRow(p.id); }).join('') + '</div></section>';
+          '<div class="rows">' + t.phrases.map(function (p) { return miniRow(p.id); }).join('') + '</div>' +
+          (t.dialogues || []).map(dialogueCard).join('') + '</section>';
       }).join('');
   }
 
@@ -757,6 +903,8 @@
     else if (VIEW === 'home') renderHome();
     else if (VIEW === 'diary') renderDiary();
     else if (VIEW === 'tones') renderTones();
+    else if (VIEW === 'quiz') renderQuiz(ID);
+    else if (VIEW === 'review') renderReview();
     else renderSoon();
     if (window.LCRetention && DATA) window.LCRetention.afterRender(VIEW, ID);
   }

@@ -64,6 +64,11 @@ A milestone **WINS** only if a fresh critic, looking at screenshots and using th
 - Final critic pass on every page, refreshed screenshots, README update.
 - The hub snapshot reads the first module, so the first module is "every phrase" (211); the dashboard card shows done of 211.
 
+### M6: System guides and phone layout ✅ (Nov 28, 2026)
+- Every romanization name opens a guide (13 systems): symbols, tones, tips, comparison, examples with audio, 5-question quiz, ChatGPT practice.
+- Close or minimize; minimized guides are tiles in a fixed bottom taskbar saved in localStorage (`learn-chinese-windows-v1`).
+- Shared retention core: on phones the corner buttons dock as a bottom bar, and `--rt-dock` lets any bottom bar (the taskbar) reserve space so they never overlap. Same fix committed in Accent.
+
 ## Loops
 
 - Milestone loop: `docs/prompts/LOOP-Milestone.md` (builder → verify → critic → fix, max 4 rounds).

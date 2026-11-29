@@ -23,6 +23,8 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 - **Tap any character** for a Pleco-style sheet: Traditional and Simplified forms, an English gloss, the reading in both languages, a drawn tone contour, the reading in every system, other readings, Listen / Slow, and "Practice with ChatGPT".
 - **ChatGPT practice with saved chats** (same pattern as the Accent app). The button opens ChatGPT with a ready-made prompt asking it to say the phrase or character, have you say it, and score your initials, finals and tones. Paste the chat link back once and the button becomes "Continue in ChatGPT" for that phrase or character. The chevron starts a new chat or forgets the saved one. Links are kept in this browser (IndexedDB).
 - **One new phrase a day** (learning-retention): "Mark practiced" at the end of every phrase (opening, audio or ChatGPT never counts; a phrase practiced on an earlier day can be marked reviewed for half credit), a welcome summary once a day (can be turned off), corner buttons for streak, diary and badges, a 30-day activity strip, finish-date forecasts per scenario, days-ago badges on phrases and topics, a highlight for practiced / not yet practiced phrases, a practice diary, opt-in reminders, and "welcome back" instead of streak guilt. Progress feeds Weng's learning dashboard (`learn-chinese`, counted out of all 211 phrases) when both are served from the same host.
+- **System guides in a window you can minimize.** Every romanization name in the app (the legend under each phrase, the line labels, the character sheet, the compare table, the Romanization page) is a button. It opens a guide for the whole system, in all 13 systems: an overview, the initials and finals (or the symbols) with a playable example for each, the tones and how the system marks them, pronunciation tips, a comparison with the other systems, and a 5-question practice quiz plus a "Practice with ChatGPT" button. Spellings are generated from the same engine as the phrase pages, so they cannot drift. Close it (Esc or ×) or minimize it: a minimized guide becomes a tile in a fixed bottom taskbar, like Windows. Click a tile to reopen it. Several can be minimized at once, and the taskbar is remembered in this browser (localStorage). It is a real dialog: focus stays inside, the page behind is inert, Esc closes, and focus returns to what opened it.
+- **Phone layout.** At 560px and below the corner buttons (streak, diary, badges) become a full-width bar at the bottom instead of faded circles floating over the cards, and the page leaves room for it. The taskbar stacks beneath that bar and reserves its own space, so nothing collides on phone or desktop.
 - **Hospital pack safety.** It opens with "I'll get an interpreter for you" and shows a basic-care-only notice on every page.
 - **Tone colors** are always paired with tone marks or numbers, never color alone. Light and dark themes, 44px touch targets, keyboard support (← → between phrases, Esc closes the sheet), reduced motion respected.
 
@@ -41,6 +43,14 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 | Daily summary | Progress panel | Diary and badges |
 | --- | --- | --- |
 | ![Welcome summary](docs/screenshots/welcome-popover.png) | ![Progress panel](docs/screenshots/progress-panel.png) | ![Diary](docs/screenshots/diary.png) |
+
+| System guide | Minimized taskbar | Phone guide |
+| --- | --- | --- |
+| ![System guide](docs/screenshots/system-modal.png) | ![Taskbar](docs/screenshots/system-taskbar.png) | ![Phone guide](docs/screenshots/system-modal-phone.png) |
+
+| Phone bottom bars |
+| --- |
+| ![Phone bars](docs/screenshots/phone-bottom-bars.png) |
 
 | Learning dashboard |
 | --- |
@@ -86,11 +96,11 @@ npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smok
 - Romanization conversion lives in `assets/romanize.js` with golden-value tests in `tests/romanize.test.js`.
 - Plan and milestones: [docs/PLAN.md](docs/PLAN.md). Loop prompts: [docs/prompts/](docs/prompts/).
 
-**Verified (Nov 28, 2026):** `php -l` clean on PHP 7.4.33, 8.1.13, 8.2.0 and 8.4.14; 81 tests pass, including the upload guard on all four; the browser smoke (56 checks plus all 211 phrase pages, no console errors) passes on 7.4.33 and 8.4.14. Under MAMP Apache (PHP 7.4.33) the `.htaccess` loads cleanly and a multipart upload gets 413.
+**Verified (Nov 28, 2026):** `php -l` clean on PHP 7.4.33, 8.1.13, 8.2.0 and 8.4.14; 97 tests pass (15 for the system guides), including the upload guard on all four; the browser smoke (system guides, taskbar, phone layout, all 211 phrase pages, no console errors) passes on 7.4.33 and 8.4.14. Under MAMP Apache (PHP 7.4.33) the `.htaccess` loads cleanly and a multipart upload gets 413.
 
 ### The ChatGPT link parameter
 
-`assets/chatgpt.js` builds every link with one helper, `chatgptUrl(prompt)`, using `https://chatgpt.com/?prompt=...`. ChatGPT also prefills from `?q=` on many builds. The Accent app uses `?m=`, which has **not** been verified to prefill. If ChatGPT stops filling in the prompt, switch the format on the Romanization page (Display and ChatGPT) or change `DEFAULT_PARAM` in `assets/chatgpt.js`.
+`assets/chatgpt.js` builds every link with one helper, `chatgptUrl(prompt)`, using `https://chatgpt.com/?prompt=...`. Both `?prompt=` and `?m=` prefill the message (checked by Weng), and `?q=` works on many builds. `prompt` stays the default. If ChatGPT ever stops filling in the prompt, switch the format on the Romanization page (Display and ChatGPT) or change `DEFAULT_PARAM` in `assets/chatgpt.js`.
 
 ## Data credits and licenses
 

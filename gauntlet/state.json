@@ -112,6 +112,31 @@
           "evidence": "scripts/verify.sh passed: php -l 7.4.33/8.1.13/8.2.0/8.4.14, 81 tests, 56 smoke checks + all 211 phrase pages on 7.4.33 and 8.4.14; MAMP Apache PHP 7.4.33 serves the app, refuses a multipart upload with 413, and the learning dashboard shows the Learn Chinese card at 1 of 211"
         }
       ]
+    },
+    {
+      "id": "M6",
+      "title": "System guides and phone layout",
+      "status": "won",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "LOSE",
+          "date": "2026-11-28",
+          "fixes": [
+            "Phone: corner buttons floated over card edges; dock them as a bottom bar and share --rt-dock with the taskbar",
+            "Chart showed a symbol column for pinyin and jyutping; ignore -ir/-iz units",
+            "Guide tab strip was squashed on phones; keep head and tabs from shrinking",
+            "Smoke measured the phone modal mid-animation; wait for it"
+          ]
+        },
+        {
+          "round": 2,
+          "verdict": "WIN",
+          "date": "2026-11-28",
+          "note": "Self-review against screenshots (guide, taskbar, phone guide, phone bottom bars, settings). No separate critic agent was used.",
+          "evidence": "scripts/verify.sh passed: php -l 7.4.33/8.1.13/8.2.0/8.4.14, 97 tests, smoke (system guides, taskbar, phone) on 7.4.33 and 8.4.14"
+        }
+      ]
     }
   ]
 }

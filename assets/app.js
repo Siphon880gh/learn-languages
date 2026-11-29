@@ -737,7 +737,7 @@
       (answers.length ? '<section class="replies" aria-labelledby="h-ans"><h2 id="h-ans">This answers</h2><div class="rows">' + answers.map(miniRow).join('') + '</div></section>' : '') +
       '<nav class="pager" aria-label="Phrase navigation">' +
       (prev ? '<a class="btn" data-prev href="' + href('phrase', prev) + '">' + ICONS.arrowL + '<span><small>Previous</small>' + esc(PH[prev].p.en) + '</span></a>' : '<span></span>') +
-      '<button type="button" class="btn pager-jump" data-phrase-list="' + esc(id) + '" aria-haspopup="dialog" aria-expanded="false"><span><small>Phrases</small>' + (e.i + 1) + ' of ' + n + '</span></button>' +
+      '<button type="button" class="btn pager-jump" data-phrase-list="' + esc(id) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Phrases in this topic, ' + (e.i + 1) + ' of ' + n + '">' + (e.i + 1) + ' of ' + n + '</button>' +
       (next ? '<a class="btn" data-next href="' + href('phrase', next) + '"><span><small>Next</small>' + esc(PH[next].p.en) + '</span>' + ICONS.arrowR + '</a>' : '<span></span>') +
       '</nav>';
     hydrateChat(main);

@@ -254,6 +254,156 @@ async function run() {
     await fresh.ctx.close();
   }
 
+  // M6: system guides (modal), minimize to a taskbar, phone corner bar
+  {
+    const SG = await newPage();
+    const g = SG.page;
+    const rect = (sel) => g.evaluate((x) => { const e = document.querySelector(x); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height }; }, sel);
+    const keyFocusIn = () => g.evaluate(() => !!document.activeElement && !!document.activeElement.closest('.sg-modal'));
+    await g.goto(base + 'index.php?view=phrase&id=family.speak-slowly'); await ready(g);
+    check(await g.locator('.sys-link').count() >= 12, 'system names are clickable on a phrase page (' + await g.locator('.sys-link').count() + ' links)');
+    check(await g.locator('.legend .sys-link').count() === 6 && await g.locator('dl.lines .sys-link').count() === 6, 'legend and reading lines link every shown system');
+    check(await g.locator('#sg-taskbar').evaluate((e) => e.hidden), 'taskbar is hidden until something is minimized');
+
+    const opener = g.locator('.lang-cmn .legend .sys-link[data-system="cmn:pinyin"]').first();
+    await opener.click(); await g.waitForSelector('.sg-modal');
+    check(await g.locator('.sg-modal').getAttribute('role') === 'dialog' && await g.locator('.sg-modal').getAttribute('aria-modal') === 'true', 'guide is a modal dialog');
+    check(/Hanyu Pinyin/.test(await g.locator('#sg-title').textContent()), 'dialog is labelled by the system name');
+    check(await keyFocusIn(), 'focus moves into the guide');
+    check(await g.evaluate(() => document.getElementById('app').inert === true), 'the page behind the guide is inert');
+    check(await g.locator('.sg-tab').count() === 6, 'guide has 6 sections');
+    await g.keyboard.press('ArrowRight');
+    check(await g.locator('.sg-tab[aria-selected="true"]').textContent() === 'Symbols', 'arrow keys move between sections');
+    check(await g.locator('.sg-table tbody tr').count() >= 50, 'symbols tab charts initials and finals (' + await g.locator('.sg-table tbody tr').count() + ' rows)');
+    await g.click('[data-sg-tab="tones"]');
+    check(await g.locator('.sg-tone').count() === 5, 'Pinyin tones tab lists 5 tones');
+    await g.click('[data-sg-tab="practice"]');
+    const chatHref = await g.locator('.sg-chat .chat-main').getAttribute('href');
+    check(/^https:\/\/chatgpt\.com\/\?prompt=/.test(chatHref) && decodeURIComponent(chatHref).indexOf('Teach me Hanyu Pinyin') > 0, 'practice tab has a ChatGPT button with the lesson prompt');
+    await g.click('[data-sg-quiz="start"]');
+    for (let i = 0; i < 5; i++) {
+      check(await g.locator('.sg-opt').count() >= 3, 'quiz question ' + (i + 1) + ' has options');
+      await g.locator('.sg-opt').first().click();
+      await g.waitForSelector('.sg-feedback strong');
+      await g.click('[data-sg-quiz="next"]');
+    }
+    check(/of 5/.test(await g.locator('.sg-score').textContent()), 'quiz ends with a score');
+    if (shots) { await g.click('[data-sg-tab="symbols"]'); await g.waitForTimeout(250); await g.screenshot({ path: path.join(shotDir, 'system-modal.png') }); await g.click('[data-sg-tab="practice"]'); }
+
+    let trapped = true;
+    for (let i = 0; i < 45 && trapped; i++) { await g.keyboard.press('Tab'); trapped = await keyFocusIn(); }
+    for (let i = 0; i < 20 && trapped; i++) { await g.keyboard.press('Shift+Tab'); trapped = await keyFocusIn(); }
+    check(trapped, 'Tab and Shift+Tab keep focus inside the guide');
+
+    await g.click('[data-sg-min]');
+    await g.waitForSelector('.sg-modal', { state: 'detached' });
+    check(await g.locator('.sg-tile').count() === 1 && await g.locator('#sg-taskbar').isVisible(), 'minimize puts the guide in the taskbar');
+    check(await g.evaluate(() => document.getElementById('app').inert !== true), 'the page is usable again after minimizing');
+    check(await g.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-system') === 'cmn:pinyin'), 'focus returns to the link that opened the guide');
+    check(await g.evaluate(() => JSON.parse(localStorage.getItem('learn-chinese-windows-v1')).items.length === 1), 'minimized guide is remembered in localStorage');
+
+    // taskbar and corner buttons do not overlap (desktop)
+    await g.waitForTimeout(700);
+    let tb = await rect('#sg-taskbar'), cr = await rect('[data-rt-corner]');
+    check(cr.bottom <= tb.top + 1, 'desktop: corner buttons sit above the taskbar (' + Math.round(cr.bottom) + ' <= ' + Math.round(tb.top) + ')');
+    check(await g.evaluate(() => parseFloat(document.documentElement.style.getPropertyValue('--rt-dock')) > 20), 'taskbar publishes its height as --rt-dock');
+
+    // second guide, then both persist across reload
+    await g.locator('.lang-yue .legend .sys-link[data-system="yue:jyutping"]').first().click(); await g.waitForSelector('.sg-modal');
+    await g.press('.sg-tab[aria-selected="true"]', 'Escape').catch(() => {});
+    check(await g.locator('.sg-modal').count() === 0 && await g.locator('.sg-tile').count() === 1, 'Esc closes the guide and does not add a tile');
+    await g.locator('.lang-yue .legend .sys-link[data-system="yue:jyutping"]').first().click(); await g.waitForSelector('.sg-modal');
+    await g.click('[data-sg-min]');
+    check(await g.locator('.sg-tile').count() === 2, 'several guides can be minimized at once');
+    await g.reload(); await ready(g);
+    check(await g.locator('.sg-tile').count() === 2 && await g.locator('#sg-taskbar').isVisible(), 'the taskbar tiles survive a reload');
+    await g.locator('.sg-tile-open[data-sg-tile="cmn:pinyin"]').click(); await g.waitForSelector('.sg-modal');
+    check(/Hanyu Pinyin/.test(await g.locator('#sg-title').textContent()) && await g.locator('.sg-tile').count() === 1, 'clicking a tile reopens that guide');
+    // opening another guide from the Compare table sends this one to the taskbar
+    await g.click('[data-sg-tab="compare"]');
+    await g.locator('.sg-table.compare th .sys-link[data-system="cmn:zhuyin"]').click();
+    await g.waitForFunction(() => /Zhuyin/.test(document.getElementById('sg-title').textContent));
+    check(await g.locator('.sg-tile').count() === 2, 'opening another guide minimizes the first');
+    await g.keyboard.press('Escape');
+    check(await g.locator('.sg-modal').count() === 0 && await g.locator('.sg-tile').count() === 2, 'Esc closes the guide on screen; the others stay in the taskbar');
+    await g.locator('[data-sg-tile-close="cmn:pinyin"]').click();
+    check(await g.locator('.sg-tile').count() === 1, 'a tile can be closed from the taskbar');
+    await g.locator('[data-sg-tile-close="yue:jyutping"]').click();
+    check(await g.locator('#sg-taskbar').evaluate((e) => e.hidden) && await g.evaluate(() => parseFloat(document.documentElement.style.getPropertyValue('--rt-dock')) === 0), 'an empty taskbar disappears and gives its space back');
+
+    // character sheet integration
+    await g.locator('.lang-cmn .glyph').first().click(); await g.waitForSelector('.sheet');
+    await g.locator('.sheet .sys-table .sys-link').first().click(); await g.waitForSelector('.sg-modal');
+    await g.keyboard.press('Escape');
+    check(await g.locator('.sg-modal').count() === 0 && await g.locator('.sheet').count() === 1, 'Esc closes only the guide when the character sheet is under it');
+    await g.keyboard.press('Escape');
+
+    // settings: a Learn button for each of the 13 systems
+    await g.goto(base + 'index.php?view=settings'); await ready(g);
+    check(await g.locator('.sys-learn').count() === 13, 'settings has a Learn button for each of the 13 systems');
+    check(await g.locator('.compare th .sys-link').count() === 13, 'the comparison tables link every system');
+    await g.locator('.sys-learn[data-system="yue:ipa"]').click(); await g.waitForSelector('.sg-modal');
+    await g.click('[data-sg-tab="symbols"]');
+    check(await g.locator('.sg-sym', { hasText: '\u014b' }).count() >= 1, 'Cantonese IPA guide charts the IPA symbols');
+    await g.keyboard.press('Escape');
+
+    // every guide opens and every section renders
+    const keys = await g.evaluate(() => window.SystemGuides.keys());
+    check(keys.length === 13, 'there are 13 guides');
+    for (const k of keys) {
+      await g.evaluate((x) => window.SystemGuidesUI.open(x), k);
+      await g.waitForSelector('.sg-modal[data-sg-key="' + k + '"]');
+      for (const t of ['overview', 'symbols', 'tones', 'tips', 'compare', 'practice']) {
+        await g.click('[data-sg-tab="' + t + '"]');
+        const len = (await g.locator('#sg-panel').innerText()).length;
+        if (len < 200) failures.push('guide ' + k + ' tab ' + t + ' is thin (' + len + ' characters)');
+      }
+      await g.keyboard.press('Escape');
+    }
+    check(true, 'all 13 guides render all 6 sections');
+    check(await g.evaluate(() => JSON.parse(localStorage.getItem('learn-chinese-windows-v1')).items.length === 0), 'closing leaves nothing in the taskbar state');
+
+    if (shots) {
+      await g.goto(base + 'index.php?view=phrase&id=family.speak-slowly'); await ready(g);
+      for (const k of ['cmn:pinyin', 'yue:jyutping', 'cmn:zhuyin']) {
+        await g.evaluate((x) => window.SystemGuidesUI.open(x), k); await g.waitForSelector('.sg-modal[data-sg-key="' + k + '"]');
+        await g.click('[data-sg-min]'); await g.waitForSelector('.sg-modal', { state: 'detached' });
+      }
+      await g.waitForTimeout(700);
+      await g.screenshot({ path: path.join(shotDir, 'system-taskbar.png') });
+    }
+    await SG.ctx.close();
+
+    // phone: the retention corner is a bottom bar, the taskbar docks under it, nothing overlaps
+    const ph = await newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2 });
+    const pg = ph.page;
+    const prect = (sel) => pg.evaluate((x) => { const e = document.querySelector(x); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width }; }, sel);
+    await pg.goto(base + 'index.php?view=phrase&id=hospital.get-interpreter'); await ready(pg);
+    await pg.waitForTimeout(700);
+    let c1 = await prect('[data-rt-corner]');
+    check(c1.left === 0 && Math.round(c1.width) === 375 && Math.round(c1.bottom) === 812, 'phone: the corner buttons are a bar along the bottom edge');
+    await pg.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await pg.waitForTimeout(500);
+    const foot = await prect('.foot p'), c2 = await prect('[data-rt-corner]');
+    check(foot.bottom <= c2.top + 1, 'phone: the footer scrolls clear of the bar (' + Math.round(foot.bottom) + ' <= ' + Math.round(c2.top) + ')');
+    await pg.evaluate(() => window.scrollTo(0, 0));
+    const link = await prect('.lang-yue .legend .sys-link');
+    await pg.locator('.lang-yue .legend .sys-link').first().click(); await pg.waitForSelector('.sg-modal');
+    await pg.waitForTimeout(350);
+    const m = await prect('.sg-modal');
+    check(m.left >= 0 && m.right <= 375 && m.bottom <= 812, 'phone: the guide fits the screen');
+    check(await pg.evaluate(() => document.documentElement.scrollWidth <= 376), 'phone: no sideways scroll with the guide open');
+    if (shots) { await pg.waitForTimeout(300); await pg.screenshot({ path: path.join(shotDir, 'system-modal-phone.png') }); }
+    await pg.click('[data-sg-min]'); await pg.waitForTimeout(700);
+    const t3 = await prect('#sg-taskbar'), c3 = await prect('[data-rt-corner]');
+    check(Math.round(t3.bottom) === 812 && Math.round(t3.width) === 375, 'phone: the taskbar docks at the bottom edge');
+    check(c3.bottom <= t3.top + 1, 'phone: the corner bar sits above the taskbar (' + Math.round(c3.bottom) + ' <= ' + Math.round(t3.top) + ')');
+    await pg.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await pg.waitForTimeout(500);
+    const foot2 = await prect('.foot p'), c4 = await prect('[data-rt-corner]');
+    check(foot2.bottom <= c4.top + 1, 'phone: the footer still scrolls clear with both bars up');
+    if (shots) { await pg.evaluate(() => window.scrollTo(0, 260)); await pg.waitForTimeout(400); await pg.screenshot({ path: path.join(shotDir, 'phone-bottom-bars.png') }); }
+    await ph.ctx.close();
+  }
+
   // Other sizes and dark mode
   if (shots) {
     const ipad = await newPage({ viewport: { width: 820, height: 1180 } });

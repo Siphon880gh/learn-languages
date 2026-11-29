@@ -98,10 +98,11 @@
       hub: { id: 'learn-chinese', name: 'Learn Chinese', home: href('home') },
       theme: theme(),
       highlight: { cards: '.row[data-unit]', idOf: function (row) { return row.getAttribute('data-unit'); } },
-      continueHref: next ? href('phrase', next.phraseId) : null, continueTitle: next ? next.title : '',
-      modules: cat.scenarios.map(function (s) {
+      continueHref: next ? href('phrase', next.phraseId) : null, continueTitle: next ? '\u201c' + next.title + '\u201d' : '',
+      // The first module is the whole course (the dashboard card reads it); then one per scenario.
+      modules: [{ title: 'every phrase', total: cat.order.length, remaining: cat.order.filter(function (x) { return !r.completions[x]; }).length, href: href('home') }].concat(cat.scenarios.map(function (s) {
         return { title: s.title, total: s.ids.length, remaining: s.ids.filter(function (x) { return !r.completions[x]; }).length, href: href('scenario', s.id) };
-      }),
+      })),
       dueReviews: dueCount(r), reviewHref: dueCount(r) ? href('review') : null,
       diaryHref: href('diary'), stale: staleFrom(r), badges: true,
       onReminder: schedule

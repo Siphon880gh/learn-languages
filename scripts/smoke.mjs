@@ -224,6 +224,9 @@ async function run() {
     await pg.click('#rt-complete [data-rt-mark-complete]');
     await pg.waitForSelector('#rt-complete[data-rt-state="done"]');
     check(true, 'Mark practiced completes the phrase');
+    await pg.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-chinese')).units.done >= 1; } catch (e) { return false; } }, null, { timeout: 5000 }).catch(() => {});
+    const hub = await pg.evaluate(() => JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-chinese') || 'null'));
+    check(hub && hub.units && hub.units.total === 211 && hub.units.done >= 1, 'dashboard snapshot counts every phrase (' + (hub && hub.units ? hub.units.done + '/' + hub.units.total : 'none') + ')');
     await pg.reload(); await ready(pg);
     await pg.waitForSelector('#rt-complete[data-rt-state="done"]');
     check(await pg.locator('#rt-complete .rt-ago').count() === 1, 'completion survives reload with a days-ago badge');

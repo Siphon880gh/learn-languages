@@ -138,5 +138,61 @@
         }
       ]
     }
-  ]
+  ],
+  "phase2": {
+    "name": "Learn Languages",
+    "graph": "docs/prompts/LOOP-Graph-expansion.md",
+    "bar": "HelloChinese lesson UX + Pleco character sheet + SpanishDict pronunciation detail + Accent polish",
+    "maxRounds": 4,
+    "milestones": [
+      {
+        "id": "L0",
+        "title": "Rebrand and rename",
+        "status": "planned",
+        "rounds": []
+      },
+      {
+        "id": "L1",
+        "title": "Language registry and study picker",
+        "status": "planned",
+        "rounds": []
+      },
+      {
+        "id": "L2",
+        "title": "Spanish pronunciation engine",
+        "status": "planned",
+        "rounds": []
+      },
+      {
+        "id": "L3",
+        "title": "Spanish content",
+        "status": "planned",
+        "rounds": []
+      },
+      {
+        "id": "L4",
+        "title": "Spanish in the UI",
+        "status": "planned",
+        "rounds": []
+      },
+      {
+        "id": "L5",
+        "title": "ChatGPT for Spanish and single-language study",
+        "status": "planned",
+        "rounds": []
+      },
+      {
+        "id": "L6",
+        "title": "Progress per language, badges and dashboard",
+        "status": "planned",
+        "rounds": []
+      },
+      {
+        "id": "L7",
+        "title": "Final polish",
+        "status": "planned",
+        "rounds": []
+      }
+    ]
+  }
 }

@@ -44,8 +44,16 @@
     return out.map(function (p) { p.label = label(p.langs); return p; });
   }
 
+  /* Phrase packs write "Cantonese / Mandarin" in English where the line names the language being spoken.
+   * Show only the studied languages there ("Your Mandarin is really good!"). */
+  var LANG_SLOT = /Cantonese \/ Mandarin/g;
+  function localizeEn(text, study) {
+    var names = (normalize(study) || DEFAULT_STUDY).map(function (id) { return byId(id).name; });
+    return String(text || '').replace(LANG_SLOT, names.join(' / '));
+  }
+
   function others(lang, study) { return (normalize(study) || []).filter(function (id) { return id !== lang; }); }
 
   return { LANGS: LANGS, DEFAULT_STUDY: DEFAULT_STUDY, ids: ids, byId: byId, normalize: normalize, fromParam: fromParam,
-    toParam: toParam, label: label, shortLabel: shortLabel, presets: presets, others: others };
+    toParam: toParam, label: label, shortLabel: shortLabel, presets: presets, others: others, localizeEn: localizeEn };
 });

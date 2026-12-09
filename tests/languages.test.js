@@ -47,3 +47,13 @@ test('others lists only the other studied languages', () => {
   assert.deepStrictEqual(L.others('yue', ['yue', 'cmn']), ['cmn']);
   assert.deepStrictEqual(L.others('yue', ['yue']), []);
 });
+
+test('English lines that say "Cantonese / Mandarin" name only the studied languages', () => {
+  const t = 'Your Cantonese / Mandarin is really good!';
+  assert.strictEqual(L.localizeEn(t, ['yue']), 'Your Cantonese is really good!');
+  assert.strictEqual(L.localizeEn(t, ['cmn']), 'Your Mandarin is really good!');
+  assert.strictEqual(L.localizeEn(t, ['yue', 'cmn']), t);
+  assert.strictEqual(L.localizeEn('How do you say "proud" in Cantonese / Mandarin?', ['cmn']), 'How do you say "proud" in Mandarin?');
+  assert.strictEqual(L.localizeEn('Plain line.', ['yue']), 'Plain line.');
+  assert.strictEqual(L.localizeEn('', ['yue']), '');
+});

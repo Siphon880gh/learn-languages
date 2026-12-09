@@ -158,3 +158,21 @@ test('every content note shown alone is language-neutral, and each studied langu
     }
   }
 });
+
+// Scenarios whose Spanish is written (L3 adds one at a time; all four when done).
+const ES_DONE = ['family'];
+test('Spanish: every phrase and conversation line in a finished scenario has es, and the engine reads every word', () => {
+  const S = require('../assets/spanish.js');
+  for (const sc of scenarios) {
+    if (ES_DONE.indexOf(sc.id) < 0) continue;
+    for (const t of sc.topics) {
+      for (const p of t.phrases) {
+        assert.ok(p.es && p.es.text, sc.id + '/' + p.id + ' has no es');
+        assert.deepStrictEqual(S.unknownLetters(p.es.text), [], sc.id + '/' + p.id);
+        S.tokens(p.es.text).forEach((k) => { if (!k.p) assert.ok(k.syl.length >= 1 && k.stress < k.syl.length, sc.id + '/' + p.id + ' word ' + k.t); });
+        assert.doesNotMatch(p.es.text, /\b(the|and|you|please)\b/i, sc.id + '/' + p.id + ' looks like English');
+      }
+      for (const d of t.dialogues) for (const l of d.lines) if (!l.ref) assert.ok(l.es && l.es.text, sc.id + '/' + d.id + ' line ' + l.line + ' has no es');
+    }
+  }
+});

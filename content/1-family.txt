@@ -12,12 +12,16 @@ blurb: Learn these first. They let you stay in Chinese when you get stuck, inste
 en: Could you say that a little more slowly?
 yue: 可唔可以講慢少少呀？ | ho2 m4 ho2 ji5 gong2 maan6 siu2 siu2 aa3
 cmn: 可以说慢一点吗？ / 可以說慢一點嗎？ | ke3 yi3 shuo1 man4 yi4 dian3 ma5
+es: ¿Podría hablar un poco más despacio?
+note_es: Podría (usted) is the polite way to ask an elder. With a cousin: ¿Puedes hablar más despacio?
 note: Polite with anyone. Older relatives usually love being asked; it shows you're really trying.
 
 > phrase: say-again
 en: Sorry, could you say that again?
 yue: 唔好意思，可唔可以再講多次？ | m4 hou2 ji3 si1 ho2 m4 ho2 ji5 zoi3 gong2 do1 ci3
 cmn: 不好意思，可以再说一遍吗？ / 不好意思，可以再說一遍嗎？ | bu4 hao3 yi4 si5 ke3 yi3 zai4 shuo1 yi2 bian4 ma5
+es: Perdón, ¿me lo puede repetir?
+note_es: Me lo puede repetir = can you repeat it for me. With a cousin: ¿me lo repites?
 note_yue: 講多次 is literally "say one more time"; the word order is the reverse of English.
 note_cmn: 再说一遍 is literally "again say one time". 遍 counts a full pass, from start to finish.
 
@@ -25,6 +29,8 @@ note_cmn: 再说一遍 is literally "again say one time". 遍 counts a full pass
 en: What does that mean?
 yue: 即係乜嘢意思呀？ | zik1 hai6 mat1 je5 ji3 si1 aa3
 cmn: 这是什么意思？ / 這是什麼意思？ | zhe4 shi4 shen2 me5 yi4 si5
+es: ¿Qué significa eso?
+note_es: Point at the word, or say it back first: «¿Orgullosa? ¿Qué significa eso?»
 note: Point at a word or repeat it before asking.
 note_yue: You can shorten it to 乜嘢意思呀？
 note_cmn: You can also just say 什么意思？
@@ -33,12 +39,16 @@ note_cmn: You can also just say 什么意思？
 en: How do you say "proud" in Cantonese / Mandarin?
 yue: 「Proud」用廣東話點講呀？ | jung6 gwong2 dung1 waa2 dim2 gong2 aa3
 cmn: 「Proud」用普通话怎么说？ / 「Proud」用普通話怎麼說？ | yong4 pu3 tong1 hua4 zen3 me5 shuo1
+es: ¿Cómo se dice “proud” en español?
+note_es: Se dice works for any word: ¿Cómo se dice “cousin”? (primo / prima).
 note: Swap in any English word. This one question builds your adult vocabulary faster than any list.
 
 > phrase: still-learning
 en: I'm still learning, thank you for being patient with me.
 yue: 我仲學緊，多謝你咁有耐性。 | ngo5 zung6 hok6 gan2 do1 ze6 nei5 gam3 jau5 noi6 sing3
 cmn: 我还在学，谢谢您这么有耐心。 / 我還在學，謝謝您這麼有耐心。 | wo3 hai2 zai4 xue2 xie4 xie5 nin2 zhe4 me5 you3 nai4 xin1
+es: Todavía estoy aprendiendo; gracias por tenerme paciencia.
+note_es: Tenerme paciencia = to be patient with me. Elders love hearing this.
 note: Disarms teasing before it starts.
 note_cmn: Use 您, the polite "you", for elders.
 
@@ -46,18 +56,24 @@ note_cmn: Use 您, the polite "you", for elders.
 en: I understand a little, but I can't say much yet.
 yue: 我聽得明少少，但係未識講。 | ngo5 teng1 dak1 ming4 siu2 siu2 daan6 hai6 mei6 sik1 gong2
 cmn: 我听得懂一点，但是还不太会说。 / 我聽得懂一點，但是還不太會說。 | wo3 ting1 de5 dong3 yi4 dian3 dan4 shi4 hai2 bu2 tai4 hui4 shuo1
+es: Entiendo un poco, pero todavía no hablo mucho.
+note_es: Honest and warm. Relatives will usually slow down after this.
 note: Very common for heritage speakers. Saying it out loud lowers the pressure for everyone.
 
 > phrase: please-keep-speaking
 en: Please keep talking to me in Cantonese / Mandarin.
 yue: 你同我講廣東話啦，唔該。 | nei5 tung4 ngo5 gong2 gwong2 dung1 waa2 laa1 m4 goi1
 cmn: 请您继续跟我说普通话。 / 請您繼續跟我說普通話。 | qing3 nin2 ji4 xu4 gen1 wo3 shuo1 pu3 tong1 hua4
+es: Por favor, siga hablándome en español.
+note_es: Siga (usted) = keep on. With a cousin: sigue hablándome en español.
 note: Relatives often switch to English to be kind. This asks them not to.
 
 > phrase: sorry-not-good
 en: Sorry, my Cantonese / Mandarin isn't very good.
 yue: 唔好意思，我啲廣東話麻麻哋。 | m4 hou2 ji3 si1 ngo5 di1 gwong2 dung1 waa2 maa4 maa2 dei2
 cmn: 不好意思，我的普通话不太好。 / 不好意思，我的普通話不太好。 | bu4 hao3 yi4 si5 wo3 de5 pu3 tong1 hua4 bu2 tai4 hao3
+es: Perdón, mi español no es muy bueno.
+note_es: Sounds humble and natural. Expect «¡No, hablas muy bien!» back.
 note: Sounds humble and natural. Expect "No, it's good!" back.
 note_yue: 麻麻哋 means "so-so".
 note_cmn: 不太好 means "not too good", a soft way to say it.
@@ -67,6 +83,8 @@ who: them
 en: Your Cantonese / Mandarin is really good!
 yue: 你啲廣東話講得好好喎！ | nei5 di1 gwong2 dung1 waa2 gong2 dak1 hou2 hou2 wo3
 cmn: 你的普通话说得很好！ / 你的普通話說得很好！ | ni3 de5 pu3 tong1 hua4 shuo1 de5 hen3 hao3
+es: ¡Hablas muy bien el español!
+note_es: What you'll hear back. Relatives use tú with younger family.
 note: What you'll hear back.
 note_yue: A modest reply: 邊度呀, "not at all".
 note_cmn: A modest reply: 哪里哪里, "not at all".
@@ -76,6 +94,8 @@ replies: not-at-all
 en: Not at all, I still have a lot to learn.
 yue: 邊度呀，我仲要學好多。 | bin1 dou6 aa3 ngo5 zung6 jiu3 hok6 hou2 do1
 cmn: 哪里哪里，我还要多学习。 / 哪裡哪裡，我還要多學習。 | na3 li3 na3 li3 wo3 hai2 yao4 duo1 xue2 xi2
+es: ¡Para nada! Todavía me falta mucho por aprender.
+note_es: Me falta mucho = I still have a long way to go. A modest, natural reply.
 note: Accepting a compliment directly can sound boastful to older relatives; deflecting is the polite move.
 
 @ dialogue: fast-talk
@@ -96,6 +116,8 @@ blurb: Chinese kinship words say exactly which side and which generation someone
 en: Hi Grandma! (your dad's mother)
 yue: 嫲嫲，你好！ | maa4 maa4 nei5 hou2
 cmn: 奶奶，您好！ | nai3 nai5 nin2 hao3
+es: ¡Hola, abuela!
+note_es: Spanish uses abuela for both grandmothers. Many families say abuelita, which sounds affectionate, not childish.
 note: Children traditionally greet every elder by title when they arrive.
 note_yue: 嫲嫲 is your dad's mother.
 note_cmn: 奶奶 is your dad's mother. Use 您 with grandparents.
@@ -104,6 +126,8 @@ note_cmn: 奶奶 is your dad's mother. Use 您 with grandparents.
 en: Hi Grandpa! (your dad's father)
 yue: 爺爺，你好！ | je4 je2 nei5 hou2
 cmn: 爷爷，您好！ / 爺爺，您好！ | ye2 ye5 nin2 hao3
+es: ¡Hola, abuelo!
+note_es: Abuelo for both grandfathers; abuelito is the affectionate form.
 note_yue: The second 爺 rises (je4 je2); this changed tone is common in family words.
 note_cmn: The second 爷 is light and short (yéye), as in most doubled family words.
 
@@ -111,6 +135,8 @@ note_cmn: The second 爷 is light and short (yéye), as in most doubled family w
 en: Hi Grandma! (your mom's mother)
 yue: 婆婆，你好！ | po4 po2 nei5 hou2
 cmn: 外婆，您好！ | wai4 po2 nin2 hao3
+es: ¡Hola, abuela!
+note_es: Same word for both sides. To tell them apart, families add the name: abuela Carmen, or say mi abuela materna (mom's side).
 note: Your mom's mother has her own title, different from your dad's mother.
 note_yue: 婆婆 is your mom's mother.
 note_cmn: 外婆 in most homes; northern families may say 姥姥 (lǎolao).
@@ -119,6 +145,8 @@ note_cmn: 外婆 in most homes; northern families may say 姥姥 (lǎolao).
 en: Hi Grandpa! (your mom's father)
 yue: 公公，你好！ | gung4 gung1 nei5 hou2
 cmn: 外公，您好！ | wai4 gong1 nin2 hao3
+es: ¡Hola, abuelo!
+note_es: To tell them apart: abuelo José, or mi abuelo materno (mom's side) / paterno (dad's side).
 note_yue: 公公 here is gung4 gung1.
 note_cmn: 外公 in most homes; northern families may say 姥爷 (lǎoye).
 
@@ -126,6 +154,8 @@ note_cmn: 外公 in most homes; northern families may say 姥爷 (lǎoye).
 en: Hello, Uncle! (your dad's older brother)
 yue: 伯父，你好！ | baak3 fu2 nei5 hou2
 cmn: 伯伯，您好！ | bo2 bo5 nin2 hao3
+es: ¡Hola, tío!
+note_es: Tío covers every uncle, older or younger, on either side. Tío is also used for close family friends.
 note: Each uncle's title says whose brother he is and whether he is older or younger.
 note_yue: 伯父 is your dad's older brother. Dad's younger brother is 叔叔 (suk1 suk1); mom's brother is 舅父 (kau5 fu2).
 note_cmn: 伯伯 is your dad's older brother. Dad's younger brother is 叔叔 (shūshu); mom's brother is 舅舅 (jiùjiu).
@@ -134,6 +164,8 @@ note_cmn: 伯伯 is your dad's older brother. Dad's younger brother is 叔叔 (s
 en: Hello, Auntie! (your mom's sister)
 yue: 姨媽，你好！ | ji4 maa1 nei5 hou2
 cmn: 阿姨，您好！ | a1 yi2 nin2 hao3
+es: ¡Hola, tía!
+note_es: Tía covers every aunt. Greet each relative with a hug or a kiss on the cheek as you arrive.
 note: Aunties' titles also say which side of the family they are on.
 note_yue: Dad's sister is 姑媽 (gu1 maa1). 阿姨 also works for any auntie-aged family friend.
 note_cmn: Dad's sister is 姑姑 (gūgu). 阿姨 also works for any auntie-aged family friend.
@@ -142,12 +174,16 @@ note_cmn: Dad's sister is 姑姑 (gūgu). 阿姨 also works for any auntie-aged 
 en: Long time no see!
 yue: 好耐冇見！ | hou2 noi6 mou5 gin3
 cmn: 好久不见！ / 好久不見！ | hao3 jiu3 bu2 jian4
+es: ¡Cuánto tiempo!
+note_es: Short for ¡Cuánto tiempo sin verte! (tú) or sin verlo / verla (usted).
 note: The classic opener at reunions and holidays.
 
 > phrase: how-been
 en: How have you been lately?
 yue: 你最近點呀？ | nei5 zeoi3 gan6 dim2 aa3
 cmn: 您最近怎么样？ / 您最近怎麼樣？ | nin2 zui4 jin4 zen3 me5 yang4
+es: ¿Cómo ha estado?
+note_es: Ha estado (usted) for elders. With a cousin: ¿Cómo has estado?
 note: Easy follow-up after the title.
 note_yue: Expect 幾好 ("pretty good").
 note_cmn: Expect 挺好的 ("pretty good").
@@ -158,6 +194,8 @@ who: them
 en: Pretty good, and you?
 yue: 幾好呀，你呢？ | gei2 hou2 aa3 nei5 ne1
 cmn: 挺好的，你呢？ | ting3 hao3 de5 ni3 ne5
+es: Muy bien, ¿y tú?
+note_es: ¿Y tú? turns the question back. To an elder: ¿y usted?
 note: Turning the question back keeps the conversation going.
 note_yue: 呢 turns the question back: "and you?"
 note_cmn: 呢 turns the question back: "and you?"
@@ -166,6 +204,8 @@ note_cmn: 呢 turns the question back: "and you?"
 en: You look so healthy and energetic!
 yue: 你好精神呀！ | nei5 hou2 zing1 san4 aa3
 cmn: 您气色真好！ / 您氣色真好！ | nin2 qi4 se4 zhen1 hao3
+es: ¡Se ve muy bien, con mucha energía!
+note_es: Se ve (usted) = you look. A compliment elders appreciate.
 note: The compliment elders like most. Avoid commenting on weight, even though relatives may comment on yours.
 
 @ dialogue: arriving
@@ -185,12 +225,16 @@ blurb: Say the right four-character wishes, and thank people properly for red pa
 en: Happy New Year!
 yue: 新年快樂！ | san1 nin4 faai3 lok6
 cmn: 新年快乐！ / 新年快樂！ | xin1 nian2 kuai4 le4
+es: ¡Feliz Año Nuevo!
+note_es: Also ¡Próspero Año Nuevo! For the Lunar New Year: ¡Feliz Año Nuevo Lunar!
 note: Works for Lunar New Year and January 1st.
 
 > phrase: gung-hei
 en: Wishing you prosperity! (the classic Lunar New Year greeting)
 yue: 恭喜發財！ | gung1 hei2 faat3 coi4
 cmn: 恭喜发财！ / 恭喜發財！ | gong1 xi3 fa1 cai2
+es: ¡Le deseo mucha prosperidad!
+note_es: Le deseo = I wish you (usted). Spanish has no set phrase like the Lunar New Year one, so this says the meaning.
 note: Say it to everyone you meet over the New Year.
 note_yue: Kids often add 利是逗來 (lai6 si6 dau6 loi4), "red packets, please!" as a cheeky joke.
 note_cmn: Kids often add 红包拿来 ("red packets, please!") as a cheeky joke.
@@ -199,6 +243,8 @@ note_cmn: Kids often add 红包拿来 ("red packets, please!") as a cheeky joke.
 en: Wishing you good health!
 yue: 身體健康！ | san1 tai2 gin6 hong1
 cmn: 身体健康！ / 身體健康！ | shen1 ti3 jian4 kang1
+es: ¡Le deseo mucha salud!
+note_es: The best wish for grandparents. ¡Mucha salud! on its own also works.
 note: The best wish for grandparents.
 note_yue: Pair it with 恭喜發財 or 新年快樂.
 note_cmn: Pair it with 恭喜发财 or 新年快乐.
@@ -207,18 +253,24 @@ note_cmn: Pair it with 恭喜发财 or 新年快乐.
 en: May everything go the way you wish!
 yue: 萬事如意！ | maan6 si6 jyu4 ji3
 cmn: 万事如意！ / 萬事如意！ | wan4 shi4 ru2 yi4
+es: ¡Que todo le salga bien!
+note_es: Que + subjunctive is how Spanish makes wishes: que todo le salga bien = may everything go well for you.
 note: A safe four-character wish for anyone, any age.
 
 > phrase: thanks-red-packet
 en: Thank you for the red packet!
 yue: 多謝你封利是！ | do1 ze6 nei5 fung1 lai6 si6
 cmn: 谢谢您的红包！ / 謝謝您的紅包！ | xie4 xie5 nin2 de5 hong2 bao1
+es: ¡Gracias por el sobre rojo!
+note_es: El sobre rojo names the Lunar New Year red packet. For a gift of money in a card: gracias por el regalo.
 note: Take it with both hands, say a wish back, and don't open it in front of the giver.
 
 > phrase: study-progress
 en: Do well in your studies! (wish for a younger cousin)
 yue: 學業進步！ | hok6 jip6 zeon3 bou6
 cmn: 学业进步！ / 學業進步！ | xue2 ye4 jin4 bu4
+es: ¡Que te vaya muy bien en la escuela!
+note_es: Tú with a younger cousin. For a university student: en la universidad.
 note: What adults wish kids and students.
 note_yue: For working adults say 工作順利 (gung1 zok3 seon6 lei6).
 note_cmn: For working adults say 工作顺利 (gōngzuò shùnlì).
@@ -227,24 +279,32 @@ note_cmn: For working adults say 工作顺利 (gōngzuò shùnlì).
 en: Happy Mid-Autumn Festival!
 yue: 中秋節快樂！ | zung1 cau1 zit3 faai3 lok6
 cmn: 中秋节快乐！ / 中秋節快樂！ | zhong1 qiu1 jie2 kuai4 le4
+es: ¡Feliz Festival de Medio Otoño!
+note_es: Festival de Medio Otoño (or de la Luna) is the usual Spanish name.
 note: Mooncakes, lanterns and family dinner on the 15th day of the 8th lunar month.
 
 > phrase: happy-birthday
 en: Happy birthday!
 yue: 生日快樂！ | saang1 jat6 faai3 lok6
 cmn: 生日快乐！ / 生日快樂！ | sheng1 ri4 kuai4 le4
+es: ¡Feliz cumpleaños!
+note_es: Then the family sings Las mañanitas in Mexico, or Cumpleaños feliz elsewhere.
 note: Same characters in both languages, very different sounds. Compare them side by side.
 
 > phrase: long-life
 en: Wishing you a long, long life! (for an elder's birthday)
 yue: 祝你長命百歲！ | zuk1 nei5 coeng4 meng6 baak3 seoi3
 cmn: 祝您长命百岁！ / 祝您長命百歲！ | zhu4 nin2 chang2 ming4 bai3 sui4
+es: ¡Que cumpla muchos años más!
+note_es: Que cumpla (usted) muchos años más = may you have many more birthdays. The classic birthday wish for an elder.
 note: Literally "long life, a hundred years". Perfect for a grandparent's 80th.
 
 > phrase: merry-christmas
 en: Merry Christmas!
 yue: 聖誕快樂！ | sing3 daan3 faai3 lok6
 cmn: 圣诞快乐！ / 聖誕快樂！ | sheng4 dan4 kuai4 le4
+es: ¡Feliz Navidad!
+note_es: Families celebrate on Nochebuena (Christmas Eve) with a big dinner.
 note: Many overseas families celebrate both calendars.
 
 @ dialogue: new-year-visit
@@ -265,6 +325,8 @@ who: them
 en: Have you eaten yet?
 yue: 食咗飯未呀？ | sik6 zo2 faan6 mei6 aa3
 cmn: 吃饭了吗？ / 吃飯了嗎？ | chi1 fan4 le5 ma5
+es: ¿Ya comiste?
+note_es: What you'll hear. Relatives ask it as care, and often will feed you either way.
 note: More a greeting than a question, like "how are you?" Reply with one of the answers below.
 replies: ate-already, not-yet-eaten
 
@@ -272,6 +334,8 @@ replies: ate-already, not-yet-eaten
 en: I've eaten already, thanks.
 yue: 食咗喇，唔該。 | sik6 zo2 laa3 m4 goi1
 cmn: 吃过了，谢谢。 / 吃過了，謝謝。 | chi1 guo4 le5 xie4 xie5
+es: Ya comí, gracias.
+note_es: Ya = already. Expect «¿Seguro? Come un poquito más» anyway.
 note: "Have you eaten?" is really a greeting; this is the usual answer.
 note_yue: 唔該 is the everyday "thanks" for a kindness or service.
 note_cmn: 吃过了 means "already eaten"; 过 marks something done.
@@ -280,12 +344,16 @@ note_cmn: 吃过了 means "already eaten"; 过 marks something done.
 en: Not yet!
 yue: 未呀！ | mei6 aa3
 cmn: 还没呢！ / 還沒呢！ | hai2 mei2 ne5
+es: ¡Todavía no!
+note_es: Also ¡Aún no! Say it if you want to be fed.
 note: Saying this to an auntie usually means food will appear in seconds.
 
 > phrase: lets-eat
 en: Everyone, let's eat!
 yue: 大家食飯喇！ | daai6 gaa1 sik6 faan6 laa3
 cmn: 大家吃饭吧！ / 大家吃飯吧！ | da4 jia1 chi1 fan4 ba5
+es: ¡A comer, todos!
+note_es: A comer = let's eat. Hosts also say ¡Siéntense, ya está la comida!
 note: Younger people traditionally invite each elder to eat by title first.
 note_yue: For example: 爺爺食飯，嫲嫲食飯…
 note_cmn: For example: 爷爷吃饭，奶奶吃饭…
@@ -294,6 +362,8 @@ note_cmn: For example: 爷爷吃饭，奶奶吃饭…
 en: This is so delicious!
 yue: 好好食呀！ | hou2 hou2 sik6 aa3
 cmn: 真好吃！ | zhen1 hao3 chi1
+es: ¡Qué rico está esto!
+note_es: Rico = delicious for food. ¡Está buenísimo! also works. Rico can mean rich, but not with food.
 note: The fastest way to make the cook happy.
 note_yue: 好好食 = "very good to eat".
 note_cmn: 真好吃 = "really good to eat".
@@ -302,6 +372,8 @@ note_cmn: 真好吃 = "really good to eat".
 en: Grandma, you cooked so much food!
 yue: 嫲嫲，你煮咗咁多嘢！ | maa4 maa4 nei5 zyu2 zo2 gam3 do1 je5
 cmn: 奶奶，您做了这么多菜！ / 奶奶，您做了這麼多菜！ | nai3 nai5 nin2 zuo4 le5 zhe4 me5 duo1 cai4
+es: ¡Abuela, cocinó muchísimo!
+note_es: Cocinó (usted). Many families use tú with grandparents: cocinaste. Follow your family.
 note: Half compliment, half thank-you. Expect "eat more!" in reply.
 replies: eat-more
 
@@ -310,6 +382,8 @@ who: them
 en: Eat more! Have some more!
 yue: 食多啲啦！ | sik6 do1 di1 laa1
 cmn: 多吃点！ / 多吃點！ | duo1 chi1 dian3
+es: ¡Come más! ¡Sírvete otro poco!
+note_es: What you'll hear all night. Sírvete = help yourself.
 note: You will hear this all night.
 note_yue: 多 comes after the verb: 食多啲, "eat more".
 note_cmn: 多 comes before the verb: 多吃点, "more eat".
@@ -320,18 +394,24 @@ replies: im-full, just-a-little
 en: I'm really full.
 yue: 我好飽喇。 | ngo5 hou2 baau2 laa3
 cmn: 我吃饱了。 / 我吃飽了。 | wo3 chi1 bao3 le5
+es: Ya estoy muy lleno.
+note_es: Llena if you are a woman. Estoy satisfecho / satisfecha sounds more polite.
 note: Leaving a little food on your plate also signals you've had enough.
 
 > phrase: just-a-little
 en: Just a little, thanks.
 yue: 少少就得喇，唔該。 | siu2 siu2 zau6 dak1 laa3 m4 goi1
 cmn: 一点点就好，谢谢。 / 一點點就好，謝謝。 | yi4 dian3 dian3 jiu4 hao3 xie4 xie5
+es: Solo un poquito, gracias.
+note_es: Poquito = a little bit. The -ito ending softens it.
 note: A soft yes when you can't refuse another helping.
 
 > phrase: pour-tea
 en: Let me pour you some tea.
 yue: 我同你斟茶。 | ngo5 tung4 nei5 zam1 caa4
 cmn: 我给您倒茶。 / 我給您倒茶。 | wo3 gei3 nin2 dao4 cha2
+es: Le sirvo un poco de té.
+note_es: Le sirvo (to usted) = I'll serve you. Le sirvo café works the same way.
 note: Pour for elders before yourself. At dim sum, people tap two fingers on the table to say thanks.
 
 @ dialogue: big-table
@@ -353,6 +433,8 @@ who: them
 en: What kind of work are you doing now?
 yue: 你而家做緊乜嘢工呀？ | nei5 ji4 gaa1 zou6 gan2 mat1 je5 gung1 aa3
 cmn: 你现在做什么工作？ / 你現在做什麼工作？ | ni3 xian4 zai4 zuo4 shen2 me5 gong1 zuo4
+es: ¿En qué estás trabajando ahora?
+note_es: What you'll hear. Relatives use tú with younger family.
 note: Asked at every reunion. Keep your answer short and concrete.
 replies: work-hospital, work-busy
 
@@ -360,6 +442,8 @@ replies: work-hospital, work-busy
 en: I work at a hospital.
 yue: 我喺醫院做嘢。 | ngo5 hai2 ji1 jyun2 zou6 je5
 cmn: 我在医院工作。 / 我在醫院工作。 | wo3 zai4 yi1 yuan4 gong1 zuo4
+es: Trabajo en un hospital.
+note_es: Swap the place: en una oficina, en una escuela, en una tienda.
 note: Swap the place to talk about any workplace or school.
 note_yue: 公司 (gung1 si1) company, 學校 (hok6 haau6) school.
 note_cmn: 公司 (gōngsī) company, 学校 (xuéxiào) school.
@@ -368,6 +452,8 @@ note_cmn: 公司 (gōngsī) company, 学校 (xuéxiào) school.
 en: Work is busy, but it's going well.
 yue: 工作好忙，不過幾好。 | gung1 zok3 hou2 mong4 bat1 gwo3 gei2 hou2
 cmn: 工作很忙，不过挺好的。 / 工作很忙，不過挺好的。 | gong1 zuo4 hen3 mang2 bu2 guo4 ting3 hao3 de5
+es: Hay mucho trabajo, pero me va bien.
+note_es: Me va bien = it's going well for me.
 note: The all-purpose answer that reassures parents.
 
 > phrase: dating
@@ -375,6 +461,8 @@ who: them
 en: Are you seeing anyone?
 yue: 有冇拍拖呀？ | jau5 mou5 paak3 to1 aa3
 cmn: 有对象了吗？ / 有對象了嗎？ | you3 dui4 xiang4 le5 ma5
+es: ¿Estás saliendo con alguien?
+note_es: A favourite aunt question. Salir con alguien = to date someone.
 note: A favourite question from aunties. A smile and "not yet" works fine.
 note_yue: 拍拖 means going steady with someone.
 note_cmn: 对象 means a steady partner.
@@ -384,6 +472,8 @@ replies: not-yet, will-tell-you
 en: Not yet.
 yue: 未呀。 | mei6 aa3
 cmn: 还没有。 / 還沒有。 | hai2 mei2 you3
+es: Todavía no.
+note_es: A smile and todavía no works fine. Add jaja for good measure.
 note: Short, friendly and closes the topic. Smile and change the subject.
 
 > phrase: when-marry
@@ -391,6 +481,8 @@ who: them
 en: When are you getting married?
 yue: 幾時結婚呀？ | gei2 si4 git3 fan1 aa3
 cmn: 什么时候结婚？ / 什麼時候結婚？ | shen2 me5 shi2 hou5 jie2 hun1
+es: ¿Y cuándo te casas?
+note_es: Casarse = to get married. Expect it after a wedding or a new baby in the family.
 note: Usually affectionate, not nosy. A light answer is enough.
 replies: will-tell-you
 
@@ -398,6 +490,8 @@ replies: will-tell-you
 en: Don't worry, when there's news I'll tell you first.
 yue: 唔使擔心，有消息一定話你知。 | m4 sai2 daam1 sam1 jau5 siu1 sik1 jat1 ding6 waa6 nei5 zi1
 cmn: 别担心，有消息一定告诉您。 / 別擔心，有消息一定告訴您。 | bie2 dan1 xin1 you3 xiao1 xi5 yi2 ding4 gao4 su5 nin2
+es: No se preocupe; si hay noticias, se lo digo primero a usted.
+note_es: Se lo digo a usted = I'll tell you (usted). With a cousin: no te preocupes, te aviso.
 note: Warm and polite, and it ends the question gracefully.
 
 > phrase: lost-weight
@@ -405,6 +499,8 @@ who: them
 en: You've lost weight! / You've gotten thinner!
 yue: 你瘦咗喎！ | nei5 sau3 zo2 wo3
 cmn: 你瘦了！ | ni3 shou4 le5
+es: ¡Bajaste de peso!
+note_es: Body comments are normal small talk for many elders. Also ¡Estás más delgado! (delgada for a woman).
 note: Body comments are normal small talk for many elders.
 note_yue: You can just say 係呀 (hai6 aa3).
 note_cmn: You can just say 是吗 (shì ma).
@@ -414,6 +510,8 @@ who: them
 en: How's school going?
 yue: 讀書點呀？ | duk6 syu1 dim2 aa3
 cmn: 学习怎么样？ / 學習怎麼樣？ | xue2 xi2 zen3 me5 yang4
+es: ¿Cómo te va en la escuela?
+note_es: Asked to younger cousins. Easy reply: Bien, gracias.
 note: Asked to younger cousins.
 note_yue: Easy reply: 幾好.
 note_cmn: Easy reply: 挺好的.
@@ -424,6 +522,8 @@ who: them
 en: Where are you living now?
 yue: 你而家住喺邊度呀？ | nei5 ji4 gaa1 zyu6 hai2 bin1 dou6 aa3
 cmn: 你现在住在哪里？ / 你現在住在哪裡？ | ni3 xian4 zai4 zhu4 zai4 na3 li3
+es: ¿Dónde estás viviendo ahora?
+note_es: Easy reply: Vivo en … (the city).
 note: Answer with a city name in English if you don't know its Chinese name; that's fine.
 
 @ dialogue: usual-questions
@@ -445,6 +545,8 @@ blurb: End the visit warmly. Leaving without saying goodbye to each elder is a c
 en: I have to head off now.
 yue: 我要走先喇。 | ngo5 jiu3 zau2 sin1 laa3
 cmn: 我得先走了。 | wo3 dei3 xian1 zou3 le5
+es: Ya me tengo que ir.
+note_es: The natural way to excuse yourself. Ya me voy is shorter.
 note: The natural way to excuse yourself.
 note_yue: 走先 = "leave first".
 note_cmn: 先走 = "leave first".
@@ -453,12 +555,16 @@ note_cmn: 先走 = "leave first".
 en: Take good care of yourself.
 yue: 保重身體呀。 | bou2 zung6 san1 tai2 aa3
 cmn: 您多保重身体。 / 您多保重身體。 | nin2 duo1 bao3 zhong4 shen1 ti3
+es: Cuídese mucho.
+note_es: Cuídese (usted). With a cousin: cuídate mucho.
 note: Said to elders when leaving or at the end of a call.
 
 > phrase: visit-again
 en: I'll come and see you again soon.
 yue: 我遲啲再嚟探你。 | ngo5 ci4 di1 zoi3 lei4 taam3 nei5
 cmn: 我过几天再来看您。 / 我過幾天再來看您。 | wo3 guo4 ji3 tian1 zai4 lai2 kan4 nin2
+es: Pronto vuelvo a visitarlos.
+note_es: Visitarlos = visit you all. To one person: visitarlo (a man) or visitarla (a woman).
 note_yue: 探 is "visit" someone.
 note_cmn: 看 here means "visit" someone; use 您 for elders.
 
@@ -466,6 +572,8 @@ note_cmn: 看 here means "visit" someone; use 您 for elders.
 en: I'll give you a call.
 yue: 我打電話畀你。 | ngo5 daa2 din6 waa2 bei2 nei5
 cmn: 我给您打电话。 / 我給您打電話。 | wo3 gei3 nin2 da3 dian4 hua4
+es: Yo le llamo.
+note_es: Le llamo (to usted) = I'll call you. In Mexico you will also hear le hablo.
 note_yue: "To you" (畀你) comes at the end.
 note_cmn: 给您 ("to you") comes before the verb.
 note_both: Cantonese puts "to you" (畀你) at the end; Mandarin puts 给您 before the verb.
@@ -475,6 +583,8 @@ who: them
 en: Take care going home! (literally "walk slowly")
 yue: 慢慢行呀！ | maan6 maan2 haang4 aa3
 cmn: 慢走！ | man4 zou3
+es: ¡Que te vaya bien! ¡Cuídate!
+note_es: What hosts say as you leave. Spanish has no "walk slowly"; this is the usual send-off.
 note: What hosts say as you leave.
 note_yue: Reply with 拜拜.
 note_cmn: Reply with 再见.
@@ -484,6 +594,8 @@ replies: bye
 en: Bye-bye!
 yue: 拜拜！ | baai1 baai3
 cmn: 再见！ / 再見！ | zai4 jian4
+es: ¡Adiós!
+note_es: Casual: ¡Nos vemos! or ¡Chao! Adiós is fine with anyone.
 note_yue: Most people say 拜拜; 再見 (zoi3 gin3) sounds formal.
 note_cmn: 再见 is the standard goodbye; 拜拜 is casual and common too.
 
@@ -491,6 +603,8 @@ note_cmn: 再见 is the standard goodbye; 拜拜 is casual and common too.
 en: Thank you for having me.
 yue: 多謝你哋招呼。 | do1 ze6 nei5 dei6 ziu1 fu1
 cmn: 谢谢你们的招待。 / 謝謝你們的招待。 | xie4 xie5 ni3 men5 de5 zhao1 dai4
+es: Gracias por recibirme.
+note_es: Recibirme = having me. Or gracias por todo, and a hug.
 note: Thank the hosts as you leave.
 note_yue: 多謝 is the thanks for a gift or hospitality (唔該 is for a service).
 note_cmn: 招待 means hospitality.
@@ -499,12 +613,16 @@ note_cmn: 招待 means hospitality.
 en: Please say hi to Uncle for me.
 yue: 幫我問候吓叔叔。 | bong1 ngo5 man6 hau6 haa5 suk1 suk1
 cmn: 替我问候叔叔。 / 替我問候叔叔。 | ti4 wo3 wen4 hou4 shu1 shu5
+es: Por favor, salúdeme a mi tío.
+note_es: Salúdeme (usted) = say hi for me. With a cousin: salúdame a tu papá.
 note: Swap in any relative's title.
 
 > phrase: video-call
 en: Let's video call when I'm back home.
 yue: 我返到屋企同你視像。 | ngo5 faan1 dou3 uk1 kei2 tung4 nei5 si6 zoeng6
 cmn: 我回家以后跟您视频。 / 我回家以後跟您視頻。 | wo3 hui2 jia1 yi3 hou4 gen1 nin2 shi4 pin2
+es: Cuando llegue a casa, hacemos videollamada.
+note_es: Videollamada = video call. Many grandparents use WhatsApp.
 note: Many grandparents video call on WeChat or WhatsApp.
 note_yue: 視像 means video call.
 note_cmn: 视频 means video call.

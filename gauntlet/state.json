@@ -148,8 +148,16 @@
       {
         "id": "L0",
         "title": "Rebrand and rename",
-        "status": "planned",
-        "rounds": []
+        "status": "won",
+        "rounds": [
+          {
+            "round": 1,
+            "verdict": "WIN",
+            "date": "2026-12-09",
+            "note": "Rebrand checked in the smoke test (title, header) and by migration checks; folder renamed to app/learn-languages; dashboard card updated.",
+            "evidence": "verify.sh: 103 tests, smoke on PHP 7.4.33 and 8.4.14 incl. 4 rebrand/migration checks"
+          }
+        ]
       },
       {
         "id": "L1",

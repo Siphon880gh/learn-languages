@@ -111,7 +111,7 @@ Graph and loops: `docs/prompts/LOOP-Graph-expansion.md` (master graph), `LOOP-Mi
 
 ## Milestones
 
-### L0: Rebrand and rename
+### L0: Rebrand and rename ✅ (Dec 9, 2026)
 - Rename the folder to `/Users/wengffung/dev/web/weng/app/learn-languages`, move this session's working directory
   there, and tell Weng the new path.
 - "Learn Languages" throughout: page titles, header brand, home lede, credits, README, AGENTS.md, docs, package.json,

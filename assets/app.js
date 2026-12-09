@@ -513,11 +513,25 @@
     }).join('') + punct(lead) + '</div>';
   }
 
+  /* The note for one language: the shared note plus that language's own note. */
+  function noteFor(p, lang) { return Lg.notesFor(p, [lang]).map(function (n) { return n.text; }).join(' '); }
+  /* "How to use it": the shared note, then each studied language's note (labelled when more than one is studied). */
+  function noteCard(p) {
+    var notes = Lg.notesFor(p, prefs.study), many = STUDY.length > 1;
+    if (!notes.length) return '';
+    return '<section class="note-card" aria-labelledby="h-note"><h2 id="h-note">How to use it</h2>' + notes.map(function (n) {
+      var tag = '';
+      if (many && n.lang === 'both') tag = '<span class="note-tag">Compared</span>';
+      else if (many && n.lang) tag = '<span class="lang-badge lang-' + n.lang + '-bg" title="' + esc(LANG[n.lang].name) + '">' + LANG[n.lang].short + '</span>';
+      return '<p' + (n.lang && n.lang !== 'both' ? ' class="note-' + n.lang + '"' : '') + '>' + tag + esc(n.text) + '</p>';
+    }).join('') + '</section>';
+  }
+
   function langCard(p, lang, sc) {
     var L = LANG[lang], side = p[lang], text = scriptText(side, lang), other = otherScriptText(side, lang);
     var systems = prefs.systems[lang];
     var prompt = G.phrasePrompt({
-      lang: lang, text: text, other: other, en: p.en, note: p.note, scenario: sc.title,
+      lang: lang, text: text, other: other, en: p.en, note: noteFor(p, lang), scenario: sc.title,
       readings: systems.map(function (s) { return { name: systemById(lang, s).short, value: romLine(lang, side, s) }; })
     });
     return '<section class="lang-card lang-' + lang + '" aria-labelledby="h-' + lang + '">' +
@@ -533,7 +547,7 @@
       '<button type="button" class="btn" data-say="' + lang + '" data-slow="1" data-text="' + esc(text) + '">' + ICONS.slow + 'Slow</button>' +
       chatButton(G.threadKey('phrase', p.id, lang), prompt, 'Practice with ChatGPT') +
       grammarLink(G.grammarPrompt({
-        lang: lang, text: text, other: other, en: p.en, note: p.note, scenario: sc.title,
+        lang: lang, text: text, other: other, en: p.en, note: noteFor(p, lang), scenario: sc.title,
         readings: [{ name: systemById(lang, systems[0]).short, value: romLine(lang, side, systems[0]) }]
       }), 'Explain the grammar') + '</div>' +
       '<dl class="lines">' + systems.map(function (s) { return '<div><dt>' + sysLink(lang, s, systemById(lang, s).short) + '</dt><dd>' + esc(romLine(lang, side, s)) + '</dd></div>'; }).join('') + '</dl>' +
@@ -733,7 +747,7 @@
       DATA.scenarios.map(function (sc) {
         return '<a class="tile tile-' + esc(sc.id) + '" href="' + href('scenario', sc.id) + '"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span>' +
           '<span class="tile-zh" lang="zh-HK">' + esc(sc.zh) + '</span><span class="tile-title">' + esc(sc.title) + '</span>' +
-          '<span class="tile-blurb">' + esc(sc.blurb) + '</span>' +
+          '<span class="tile-blurb">' + esc(Lg.blurbFor(sc, prefs.study)) + '</span>' +
           '<span class="tile-topics">' + sc.topics.map(function (t) { return '<span class="chip">' + esc(t.title) + '</span>'; }).join('') + '</span>' +
           '<span class="tile-foot" data-rt-cat="' + esc(sc.title) + '">' + plural(sc.count, 'phrase', 'phrases') + ' · ' + plural(sc.topics.length, 'topic', 'topics') + (sc.notice ? ' · basic care only' : '') + '</span></a>';
       }).join('') + '</div></section>' +
@@ -848,7 +862,7 @@
     if (!sc) return renderMissing();
     document.title = sc.title + ' · Learn Languages';
     main.innerHTML = crumbs([['Scenarios', href('home')], [sc.title, '']]) +
-      '<header class="page-head"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span><div><p class="eyebrow" lang="zh-HK">' + esc(sc.zh) + '</p><h1>' + esc(sc.title) + '</h1><p class="lede">' + esc(sc.blurb) + '</p></div></header>' +
+      '<header class="page-head"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span><div><p class="eyebrow" lang="zh-HK">' + esc(sc.zh) + '</p><h1>' + esc(sc.title) + '</h1><p class="lede">' + esc(Lg.blurbFor(sc, prefs.study)) + '</p></div></header>' +
       noticeBox(sc) +
       '<div class="sc-actions"><a class="btn primary" href="' + href('quiz', sc.id) + '">Quick check: 8 questions</a>' +
       (window.LCRetention && window.LCRetention.dueCount() ? '<a class="btn" href="' + href('review') + '">Review missed questions (' + window.LCRetention.dueCount() + ')</a>' : '') + '</div>' +
@@ -857,7 +871,7 @@
       '<nav class="topic-nav" aria-label="Topics">' + sc.topics.map(function (t) { return '<a class="chip" href="#t-' + esc(t.id) + '">' + esc(t.title) + ' <span class="n">' + t.phrases.length + '</span></a>'; }).join('') + '</nav>' +
       '<div class="row-head" aria-hidden="true"><span>English</span>' + STUDY.map(function (L) { return '<span class="lang-' + L.id + '"><span class="lang-badge">' + L.short + '</span>' + L.name + '</span>'; }).join('') + '</div>' +
       sc.topics.map(function (t) {
-        return '<section class="topic" id="t-' + esc(t.id) + '"><h2 data-rt-cat="' + esc(sc.title + ' > ' + t.title) + '">' + esc(t.title) + '</h2>' + (t.blurb ? '<p class="muted">' + esc(t.blurb) + '</p>' : '') +
+        return '<section class="topic" id="t-' + esc(t.id) + '"><h2 data-rt-cat="' + esc(sc.title + ' > ' + t.title) + '">' + esc(t.title) + '</h2>' + (Lg.blurbFor(t, prefs.study) ? '<p class="muted">' + esc(Lg.blurbFor(t, prefs.study)) + '</p>' : '') +
           '<div class="rows">' + t.phrases.map(function (p) { return miniRow(p.id); }).join('') + '</div>' +
           (t.dialogues || []).map(function (d) { return dialogueCard(d, sc.title); }).join('') + '</section>';
       }).join('') +
@@ -881,7 +895,7 @@
       '<header class="ph-head"><p class="eyebrow">' + esc(t.title) + ' · ' + (e.i + 1) + ' of ' + n + '</p><h1>' + esc(p.en) + '</h1>' +
       '<p class="ph-who">' + (p.who === 'them' ? '<span class="who them">You’ll hear this</span>' : '<span class="who you">You say this</span>') + '</p></header>' +
       '<div class="pair n' + STUDY.length + '">' + STUDY.map(function (L) { return langCard(p, L.id, sc); }).join('') + '</div>' +
-      '<section class="note-card" aria-labelledby="h-note"><h2 id="h-note">How to use it</h2><p>' + esc(p.note) + '</p></section>' +
+      noteCard(p) +
       '<section id="rt-complete" class="rt-slot" aria-label="Mark this phrase practiced"></section>' +
       (p.replies.length ? '<section class="replies" aria-labelledby="h-rep"><h2 id="h-rep">Replies you might hear</h2><div class="rows">' + p.replies.map(miniRow).join('') + '</div></section>' : '') +
       (answers.length ? '<section class="replies" aria-labelledby="h-ans"><h2 id="h-ans">This answers</h2><div class="rows">' + answers.map(miniRow).join('') + '</div></section>' : '') +
@@ -1182,6 +1196,7 @@
     prefs.study = ok;
     prefs.studyChosen = true;
     savePrefs();
+    if (window.LCRetention && window.LCRetention.releaseWelcome) setTimeout(window.LCRetention.releaseWelcome, 400);
     applyStudy();
     localizeData();
     paintStudySwitch();
@@ -1247,7 +1262,10 @@
     DATA = res[0];
     CHARS = res[1].chars || {};
     indexData();
-    if (window.LCRetention) window.LCRetention.setData(DATA);
+    if (window.LCRetention) {
+      if (!prefs.studyChosen && window.LCRetention.holdWelcome) window.LCRetention.holdWelcome(true);
+      window.LCRetention.setData(DATA);
+    }
     render();
     main.setAttribute('data-ready', '1');
   })['catch'](function (err) {

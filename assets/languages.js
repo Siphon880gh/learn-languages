@@ -52,8 +52,20 @@
     return String(text || '').replace(LANG_SLOT, names.join(' / '));
   }
 
+  /* Notes split by language: the shared note, one per studied language, and the Cantonese/Mandarin comparison
+   * (note_both) only when both are studied. Same rule as scripts/content.js notesFor. */
+  function notesFor(p, study, key) {
+    var k = key || 'note', st = normalize(study) || [], out = [];
+    if (p[k]) out.push({ lang: null, text: p[k] });
+    LANGS.forEach(function (l) { if (st.indexOf(l.id) >= 0 && p[k + '_' + l.id]) out.push({ lang: l.id, text: p[k + '_' + l.id] }); });
+    if (p[k + '_both'] && st.indexOf('yue') >= 0 && st.indexOf('cmn') >= 0) out.push({ lang: 'both', text: p[k + '_both'] });
+    return out;
+  }
+  function blurbFor(o, study) { return notesFor(o, study, 'blurb').map(function (n) { return n.text; }).join(' '); }
+
   function others(lang, study) { return (normalize(study) || []).filter(function (id) { return id !== lang; }); }
 
   return { LANGS: LANGS, DEFAULT_STUDY: DEFAULT_STUDY, ids: ids, byId: byId, normalize: normalize, fromParam: fromParam,
-    toParam: toParam, label: label, shortLabel: shortLabel, presets: presets, others: others, localizeEn: localizeEn };
+    toParam: toParam, label: label, shortLabel: shortLabel, presets: presets, others: others, localizeEn: localizeEn,
+    notesFor: notesFor, blurbFor: blurbFor };
 });

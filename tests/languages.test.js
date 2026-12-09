@@ -57,3 +57,17 @@ test('English lines that say "Cantonese / Mandarin" name only the studied langua
   assert.strictEqual(L.localizeEn('Plain line.', ['yue']), 'Plain line.');
   assert.strictEqual(L.localizeEn('', ['yue']), '');
 });
+
+test('notesFor shows the shared note, the studied languages\' notes, and the comparison only when both Chinese are studied', () => {
+  const p = { note: 'Shared.', note_yue: 'Y.', note_cmn: 'C.', note_both: 'B.' };
+  assert.deepStrictEqual(L.notesFor(p, ['cmn']), [{ lang: null, text: 'Shared.' }, { lang: 'cmn', text: 'C.' }]);
+  assert.deepStrictEqual(L.notesFor(p, ['yue', 'cmn']).map((n) => n.lang), [null, 'yue', 'cmn', 'both']);
+  assert.deepStrictEqual(L.notesFor({ note_yue: 'Y.' }, ['cmn']), []);
+});
+
+test('blurbFor joins the shared blurb with the studied languages\' parts', () => {
+  const t = { blurb: 'Order food.', blurb_yue: 'HK speaks Cantonese.', blurb_cmn: 'Mainland speaks Mandarin.' };
+  assert.strictEqual(L.blurbFor(t, ['yue']), 'Order food. HK speaks Cantonese.');
+  assert.strictEqual(L.blurbFor(t, ['yue', 'cmn']), 'Order food. HK speaks Cantonese. Mainland speaks Mandarin.');
+  assert.strictEqual(L.blurbFor({ blurb: '' }, ['yue']), '');
+});

@@ -1,4 +1,4 @@
-# Learn Chinese: plan, milestones and quality bar
+# Learn Languages (formerly Learn Chinese): plan, milestones and quality bar
 
 MVP first, then layers. Each milestone ends with automatic verification, a fresh-critic judgment against the bar, a commit and a push.
 

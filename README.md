@@ -1,10 +1,12 @@
 By Weng (Weng Fei Fung)
-![Last Commit](https://img.shields.io/github/last-commit/Siphon880gh/learn-chinese/main)
+![Last Commit](https://img.shields.io/github/last-commit/Siphon880gh/learn-languages/main)
 <a target="_blank" href="https://github.com/Siphon880gh" rel="nofollow"><img src="https://img.shields.io/badge/GitHub--blue?style=social&logo=GitHub" alt="Github" data-canonical-src="https://img.shields.io/badge/GitHub--blue?style=social&logo=GitHub" style="max-width:8.5ch;"></a>
 <a target="_blank" href="https://www.linkedin.com/in/weng-fung/" rel="nofollow"><img src="https://img.shields.io/badge/LinkedIn-blue?style=flat&logo=linkedin&labelColor=blue" alt="Linked-In" data-canonical-src="https://img.shields.io/badge/LinkedIn-blue?style=flat&amp;logo=linkedin&amp;labelColor=blue" style="max-width:10ch;"></a>
 <a target="_blank" href="https://www.youtube.com/@WengTeachesCode/" rel="nofollow"><img src="https://img.shields.io/badge/Youtube-red?style=flat&logo=youtube&labelColor=red" alt="Youtube" data-canonical-src="https://img.shields.io/badge/Youtube-red?style=flat&amp;logo=youtube&amp;labelColor=red" style="max-width:10ch;"></a>
 
-# Learn Chinese: Cantonese and Mandarin, side by side
+# Learn Languages
+
+*Formerly Learn Chinese.* Study Cantonese and Mandarin on their own or side by side; Spanish is on the way (see the Phase 2 plan in [docs/PLAN.md](docs/PLAN.md)).
 
 Practical phrases for four real situations (family gatherings, travel, nursing and hospital care, customer service), each shown in Cantonese and Mandarin together. Every phrase has characters, the three most useful romanizations for each language, device audio at normal and slow speed, and a ChatGPT coach that says the phrase, listens to you and scores you.
 
@@ -21,8 +23,9 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 - **Conversations and quick checks.** Every topic ends with a short you / them conversation in both languages (each line opens its phrase; play either language aloud). Each scenario has an 8-question quick check (meaning, romanization, tone; both languages). Missed questions come back for review after 1, 3 and 7 days.
 - **Tone guide** with drawn contours, minimal sets (妈 麻 马 骂 吗 / 詩 史 試 時 市 事) you can hear, Cantonese short syllables, and notes on tone changes. The Romanization page also compares tricky syllables across all 13 systems.
 - **Tap any character** for a Pleco-style sheet: Traditional and Simplified forms, an English gloss, the reading in both languages, a drawn tone contour, the reading in every system, other readings, Listen / Slow, and "Practice with ChatGPT".
+- **Explain the grammar with ChatGPT.** Every language card has an "Explain the grammar" button, and every conversation has a Grammar button per language. It opens `chatgpt.com/?m=…` with a prompt that analyzes the sentence (type and structure as a formula) and each phrase (a table of words with romanization, literal gloss and grammatical role), explains the grammar points, compares the word order with English, and ends with a check question. It works without a ChatGPT account.
 - **ChatGPT practice with saved chats** (same pattern as the Accent app). The button opens ChatGPT with a ready-made prompt asking it to say the phrase or character, have you say it, and score your initials, finals and tones. Paste the chat link back once and the button becomes "Continue in ChatGPT" for that phrase or character. The chevron starts a new chat or forgets the saved one. Links are kept in this browser (IndexedDB).
-- **One new phrase a day** (learning-retention): "Mark practiced" at the end of every phrase (opening, audio or ChatGPT never counts; a phrase practiced on an earlier day can be marked reviewed for half credit), a welcome summary once a day (can be turned off), corner buttons for streak, diary and badges, a 30-day activity strip, finish-date forecasts per scenario, days-ago badges on phrases and topics, a highlight for practiced / not yet practiced phrases, a practice diary, opt-in reminders, and "welcome back" instead of streak guilt. Progress feeds Weng's learning dashboard (`learn-chinese`, counted out of all 211 phrases) when both are served from the same host.
+- **One new phrase a day** (learning-retention): "Mark practiced" at the end of every phrase (opening, audio or ChatGPT never counts; a phrase practiced on an earlier day can be marked reviewed for half credit), a welcome summary once a day (can be turned off), corner buttons for streak, diary and badges, a 30-day activity strip, finish-date forecasts per scenario, days-ago badges on phrases and topics, a highlight for practiced / not yet practiced phrases, a practice diary, opt-in reminders, and "welcome back" instead of streak guilt. Progress feeds Weng's learning dashboard (`learn-languages`, counted out of all 211 phrases) when both are served from the same host.
 - **System guides in a window you can minimize.** Every romanization name in the app (the legend under each phrase, the line labels, the character sheet, the compare table, the Romanization page) is a button. It opens a guide for the whole system, in all 13 systems: an overview, the initials and finals (or the symbols) with a playable example for each, the tones and how the system marks them, pronunciation tips, a comparison with the other systems, and a 5-question practice quiz plus a "Practice with ChatGPT" button. Spellings are generated from the same engine as the phrase pages, so they cannot drift. Close it (Esc or ×) or minimize it: a minimized guide becomes a tile in a fixed bottom taskbar, like Windows. Click a tile to reopen it. Several can be minimized at once, and the taskbar is remembered in this browser (localStorage). It is a real dialog: focus stays inside, the page behind is inert, Esc closes, and focus returns to what opened it.
 - **Phone layout.** At 560px and below the corner buttons (streak, diary, badges) become a full-width bar at the bottom instead of faded circles floating over the cards, and the page leaves room for it. The taskbar stacks beneath that bar and reserves its own space, so nothing collides on phone or desktop.
 - **Hospital pack safety.** It opens with "I'll get an interpreter for you" and shows a basic-care-only notice on every page.
@@ -61,14 +64,14 @@ Practical phrases for four real situations (family gatherings, travel, nursing a
 Any PHP 7.4 or 8.x. No Composer, no build step for the app itself, no database.
 
 ```bash
-cd learn-chinese
+cd learn-languages
 php -S localhost:8080
 # open http://localhost:8080
 ```
 
-With MAMP (document root at `~/dev/web`): http://localhost:8888/weng/app/learn-chinese/
+With MAMP (document root at `~/dev/web`): http://localhost:8888/weng/app/learn-languages/
 
-**Deploy:** upload the folder (no `node_modules` needed) to any PHP host, for example `wengindustries.com/app/learn-chinese/`. Pages are `index.php?view=...` query strings, so no rewrite rules are needed.
+**Deploy:** upload the folder (no `node_modules` needed) to any PHP host, for example `wengindustries.com/app/learn-languages/`. Pages are `index.php?view=...` query strings, so no rewrite rules are needed.
 
 ## Security: no uploads
 
@@ -92,7 +95,7 @@ npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smok
 
 - Phrases are written in `content/*.txt` (format described at the top of `scripts/content.js`). The build checks every syllable, the character/syllable count, Traditional/Simplified alignment, and cross-checks each reading against to-jyutping and pinyin-pro.
 - `scripts/fetch-cedict.sh` downloads CC-CEDICT into `.tmp/` for the English glosses.
-- Retention: `assets/retention-core.js` is copied verbatim from the Accent app (core build v21); `assets/learn-chinese-retention.js` is the adapter (unit = phrase, path = scenario > topic, pace 1 a day). Progress lives in localStorage `learn-chinese-retention-v1`.
+- Retention: `assets/retention-core.js` is copied verbatim from the Accent app (core build v21); `assets/learn-languages-retention.js` is the adapter (unit = phrase, path = scenario > topic, pace 1 a day). Progress lives in localStorage `learn-languages-retention-v1`. `assets/storage-migrate.js` copies browser data saved under the old name (`learn-chinese-*` keys and the `learn-chinese` IndexedDB) once, so nothing is lost after the rename.
 - Romanization conversion lives in `assets/romanize.js` with golden-value tests in `tests/romanize.test.js`.
 - Plan and milestones: [docs/PLAN.md](docs/PLAN.md). Loop prompts: [docs/prompts/](docs/prompts/).
 
@@ -100,7 +103,7 @@ npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smok
 
 ### The ChatGPT link parameter
 
-`assets/chatgpt.js` builds every link with one helper, `chatgptUrl(prompt)`, using `https://chatgpt.com/?prompt=...`. Both `?prompt=` and `?m=` prefill the message (checked by Weng), and `?q=` works on many builds. `prompt` stays the default. If ChatGPT ever stops filling in the prompt, switch the format on the Romanization page (Display and ChatGPT) or change `DEFAULT_PARAM` in `assets/chatgpt.js`.
+`assets/chatgpt.js` builds every link with one helper, `chatgptUrl(prompt)`, using `https://chatgpt.com/?prompt=...`. Grammar links always use `?m=` (`grammarUrl`), which ChatGPT sends and answers even when logged out. Both `?prompt=` and `?m=` prefill the message (checked by Weng), and `?q=` works on many builds. `prompt` stays the default. If ChatGPT ever stops filling in the prompt, switch the format on the Romanization page (Display and ChatGPT) or change `DEFAULT_PARAM` in `assets/chatgpt.js`.
 
 ## Data credits and licenses
 

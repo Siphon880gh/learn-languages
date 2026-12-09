@@ -3,7 +3,11 @@
  * Format (content/*.txt):
  *   # scenario: <id>        then key: value lines (title, zh, blurb, notice, order)
  *   ## topic: <id>          then title, blurb
- *   > phrase: <id>          then en, yue, cmn, note, who (you|them), replies (comma list)
+ *   > phrase: <id>          then en, yue, cmn, es, note, who (you|them), replies (comma list)
+ *                           Notes by language: note (shared; no characters, no language names), note_yue, note_cmn,
+ *                           note_es, and note_both (a Cantonese/Mandarin comparison, shown only when both are studied).
+ *                           Topic and scenario blurbs split the same way (blurb, blurb_yue, blurb_cmn, blurb_es).
+ *   es: <Spanish text>      no syllables: assets/spanish.js derives syllables, stress and IPA.
  *   @ dialogue: <id>        then title, then lines "- you: <English>" / "- them: <English>" followed by "  yue: ..." "  cmn: ..."
  *                           or "- you: =<phrase id>" to reuse a phrase from the same scenario (it links to that phrase)
  * Language lines: "<chars> | <syllables>" or "<chars> / <other script> | <syllables>".
@@ -77,7 +81,7 @@ function parse(source, fileName) {
       dline = { who: m[1], en: m[2].trim(), yue: null, cmn: null, line: n + 1 };
       item.lines.push(dline); return;
     }
-    if ((m = /^\s*([a-z-]+):\s*(.*)$/.exec(line))) {
+    if ((m = /^\s*([a-z_-]+):\s*(.*)$/.exec(line))) {
       var key = m[1], val = m[2].trim();
       var target = dline && /^\s/.test(line) ? dline : (item || topic || sc);
       if (!target) return err(n, 'key outside any block');
@@ -89,6 +93,7 @@ function parse(source, fileName) {
         target[key] = { text: L.text, alt: L.alt, rom: L.rom, tokens: a.tokens };
         return;
       }
+      if (key === 'es') { target.es = { text: val }; return; }
       if (key === 'replies') { target.replies = val.split(',').map(function (s) { return s.trim(); }).filter(Boolean); return; }
       if (key === 'order') { target.order = +val; return; }
       target[key] = val;
@@ -99,8 +104,37 @@ function parse(source, fileName) {
   return { scenarios: scenarios, errors: errors };
 }
 
+var NOTE_LANGS = ['yue', 'cmn', 'es'];
+var NAMES = { yue: 'Cantonese', cmn: 'Mandarin', es: 'Spanish' };
+var NEUTRAL_BAD = /Cantonese|Mandarin|[\u3400-\u9fff]/;
+
+/** The notes a learner studying `study` sees: the shared note, one per studied language, and the comparison when both
+ * Chinese languages are studied. Returns [{ lang: null | id | 'both', text }]. */
+function notesFor(p, study, prefix) {
+  var k = prefix || 'note', out = [];
+  if (p[k]) out.push({ lang: null, text: p[k] });
+  NOTE_LANGS.forEach(function (l) { if (study.indexOf(l) >= 0 && p[k + '_' + l]) out.push({ lang: l, text: p[k + '_' + l] }); });
+  if (p[k + '_both'] && study.indexOf('yue') >= 0 && study.indexOf('cmn') >= 0) out.push({ lang: 'both', text: p[k + '_both'] });
+  return out;
+}
+
+/** Spanish line checks: paired ¿? and ¡!, and only letters Spanish uses. */
+function checkEs(where, es, S) {
+  var errs = [], t = es.text;
+  if (!t) return [where + ': es: empty'];
+  function count(ch) { return t.split(ch).length - 1; }
+  if (count('¿') > count('?')) errs.push(where + ': es: "¿" without "?"');
+  if (count('?') > count('¿')) errs.push(where + ': es: "?" without "¿"');
+  if (count('¡') > count('!')) errs.push(where + ': es: "¡" without "!"');
+  if (count('!') > count('¡')) errs.push(where + ': es: "!" without "¡"');
+  var bad = S ? S.unknownLetters(t) : [];
+  if (bad.length) errs.push(where + ': es: letters Spanish does not use: ' + bad.join(' '));
+  return errs;
+}
+
 /** Structural checks across every scenario. Returns a list of error strings. */
-function validate(scenarios, R) {
+function validate(scenarios, R, S) {
+  S = S || require('../assets/spanish.js');
   var errors = [];
   var ids = {};
   scenarios.forEach(function (sc) {
@@ -112,6 +146,9 @@ function validate(scenarios, R) {
         if (ids[key]) errors.push(key + ': duplicate phrase id');
         ids[key] = true;
         if (!p.en) errors.push(key + ': missing en');
+        if (p.note && NEUTRAL_BAD.test(p.note)) errors.push(key + ': the shared note names a language or uses characters');
+        ['yue', 'cmn'].forEach(function (l) { if (!notesFor(p, [l]).length) errors.push(key + ': no note for ' + NAMES[l]); });
+        if (p.es) errors = errors.concat(checkEs(key, p.es, S));
         ['yue', 'cmn'].forEach(function (lang) {
           if (!p[lang]) { errors.push(key + ': missing ' + lang); return; }
           p[lang].rom.forEach(function (s) { if (R && !R.parse(lang, s)) errors.push(key + ': invalid ' + lang + ' syllable "' + s + '"'); });
@@ -122,6 +159,7 @@ function validate(scenarios, R) {
         if (d.lines.length < 3) errors.push(sc.id + '/' + d.id + ': a dialogue needs at least 3 lines');
         d.lines.forEach(function (l) {
           if (l.ref) return;
+          if (l.es) errors = errors.concat(checkEs(sc.id + '/' + d.id + ' line ' + l.line, l.es, S));
           ['yue', 'cmn'].forEach(function (lang) {
             if (!l[lang]) { errors.push(sc.id + '/' + d.id + ' line ' + l.line + ': missing ' + lang); return; }
             l[lang].rom.forEach(function (s) { if (R && !R.parse(lang, s)) errors.push(sc.id + '/' + d.id + ': invalid ' + lang + ' syllable "' + s + '"'); });
@@ -141,4 +179,4 @@ function validate(scenarios, R) {
   return errors;
 }
 
-module.exports = { parse: parse, validate: validate, align: align, isHan: isHan, parseLangLine: parseLangLine };
+module.exports = { parse: parse, validate: validate, align: align, isHan: isHan, parseLangLine: parseLangLine, notesFor: notesFor, checkEs: checkEs };

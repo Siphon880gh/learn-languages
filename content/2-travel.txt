@@ -1,7 +1,9 @@
 # scenario: travel
 title: Travel
 zh: 旅行
-blurb: Hong Kong, Macau and Guangzhou speak Cantonese; mainland China and Taiwan speak Mandarin. Order food, get around, shop and get help in both.
+blurb: Order food, get around, shop and get help.
+blurb_yue: Hong Kong, Macau and Guangzhou speak Cantonese.
+blurb_cmn: Mainland China and Taiwan speak Mandarin.
 order: 2
 
 ## topic: basics
@@ -12,37 +14,45 @@ blurb: The ten phrases you'll use every single day of a trip.
 en: Excuse me… (to get someone's attention)
 yue: 唔該，請問… | m4 goi1 cing2 man6
 cmn: 你好，请问… / 你好，請問… | ni3 hao3 qing3 wen4
-note: In Hong Kong 唔該 opens almost any request. In Mandarin, 你好 + 请问 is the polite way to start a question.
+note: Opens almost any request politely.
+note_yue: In Hong Kong 唔該 opens almost any request.
+note_cmn: 你好 + 请问 is the polite way to start a question.
 
 > phrase: thank-you-service
 en: Thank you! (for a service or small favour)
 yue: 唔該晒！ | m4 goi1 saai3
 cmn: 谢谢！ / 謝謝！ | xie4 xie5
-note: Cantonese has two thank-yous: 唔該 for service (a waiter, a door held), 多謝 for gifts and compliments.
+note_yue: There are two thank-yous: 唔該 for service (a waiter, a door held), 多謝 for gifts and compliments.
+note_cmn: 谢谢 works for both service and gifts.
 
 > phrase: dont-understand
 en: Sorry, I don't understand.
 yue: 唔好意思，我唔明。 | m4 hou2 ji3 si1 ngo5 m4 ming4
 cmn: 不好意思，我听不懂。 / 不好意思，我聽不懂。 | bu4 hao3 yi4 si5 wo3 ting1 bu4 dong3
-note: Mandarin 听不懂 is specifically "I can't understand what I hear".
+note_yue: 唔明 means "don't understand".
+note_cmn: 听不懂 is specifically "I can't understand what I hear".
 
 > phrase: speak-english
 en: Do you speak English?
 yue: 你識唔識講英文呀？ | nei5 sik1 m4 sik1 gong2 jing1 man2 aa3
 cmn: 你会说英语吗？ / 你會說英語嗎？ | ni3 hui4 shuo1 ying1 yu3 ma5
-note: Cantonese often asks "know / not know" (識唔識) instead of adding a question particle.
+note_yue: This asks "know / not know" (識唔識) instead of adding a question particle.
+note_cmn: 会 means "can" for a learned skill like a language; 吗 makes it a question.
 
 > phrase: how-much
 en: How much is it?
 yue: 幾多錢呀？ | gei2 do1 cin2 aa3
 cmn: 多少钱？ / 多少錢？ | duo1 shao3 qian2
-note: Point at the item while you ask. Prices are said in dollars (蚊 man1 in HK) or yuan (块 kuài in mainland speech).
+note: Point at the item while you ask.
+note_yue: Prices in Hong Kong are said in dollars: 蚊 (man1).
+note_cmn: Prices in the mainland are said in yuan: 块 (kuài).
 
 > phrase: where-toilet
 en: Where is the restroom?
 yue: 請問洗手間喺邊度？ | cing2 man6 sai2 sau2 gaan1 hai2 bin1 dou6
 cmn: 请问洗手间在哪里？ / 請問洗手間在哪裡？ | qing3 wen4 xi3 shou3 jian1 zai4 na3 li3
-note: 洗手間 is the polite word everywhere. In Hong Kong signs also say 廁所 (ci3 so2).
+note_yue: 洗手間 is the polite word. Signs also say 廁所 (ci3 so2).
+note_cmn: 洗手间 is the polite word everywhere.
 
 > phrase: this-one
 replies: hear-anything-else
@@ -89,57 +99,72 @@ replies: hear-how-many
 en: A table for two, please.
 yue: 兩位，唔該。 | loeng5 wai2 m4 goi1
 cmn: 两位，谢谢。 / 兩位，謝謝。 | liang3 wei4 xie4 xie5
-note: Just say the number of people + 位. Staff will ask 幾位呀？ / 几位？ ("how many?").
+note: Just say the number of people.
+note_yue: Number + 位. Staff will ask 幾位呀？ ("how many?").
+note_cmn: Number + 位. Staff will ask 几位？ ("how many?").
 
 > phrase: menu-please
 en: Could I see the menu, please?
 yue: 唔該，畀個餐牌我睇吓。 | m4 goi1 bei2 go3 caan1 paai2 ngo5 tai2 haa5
 cmn: 请给我看一下菜单。 / 請給我看一下菜單。 | qing3 gei3 wo3 kan4 yi2 xia4 cai4 dan1
-note: Many places now use a QR code: 掃碼 (sou3 maa5 / sǎo mǎ) means "scan the code".
+note: Many places now use a QR code instead of a paper menu.
+note_yue: 掃碼 (sou3 maa5) means "scan the code".
+note_cmn: 扫码 (sǎo mǎ) means "scan the code".
 
 > phrase: recommend
 en: What do you recommend?
 yue: 有乜嘢推介呀？ | jau5 mat1 je5 teoi1 gaai3 aa3
 cmn: 有什么推荐的？ / 有什麼推薦的？ | you3 shen2 me5 tui1 jian4 de5
-note: Hong Kong says 推介, the mainland says 推荐 for "recommend".
+note_yue: Hong Kong says 推介 for "recommend".
+note_cmn: The mainland says 推荐 for "recommend".
 
 > phrase: not-spicy
 en: Not spicy, please.
 yue: 唔要辣，唔該。 | m4 jiu3 laat6 m4 goi1
 cmn: 不要辣，谢谢。 / 不要辣，謝謝。 | bu2 yao4 la4 xie4 xie5
-note: In Sichuan or Hunan restaurants you may want 微辣 (wēi là, mildly spicy) instead.
+note_yue: For mild, ask for 少少辣 ("a little spicy").
+note_cmn: In Sichuan or Hunan restaurants you may want 微辣 (wēi là, mildly spicy) instead.
 
 > phrase: allergy-peanut
 en: I'm allergic to peanuts.
 yue: 我對花生敏感。 | ngo5 deoi3 faa1 sang1 man5 gam2
 cmn: 我对花生过敏。 / 我對花生過敏。 | wo3 dui4 hua1 sheng1 guo4 min3
-note: Cantonese uses 敏感 for allergies. Show it written down too if the allergy is serious.
+note: Show it written down too if the allergy is serious.
+note_yue: 敏感 is the word for allergies.
+note_cmn: 过敏 is the word for allergies.
 
 > phrase: vegetarian
 en: I'm vegetarian.
 yue: 我食齋。 | ngo5 sik6 zaai1
 cmn: 我吃素。 | wo3 chi1 su4
-note: Ask about hidden meat stock: 有冇肉㗎？ / 有肉吗？
+note: Ask about hidden meat stock too.
+note_yue: 有冇肉㗎？ ("is there meat in it?")
+note_cmn: 有肉吗？ ("is there meat in it?")
 
 > phrase: pot-of-tea
 en: A pot of pu'er tea, please.
 yue: 唔該，一壺普洱。 | m4 goi1 jat1 wu4 pou2 nei2
 cmn: 请来一壶普洱茶。 / 請來一壺普洱茶。 | qing3 lai2 yi4 hu2 pu3 er3 cha2
-note: At Cantonese dim sum the first question is always which tea. Others: 鐵觀音, 香片 (jasmine), 菊花.
+note_yue: At dim sum the first question is always which tea. Others: 鐵觀音, 香片 (jasmine), 菊花.
+note_cmn: Other teas: 铁观音, 茉莉花茶 (jasmine), 菊花茶.
 
 > phrase: har-gow
 replies: hear-anything-else
 en: One basket of shrimp dumplings, please.
 yue: 唔該，一籠蝦餃。 | m4 goi1 jat1 lung4 haa1 gaau2
 cmn: 请来一笼虾饺。 / 請來一籠蝦餃。 | qing3 lai2 yi4 long2 xia1 jiao3
-note: 籠 is the bamboo steamer basket. 燒賣 (siu1 maai2) and 叉燒包 (caa1 siu1 baau1) are the other classics.
+note: The classic dim sum order.
+note_yue: 籠 is the bamboo steamer basket. 燒賣 (siu1 maai2) and 叉燒包 (caa1 siu1 baau1) are the other classics.
+note_cmn: 笼 is the bamboo steamer basket. 烧卖 (shāomài) and 叉烧包 (chāshāobāo) are the other classics.
 
 > phrase: more-water
 replies: hear-no-problem
 en: Could we have some more water?
 yue: 唔該，畀多啲水。 | m4 goi1 bei2 do1 di1 seoi2
 cmn: 请再给我们一点水。 / 請再給我們一點水。 | qing3 zai4 gei3 wo3 men5 yi4 dian3 shui3
-note: Hot water or tea is the default; ask for 凍水 (dung3 seoi2) / 冰水 (bīng shuǐ) if you want it cold.
+note: Hot water or tea is the default.
+note_yue: Ask for 凍水 (dung3 seoi2) if you want it cold.
+note_cmn: Ask for 冰水 (bīng shuǐ) if you want it cold.
 
 > phrase: bill-please
 replies: hear-cash-or-card
@@ -153,7 +178,8 @@ replies: hear-cash-only, hear-cash-or-card
 en: Can I pay by card?
 yue: 可唔可以碌卡呀？ | ho2 m4 ho2 ji5 luk1 kaat1 aa3
 cmn: 可以刷卡吗？ / 可以刷卡嗎？ | ke3 yi3 shua1 ka3 ma5
-note: 碌卡 (HK) and 刷卡 (mainland) both mean "swipe a card". Mainland shops often prefer mobile pay (扫码支付).
+note_yue: 碌卡 means "swipe a card".
+note_cmn: 刷卡 means "swipe a card". Many shops prefer mobile pay (扫码支付).
 
 @ dialogue: dim-sum
 title: Dim sum lunch
@@ -176,32 +202,39 @@ replies: hear-go-straight, hear-ten-minutes
 en: How do I get to the MTR station?
 yue: 請問港鐵站點去呀？ | cing2 man6 gong2 tit3 zaam6 dim2 heoi3 aa3
 cmn: 请问地铁站怎么走？ / 請問地鐵站怎麼走？ | qing3 wen4 di4 tie3 zhan4 zen3 me5 zou3
-note: Hong Kong calls its subway 港鐵 (MTR); mainland cities say 地铁.
+note_yue: Hong Kong calls its subway 港鐵 (MTR).
+note_cmn: Mainland cities say 地铁 for the subway.
 
 > phrase: is-it-far
 replies: hear-ten-minutes
 en: Is it far from here?
 yue: 離呢度遠唔遠呀？ | lei4 ni1 dou6 jyun5 m4 jyun5 aa3
 cmn: 离这里远吗？ / 離這裡遠嗎？ | li2 zhe4 li3 yuan3 ma5
-note: Answers to listen for: 好近 / 很近 (very close), 行路十分鐘 / 走路十分钟 (ten minutes' walk).
+note: Listen for "very close" or a number of minutes' walk.
+note_yue: Answers: 好近 (very close), 行路十分鐘 (ten minutes' walk).
+note_cmn: Answers: 很近 (very close), 走路十分钟 (ten minutes' walk).
 
 > phrase: go-to-address
 en: Please take me to this address.
 yue: 唔該，去呢個地址。 | m4 goi1 heoi3 ni1 go3 dei6 zi2
 cmn: 师傅，请去这个地址。 / 師傅，請去這個地址。 | shi1 fu5 qing3 qu4 zhe4 ge5 di4 zhi3
-note: Show the address in characters. Mainland taxi drivers are politely called 师傅 (shīfu).
+note: Show the driver the address written down.
+note_yue: 唔該 makes it polite.
+note_cmn: Taxi drivers are politely called 师傅 (shīfu).
 
 > phrase: stop-here
 en: Please stop here.
 yue: 唔該，呢度落車。 | m4 goi1 ni1 dou6 lok6 ce1
 cmn: 师傅，这里停车。 / 師傅，這裡停車。 | shi1 fu5 zhe4 li3 ting2 che1
-note: On Hong Kong minibuses you shout 有落！ (jau5 lok6, "getting off!") to the driver.
+note_yue: On Hong Kong minibuses you shout 有落！ (jau5 lok6, "getting off!") to the driver.
+note_cmn: 师傅 is the polite way to address the driver.
 
 > phrase: turn-left
 en: Turn left at the corner, please.
 yue: 唔該，前面轉左。 | m4 goi1 cin4 min6 zyun3 zo2
 cmn: 前面左转。 / 前面左轉。 | qian2 mian4 zuo3 zhuan3
-note: Right is 右 (jau6 / yòu); straight ahead is 直去 (zik6 heoi3) / 一直走 (yìzhí zǒu).
+note_yue: Right is 右 (jau6); straight ahead is 直去 (zik6 heoi3).
+note_cmn: Right is 右 (yòu); straight ahead is 一直走 (yìzhí zǒu).
 
 > phrase: which-exit
 en: Which exit should I take?
@@ -213,27 +246,32 @@ note: Big stations have lettered exits (A1, B2). Signs list landmarks for each e
 en: Which bus goes to the airport?
 yue: 搭邊架巴士去機場呀？ | daap3 bin1 gaa3 baa1 si2 heoi3 gei1 coeng4 aa3
 cmn: 坐几路车去机场？ / 坐幾路車去機場？ | zuo4 ji3 lu4 che1 qu4 ji1 chang3
-note: Mandarin asks "which number route" (几路). Cantonese borrows 巴士 from English "bus".
+note_yue: 巴士 is borrowed from English "bus".
+note_cmn: This asks "which number route" (几路).
 
 > phrase: how-long
 replies: hear-ten-minutes
 en: How long does it take?
 yue: 要幾耐呀？ | jiu3 gei2 noi6 aa3
 cmn: 要多长时间？ / 要多長時間？ | yao4 duo1 chang2 shi2 jian1
-note: Listen for a number + 分鐘 (fan1 zung1 / fēnzhōng, minutes).
+note: Listen for a number of minutes.
+note_yue: Minutes: 分鐘 (fan1 zung1).
+note_cmn: Minutes: 分钟 (fēnzhōng).
 
 > phrase: one-ticket
 en: One ticket to Shenzhen, please.
 yue: 一張去深圳嘅飛，唔該。 | jat1 zoeng1 heoi3 sam1 zan3 ge3 fei1 m4 goi1
 cmn: 一张去深圳的票，谢谢。 / 一張去深圳的票，謝謝。 | yi4 zhang1 qu4 shen1 zhen4 de5 piao4 xie4 xie5
-note: Hong Kong Cantonese calls a ticket 飛 (from English "fare"); Mandarin says 票.
+note_yue: Hong Kong calls a ticket 飛 (from English "fare").
+note_cmn: 票 is a ticket.
 
 > phrase: lost
 replies: hear-what-happened, hear-go-straight
 en: I'm lost. Can you help me?
 yue: 我蕩失路，你可唔可以幫吓我？ | ngo5 dong6 sat1 lou6 nei5 ho2 m4 ho2 ji5 bong1 haa5 ngo5
 cmn: 我迷路了，你能帮我一下吗？ / 我迷路了，你能幫我一下嗎？ | wo3 mi2 lu4 le5 ni3 neng2 bang1 wo3 yi2 xia4 ma5
-note: 蕩失路 is the everyday Cantonese for "lost my way".
+note_yue: 蕩失路 is the everyday word for "lost my way".
+note_cmn: 迷路 means "lose the way".
 
 @ dialogue: find-station
 title: Finding the station
@@ -267,28 +305,33 @@ replies: hear-fitting-room
 en: Can I try it on?
 yue: 可唔可以試吓呀？ | ho2 m4 ho2 ji5 si3 haa5 aa3
 cmn: 可以试一下吗？ / 可以試一下嗎？ | ke3 yi3 shi4 yi2 xia4 ma5
-note: The fitting room is 試身室 (si3 san1 sat1) / 试衣间 (shìyījiān).
+note_yue: The fitting room is 試身室 (si3 san1 sat1).
+note_cmn: The fitting room is 试衣间 (shìyījiān).
 
 > phrase: bigger-size
 replies: hear-sold-out
 en: Do you have a bigger size?
 yue: 有冇大啲嘅碼呀？ | jau5 mou5 daai6 di1 ge3 maa5 aa3
 cmn: 有大一点的吗？ / 有大一點的嗎？ | you3 da4 yi4 dian3 de5 ma5
-note: Smaller: 細啲 (sai3 di1) / 小一点 (xiǎo yìdiǎn).
+note_yue: Smaller: 細啲 (sai3 di1).
+note_cmn: Smaller: 小一点 (xiǎo yìdiǎn).
 
 > phrase: other-colour
 replies: hear-sold-out
 en: Do you have it in another colour?
 yue: 有冇第二隻顏色呀？ | jau5 mou5 dai6 ji6 zek3 ngaan4 sik1 aa3
 cmn: 有别的颜色吗？ / 有別的顏色嗎？ | you3 bie2 de5 yan2 se4 ma5
-note: Cantonese uses 隻 as the measure word for colours.
+note_yue: 隻 is the measure word for colours.
+note_cmn: 别的 means "other".
 
 > phrase: ill-take-it
 replies: hear-cash-or-card
 en: I'll take it.
 yue: 我要呢個。 | ngo5 jiu3 ni1 go3
 cmn: 我要这个。 / 我要這個。 | wo3 yao4 zhe4 ge5
-note: Short and clear. Add 唔該 / 谢谢 to sound friendly.
+note: Short and clear.
+note_yue: Add 唔該 to sound friendly.
+note_cmn: Add 谢谢 to sound friendly.
 
 > phrase: need-bag
 en: I need a bag, please.
@@ -300,21 +343,25 @@ note: Plastic bags usually cost a small fee in Hong Kong and mainland shops.
 en: Can I have a receipt?
 yue: 可唔可以畀張收據我？ | ho2 m4 ho2 ji5 bei2 zoeng1 sau1 geoi3 ngo5
 cmn: 可以给我收据吗？ / 可以給我收據嗎？ | ke3 yi3 gei3 wo3 shou1 ju4 ma5
-note: Mainland business receipts for expenses are called 发票 (fāpiào).
+note_yue: 收據 is a receipt.
+note_cmn: Business receipts for expenses are called 发票 (fāpiào).
 
 > phrase: discount
 replies: hear-best-price
 en: Is there any discount?
 yue: 有冇折呀？ | jau5 mou5 zit3 aa3
 cmn: 有折扣吗？ / 有折扣嗎？ | you3 zhe2 kou4 ma5
-note: Chinese discounts count what you pay: 八折 (baat3 zit3 / bā zhé) means 20% off.
+note: Discounts are stated as the share you pay, not the share you save.
+note_yue: 八折 (baat3 zit3) means 20% off.
+note_cmn: 八折 (bā zhé) means 20% off.
 
 > phrase: open-hours
 replies: hear-close-at-ten
 en: What time do you close?
 yue: 你哋幾點閂門呀？ | nei5 dei6 gei2 dim2 saan1 mun4 aa3
 cmn: 你们几点关门？ / 你們幾點關門？ | ni3 men5 ji3 dian3 guan1 men2
-note: 閂門 is colloquial Cantonese for "close the door / close for the day".
+note_yue: 閂門 is colloquial for "close the door / close for the day".
+note_cmn: 关门 means "close the door / close for the day".
 
 @ dialogue: jacket
 title: Buying a jacket
@@ -337,20 +384,25 @@ replies: hear-passport-please
 en: Hi, I'd like to check in. I have a reservation.
 yue: 你好，我想登記入住，我有訂房。 | nei5 hou2 ngo5 soeng2 dang1 gei3 jap6 zyu6 ngo5 jau5 deng6 fong2
 cmn: 你好，我想办理入住，我有预订。 / 你好，我想辦理入住，我有預訂。 | ni3 hao3 wo3 xiang3 ban4 li3 ru4 zhu4 wo3 you3 yu4 ding4
-note: Have your passport ready: 護照 (wu6 ziu3) / 护照 (hùzhào).
+note: Have your passport ready.
+note_yue: Passport: 護照 (wu6 ziu3).
+note_cmn: Passport: 护照 (hùzhào).
 
 > phrase: wifi-password
 replies: hear-password-on-card
 en: What's the Wi-Fi password?
 yue: Wi-Fi密碼係乜嘢呀？ | mat6 maa5 hai6 mat1 je5 aa3
 cmn: Wi-Fi密码是多少？ / Wi-Fi密碼是多少？ | mi4 ma3 shi4 duo1 shao5
-note: Mandarin asks "how much" (多少) for any number, including passwords and phone numbers.
+note_yue: 係乜嘢 asks "what is it".
+note_cmn: 多少 ("how much") asks for any number, including passwords and phone numbers.
 
 > phrase: room-problem
 en: The air conditioning in my room isn't working.
 yue: 我間房嘅冷氣壞咗。 | ngo5 gaan1 fong2 ge3 laang5 hei3 waai6 zo2
 cmn: 我房间的空调坏了。 / 我房間的空調壞了。 | wo3 fang2 jian1 de5 kong1 tiao2 huai4 le5
-note: Swap in 熱水 (hot water: jit6 seoi2 / rè shuǐ) or 燈 (light: dang1 / dēng).
+note: Swap in whatever is broken.
+note_yue: Hot water: 熱水 (jit6 seoi2). Light: 燈 (dang1).
+note_cmn: Hot water: 热水 (rè shuǐ). Light: 灯 (dēng).
 
 > phrase: luggage
 replies: hear-no-problem
@@ -383,13 +435,16 @@ note: Go to the police for a report, then your consulate.
 en: I need a doctor.
 yue: 我要睇醫生。 | ngo5 jiu3 tai2 ji1 sang1
 cmn: 我需要看医生。 / 我需要看醫生。 | wo3 xu1 yao4 kan4 yi1 sheng1
-note: "See a doctor" is literally "look at doctor" in both languages: 睇醫生 / 看医生.
+note: "See a doctor" is literally "look at doctor".
+note_yue: 睇醫生 means "see a doctor".
+note_cmn: 看医生 means "see a doctor".
 
 > phrase: nearest-pharmacy
 en: Where's the nearest pharmacy?
 yue: 最近嘅藥房喺邊度呀？ | zeoi3 kan5 ge3 joek6 fong4 hai2 bin1 dou6 aa3
 cmn: 最近的药店在哪里？ / 最近的藥店在哪裡？ | zui4 jin4 de5 yao4 dian4 zai4 na3 li3
-note: Cantonese 近 is kan5 ("near"); the gan6 reading appears in 最近 meaning "lately".
+note_yue: 近 is kan5 ("near"); the gan6 reading appears in 最近 meaning "lately".
+note_cmn: 药店 is a pharmacy; 最近 here means "nearest".
 
 > phrase: feel-sick
 en: I don't feel well.
@@ -416,21 +471,25 @@ who: them
 en: How many people?
 yue: 幾多位呀？ | gei2 do1 wai2 aa3
 cmn: 几位？ / 幾位？ | ji3 wei4
-note: The first thing a restaurant host asks. Hold up fingers as you answer: 兩位 loeng5 wai2 / 两位 liǎng wèi.
+note: The first thing a restaurant host asks. Hold up fingers as you answer.
+note_yue: Two people: 兩位 (loeng5 wai2).
+note_cmn: Two people: 两位 (liǎng wèi).
 
 > phrase: hear-anything-else
 who: them
 en: Anything else?
 yue: 仲要唔要其他嘢呀？ | zung6 jiu3 m4 jiu3 kei4 taa1 je5 aa3
 cmn: 还要别的吗？ / 還要別的嗎？ | hai2 yao4 bie2 de5 ma5
-note: Answer 唔使喇 m4 sai2 laa3 ("no need") in Cantonese or 不用了 bú yòng le in Mandarin.
+note_yue: Answer 唔使喇 (m4 sai2 laa3, "no need").
+note_cmn: Answer 不用了 (bú yòng le, "no need").
 
 > phrase: hear-cash-or-card
 who: them
 en: Cash or card?
 yue: 現金定碌卡呀？ | jin6 gam1 ding6 luk1 kaat1 aa3
 cmn: 现金还是刷卡？ / 現金還是刷卡？ | xian4 jin1 hai2 shi4 shua1 ka3
-note: 碌卡 (Cantonese) and 刷卡 (Mandarin) both mean "swipe a card". In the mainland you will often be asked about phone payment instead.
+note_yue: 碌卡 means "swipe a card".
+note_cmn: 刷卡 means "swipe a card". You will often be asked about phone payment instead.
 
 > phrase: hear-cash-only
 who: them
@@ -444,21 +503,26 @@ who: them
 en: Go straight, then turn right.
 yue: 一直行，然後轉右。 | jat1 zik6 haang4 jin4 hau6 zyun3 jau6
 cmn: 一直走，然后右转。 / 一直走，然後右轉。 | yi4 zhi2 zou3 ran2 hou4 you4 zhuan3
-note: Word order differs: Cantonese says "turn right" (轉右), Mandarin says "right turn" (右转). Left is 左 zo2 / zuǒ.
+note_yue: "Turn right" is 轉右, verb first. Left is 左 (zo2).
+note_cmn: "Turn right" is 右转, direction first. Left is 左 (zuǒ).
+note_both: Word order differs: Cantonese says "turn right" (轉右), Mandarin says "right turn" (右转).
 
 > phrase: hear-ten-minutes
 who: them
 en: About a ten-minute walk.
 yue: 行路大概十分鐘。 | haang4 lou6 daai6 koi3 sap6 fan1 zung1
 cmn: 走路大概十分钟。 / 走路大概十分鐘。 | zou3 lu4 da4 gai4 shi2 fen1 zhong1
-note: Listen for the number before 分鐘 / 分钟 (minutes). 行路 and 走路 both mean "on foot".
+note: Listen for the number before "minutes".
+note_yue: 行路 means "on foot"; 分鐘 is minutes.
+note_cmn: 走路 means "on foot"; 分钟 is minutes.
 
 > phrase: hear-sold-out
 who: them
 en: Sorry, it's sold out.
 yue: 唔好意思，賣晒喇。 | m4 hou2 ji3 si1 maai6 saai3 laa3
 cmn: 不好意思，卖完了。 / 不好意思，賣完了。 | bu4 hao3 yi4 si5 mai4 wan2 le5
-note: 晒 saai3 means "all of it" and shows up everywhere in Cantonese: 唔該晒, 食晒, 賣晒.
+note_yue: 晒 (saai3) means "all of it" and shows up everywhere: 唔該晒, 食晒, 賣晒.
+note_cmn: 完 after a verb means "used up": 卖完了, "sold out".
 
 > phrase: hear-best-price
 who: them
@@ -472,14 +536,18 @@ who: them
 en: The fitting room is over there.
 yue: 試身室喺嗰邊。 | si3 san1 sat1 hai2 go2 bin1
 cmn: 试衣间在那边。 / 試衣間在那邊。 | shi4 yi1 jian1 zai4 na4 bian1
-note: 嗰邊 (Cantonese) and 那边 (Mandarin) both mean "over there"; expect a pointing hand.
+note: Expect a pointing hand.
+note_yue: 嗰邊 means "over there".
+note_cmn: 那边 means "over there".
 
 > phrase: hear-passport-please
 who: them
 en: May I see your passport, please?
 yue: 唔該俾你護照我睇吓。 | m4 goi1 bei2 nei5 wu6 ziu3 ngo5 tai2 haa5
 cmn: 请出示您的护照。 / 請出示您的護照。 | qing3 chu1 shi4 nin2 de5 hu4 zhao4
-note: Heard at hotel check-in and border counters. The Mandarin is formal and official-sounding.
+note: Heard at hotel check-in and border counters.
+note_yue: 俾…我睇吓 is "let me take a look at …".
+note_cmn: This is formal and official-sounding.
 
 > phrase: hear-password-on-card
 who: them
@@ -500,14 +568,17 @@ who: them
 en: We close at ten.
 yue: 我哋十點閂門。 | ngo5 dei6 sap6 dim2 saan1 mun4
 cmn: 我们十点关门。 / 我們十點關門。 | wo3 men5 shi2 dian3 guan1 men2
-note: 閂門 (Cantonese) and 关门 (Mandarin) both mean "close the door", which is how shops say closing time.
+note: Shops say closing time as "close the door".
+note_yue: 閂門 means "close the door".
+note_cmn: 关门 means "close the door".
 
 > phrase: hear-no-problem
 who: them
 en: Sure, no problem.
 yue: 得，冇問題。 | dak1 mou5 man6 tai4
 cmn: 可以，没问题。 / 可以，沒問題。 | ke3 yi3 mei2 wen4 ti2
-note: 得 dak1 on its own is a quick Cantonese "OK, can do".
+note_yue: 得 (dak1) on its own is a quick "OK, can do".
+note_cmn: 可以 on its own is a quick "OK, can do".
 
 @ dialogue: lost-passport
 title: A lost passport

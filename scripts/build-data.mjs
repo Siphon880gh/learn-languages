@@ -69,18 +69,27 @@ function crossCheck(where, lang, line) {
   });
 }
 
+// Language-split notes and blurbs: copy only the keys that are present.
+const SPLIT = ['yue', 'cmn', 'es', 'both'];
+function withSplit(o, src, key) {
+  for (const l of SPLIT) if (src[key + '_' + l]) o[key + '_' + l] = src[key + '_' + l];
+  return o;
+}
+
 const out = { version: 1, built: new Date().toISOString().slice(0, 10), scenarios: [] };
 const charSet = new Set();
 let phraseCount = 0, dialogueCount = 0;
 for (const sc of scenarios.sort((x, y) => x.order - y.order)) {
-  const so = { id: sc.id, title: sc.title, zh: sc.zh, blurb: sc.blurb, notice: sc.notice || '', topics: [] };
+  const so = withSplit({ id: sc.id, title: sc.title, zh: sc.zh, blurb: sc.blurb, notice: sc.notice || '', topics: [] }, sc, 'blurb');
   for (const t of sc.topics) {
-    const to = { id: t.id, title: t.title, blurb: t.blurb, phrases: [], dialogues: [] };
+    const to = withSplit({ id: t.id, title: t.title, blurb: t.blurb || '', phrases: [], dialogues: [] }, t, 'blurb');
     for (const p of t.phrases) {
       const where = sc.id + '/' + p.id;
       if (!p.yue || !p.cmn) continue;
       const po = { id: sc.id + '.' + p.id, en: p.en, who: p.who || 'you', note: p.note || '', replies: p.replies.map((r) => sc.id + '.' + r),
         yue: scripts('yue', p.yue, where), cmn: scripts('cmn', p.cmn, where) };
+      withSplit(po, p, 'note');
+      if (p.es) po.es = { text: p.es.text };
       crossCheck(where, 'yue', po.yue); crossCheck(where, 'cmn', po.cmn);
       for (const L of [po.yue, po.cmn]) L.tokens.forEach((k) => { if (k.t) { charSet.add(k.t); charSet.add(k.s); } });
       to.phrases.push(po); phraseCount++;

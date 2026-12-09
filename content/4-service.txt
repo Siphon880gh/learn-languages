@@ -1,12 +1,14 @@
 # scenario: service
 title: Customer service
 zh: 客戶服務
-blurb: Greet, verify, solve and close calls or counter visits with Cantonese- and Mandarin-speaking customers, politely and clearly.
+blurb: Greet, verify, solve and close calls or counter visits, politely and clearly.
 order: 4
 
 ## topic: opening
 title: Greeting and opening
-blurb: First impressions on the phone or at the counter. Use 您 in Mandarin and 先生 / 小姐 in Cantonese.
+blurb: First impressions on the phone or at the counter.
+blurb_yue: Use 先生 / 小姐 with customers.
+blurb_cmn: Use 您 with customers.
 
 > phrase: how-can-help
 en: Hello, this is customer service. How can I help you?
@@ -24,13 +26,17 @@ note: Shops and restaurants greet every customer this way.
 en: May I have your name, please?
 yue: 請問點稱呼你呀？ | cing2 man6 dim2 cing1 fu1 nei5 aa3
 cmn: 请问您贵姓？ / 請問您貴姓？ | qing3 wen4 nin2 gui4 xing4
-note: Both ask "how should I address you?" politely. Then use 陳先生 / 陈先生 (Mr Chan/Chen) style.
+note: Asks "how should I address you?" politely.
+note_yue: Then use 陳先生 (Mr Chan) style.
+note_cmn: Then use 陈先生 (Mr Chen) style. 贵姓 asks for the family name.
 
 > phrase: mr-chan
 en: Mr Chan, how can I help you today?
 yue: 陳先生，今日有乜嘢可以幫到你？ | can4 sin1 saang1 gam1 jat6 jau5 mat1 je5 ho2 ji5 bong1 dou2 nei5
 cmn: 陈先生，今天有什么可以帮您？ / 陳先生，今天有什麼可以幫您？ | chen2 xian1 sheng5 jin1 tian1 you3 shen2 me5 ke3 yi3 bang1 nin2
-note: 陳 is Chan in Hong Kong spelling and Chén in pinyin; same family name. Ms: 小姐 (siu2 ze2 / xiǎojiě) or 女士 (nǚshì).
+note: The same family name is spelled differently in Hong Kong and in the mainland.
+note_yue: 陳 is Chan in Hong Kong spelling. Ms: 小姐 (siu2 ze2).
+note_cmn: 陈 is Chén in pinyin. Ms: 小姐 (xiǎojiě) or 女士 (nǚshì).
 
 > phrase: please-hold
 en: Please hold for a moment.
@@ -49,7 +55,9 @@ who: them
 en: I'd like to ask about my bill.
 yue: 我想問吓我張單。 | ngo5 soeng2 man6 haa5 ngo5 zoeng1 daan1
 cmn: 我想问一下我的账单。 / 我想問一下我的帳單。 | wo3 xiang3 wen4 yi2 xia4 wo3 de5 zhang4 dan1
-note: Common opener from callers. 單 / 账单 = bill.
+note: Common opener from callers.
+note_yue: 單 = bill.
+note_cmn: 账单 = bill.
 
 > phrase: order-not-arrived
 who: them
@@ -76,31 +84,38 @@ blurb: Numbers, names and spelling. Read everything back.
 en: Could you give me your order number?
 yue: 可唔可以話我知你嘅訂單號碼？ | ho2 m4 ho2 ji5 waa6 ngo5 zi1 nei5 ge3 deng6 daan1 hou6 maa5
 cmn: 请您提供一下订单号。 / 請您提供一下訂單號。 | qing3 nin2 ti2 gong1 yi2 xia4 ding4 dan1 hao4
-note: Mandarin says 订单号 ("order number") without 码.
+note_yue: 訂單號碼 is "order number".
+note_cmn: 订单号 ("order number") is said without 码.
 
 > phrase: phone-number
 en: What's your phone number?
 yue: 你嘅電話號碼係幾多號？ | nei5 ge3 din6 waa2 hou6 maa5 hai6 gei2 do1 hou6
 cmn: 您的电话号码是多少？ / 您的電話號碼是多少？ | nin2 de5 dian4 hua4 hao4 ma3 shi4 duo1 shao5
-note: In Mandarin phone numbers, 1 is often read 幺 (yāo) to avoid confusion with 七 (qī).
+note_yue: 幾多號 asks "what number".
+note_cmn: In phone numbers, 1 is often read 幺 (yāo) to avoid confusion with 七 (qī).
 
 > phrase: spell-it
 en: Could you spell that for me?
 yue: 可唔可以串一次畀我聽？ | ho2 m4 ho2 ji5 cyun3 jat1 ci3 bei2 ngo5 teng1
 cmn: 可以拼一下吗？ / 可以拼一下嗎？ | ke3 yi3 pin1 yi2 xia4 ma5
-note: For English names and emails. 串 is Cantonese for "spell".
+note: For English names and emails.
+note_yue: 串 means "spell".
+note_cmn: 拼 means "spell".
 
 > phrase: let-me-repeat
 en: Let me read that back to confirm.
 yue: 我讀返一次確認吓。 | ngo5 duk6 faan1 jat1 ci3 kok3 jing6 haa5
 cmn: 我跟您确认一下。 / 我跟您確認一下。 | wo3 gen1 nin2 que4 ren4 yi2 xia4
-note: Read numbers in small groups: 九一二三，四五六七.
+note: Read numbers back in small groups.
+note_yue: For example: 九一二三，四五六七.
+note_cmn: For example: 九一二三，四五六七.
 
 > phrase: is-that-right
 en: Is that correct?
 yue: 啱唔啱呀？ | ngaam1 m4 ngaam1 aa3
 cmn: 对吗？ / 對嗎？ | dui4 ma5
-note: Expect 啱 / 对 (yes, right) or 唔啱 / 不对 (no).
+note_yue: Expect 啱 (yes, right) or 唔啱 (no).
+note_cmn: Expect 对 (yes, right) or 不对 (no).
 replies: yes-correct
 
 > phrase: yes-correct
@@ -114,7 +129,9 @@ note: The customer confirms; move on.
 en: What's your email address?
 yue: 你嘅電郵地址係乜嘢？ | nei5 ge3 din6 jau4 dei6 zi2 hai6 mat1 je5
 cmn: 您的邮箱地址是什么？ / 您的郵箱地址是什麼？ | nin2 de5 you2 xiang1 di4 zhi3 shi4 shen2 me5
-note: HK says 電郵; mainland says 邮箱 or 电子邮件. "@" is read "at" in both.
+note: "@" is read "at".
+note_yue: Hong Kong says 電郵.
+note_cmn: The mainland says 邮箱 or 电子邮件.
 
 > phrase: date-of-birth-cs
 en: For security, could you confirm your date of birth?
@@ -164,13 +181,15 @@ note: Follow with a time estimate so silence on the line doesn't feel like negle
 en: It will take about two minutes.
 yue: 大約要兩分鐘。 | daai6 joek3 jiu3 loeng5 fan1 zung1
 cmn: 大概需要两分钟。 / 大概需要兩分鐘。 | da4 gai4 xu1 yao4 liang3 fen1 zhong1
-note: Use 兩 (not 二) before a measure word in both languages.
+note_yue: Use 兩 (not 二) before a measure word.
+note_cmn: Use 两 (not 二) before a measure word.
 
 > phrase: shipped
 en: Your order has shipped and should arrive in three days.
 yue: 你嘅訂單已經寄出，大約三日內會到。 | nei5 ge3 deng6 daan1 ji5 ging1 gei3 ceot1 daai6 joek3 saam1 jat6 noi6 wui5 dou3
 cmn: 您的订单已经发货了，大约三天内到。 / 您的訂單已經發貨了，大約三天內到。 | nin2 de5 ding4 dan1 yi3 jing1 fa1 huo4 le5 da4 yue1 san1 tian1 nei4 dao4
-note: Cantonese counts days with 日 (jat6); Mandarin uses 天.
+note_yue: Days are counted with 日 (jat6).
+note_cmn: Days are counted with 天.
 
 > phrase: refund
 en: The refund will reach your account in five to seven working days.
@@ -188,7 +207,9 @@ note: Tell them who they'll speak to and why before you transfer.
 en: I'll call you back within today.
 yue: 我今日之內會覆你電話。 | ngo5 gam1 jat6 zi1 noi6 wui5 fuk1 nei5 din6 waa2
 cmn: 我今天之内给您回电话。 / 我今天之內給您回電話。 | wo3 jin1 tian1 zhi1 nei4 gei3 nin2 hui2 dian4 hua4
-note: 覆電話 is Hong Kong Cantonese for "return a call". Only promise a time you can keep.
+note: Only promise a time you can keep.
+note_yue: 覆電話 means "return a call".
+note_cmn: 回电话 means "return a call".
 
 > phrase: not-possible
 en: I'm sorry, we're not able to do that, but here's what I can do.
@@ -201,7 +222,8 @@ who: them
 en: I want a refund.
 yue: 我想退錢。 | ngo5 soeng2 teoi3 cin2
 cmn: 我想退款。 | wo3 xiang3 tui4 kuan3
-note: Colloquial Cantonese says 退錢 ("return money"); the formal word is 退款.
+note_yue: Colloquially 退錢 ("return money"); the formal word is 退款.
+note_cmn: 退款 is the standard word for a refund.
 replies: understand, let-me-check
 
 > phrase: speak-manager
@@ -237,13 +259,16 @@ note: Puts the blame on the line, not the customer's accent.
 en: Could you speak a little louder?
 yue: 可唔可以講大聲少少？ | ho2 m4 ho2 ji5 gong2 daai6 seng1 siu2 siu2
 cmn: 您可以大声一点吗？ / 您可以大聲一點嗎？ | nin2 ke3 yi3 da4 sheng1 yi4 dian3 ma5
-note: Cantonese adds 少少 ("a little") after the adjective.
+note_yue: 少少 ("a little") comes after the adjective.
+note_cmn: 一点 ("a little") comes after the adjective.
 
 > phrase: cs-slowly
 en: Could you please speak a bit more slowly?
 yue: 麻煩你講慢少少。 | maa4 faan4 nei5 gong2 maan6 siu2 siu2
 cmn: 麻烦您说慢一点。 / 麻煩您說慢一點。 | ma2 fan5 nin2 shuo1 man4 yi4 dian3
-note: 麻煩你 / 麻烦您 ("may I trouble you") is extra polite.
+note: Extra polite.
+note_yue: 麻煩你 means "may I trouble you".
+note_cmn: 麻烦您 means "may I trouble you".
 
 > phrase: one-moment
 en: One moment, let me write that down.
@@ -294,7 +319,9 @@ note: Your cue to close.
 en: Your reference number is 3825.
 yue: 你嘅參考編號係三八二五。 | nei5 ge3 caam1 haau2 pin1 hou6 hai6 saam1 baat3 ji6 ng5
 cmn: 您的参考编号是三八二五。 / 您的參考編號是三八二五。 | nin2 de5 can1 kao3 bian1 hao4 shi4 san1 ba1 er4 wu3
-note: Read digits one by one. Mandarin uses 二 (èr) for digits in codes, 两 for counting.
+note: Read digits one by one.
+note_yue: Use 二 (ji6) for digits in codes, 兩 for counting.
+note_cmn: Use 二 (èr) for digits in codes, 两 for counting.
 
 > phrase: thanks-calling
 en: Thank you for calling.
@@ -306,7 +333,9 @@ note: Standard phone closing.
 en: Have a nice day!
 yue: 祝你有愉快嘅一日！ | zuk1 nei5 jau5 jyu4 faai3 ge3 jat1 jat6
 cmn: 祝您生活愉快！ | zhu4 nin2 sheng1 huo2 yu2 kuai4
-note: Mandarin service staff usually wish 生活愉快 ("a happy life") rather than "a nice day".
+note: A warm way to close.
+note_yue: 祝你有愉快嘅一日 is a word-for-word "have a nice day".
+note_cmn: Service staff usually wish 生活愉快 ("a happy life") rather than "a nice day".
 
 > phrase: see-you-again
 en: Thank you, please come again!

@@ -18,13 +18,16 @@ note: Polite with anyone. Older relatives usually love being asked; it shows you
 en: Sorry, could you say that again?
 yue: 唔好意思，可唔可以再講多次？ | m4 hou2 ji3 si1 ho2 m4 ho2 ji5 zoi3 gong2 do1 ci3
 cmn: 不好意思，可以再说一遍吗？ / 不好意思，可以再說一遍嗎？ | bu4 hao3 yi4 si5 ke3 yi3 zai4 shuo1 yi2 bian4 ma5
-note: Cantonese 講多次 is literally "say one more time"; the word order is the reverse of English.
+note_yue: 講多次 is literally "say one more time"; the word order is the reverse of English.
+note_cmn: 再说一遍 is literally "again say one time". 遍 counts a full pass, from start to finish.
 
 > phrase: what-mean
 en: What does that mean?
 yue: 即係乜嘢意思呀？ | zik1 hai6 mat1 je5 ji3 si1 aa3
 cmn: 这是什么意思？ / 這是什麼意思？ | zhe4 shi4 shen2 me5 yi4 si5
-note: Point at a word or repeat it before asking. In Cantonese you can shorten it to 乜嘢意思呀？
+note: Point at a word or repeat it before asking.
+note_yue: You can shorten it to 乜嘢意思呀？
+note_cmn: You can also just say 什么意思？
 
 > phrase: how-say
 en: How do you say "proud" in Cantonese / Mandarin?
@@ -36,7 +39,8 @@ note: Swap in any English word. This one question builds your adult vocabulary f
 en: I'm still learning, thank you for being patient with me.
 yue: 我仲學緊，多謝你咁有耐性。 | ngo5 zung6 hok6 gan2 do1 ze6 nei5 gam3 jau5 noi6 sing3
 cmn: 我还在学，谢谢您这么有耐心。 / 我還在學，謝謝您這麼有耐心。 | wo3 hai2 zai4 xue2 xie4 xie5 nin2 zhe4 me5 you3 nai4 xin1
-note: Disarms teasing before it starts. In Mandarin use 您 for elders.
+note: Disarms teasing before it starts.
+note_cmn: Use 您, the polite "you", for elders.
 
 > phrase: understand-little
 en: I understand a little, but I can't say much yet.
@@ -54,14 +58,18 @@ note: Relatives often switch to English to be kind. This asks them not to.
 en: Sorry, my Cantonese / Mandarin isn't very good.
 yue: 唔好意思，我啲廣東話麻麻哋。 | m4 hou2 ji3 si1 ngo5 di1 gwong2 dung1 waa2 maa4 maa2 dei2
 cmn: 不好意思，我的普通话不太好。 / 不好意思，我的普通話不太好。 | bu4 hao3 yi4 si5 wo3 de5 pu3 tong1 hua4 bu2 tai4 hao3
-note: 麻麻哋 means "so-so" and sounds humble and natural. Expect "No, it's good!" back.
+note: Sounds humble and natural. Expect "No, it's good!" back.
+note_yue: 麻麻哋 means "so-so".
+note_cmn: 不太好 means "not too good", a soft way to say it.
 
 > phrase: reply-speaks-well
 who: them
 en: Your Cantonese / Mandarin is really good!
 yue: 你啲廣東話講得好好喎！ | nei5 di1 gwong2 dung1 waa2 gong2 dak1 hou2 hou2 wo3
 cmn: 你的普通话说得很好！ / 你的普通話說得很好！ | ni3 de5 pu3 tong1 hua4 shuo1 de5 hen3 hao3
-note: What you'll hear back. A modest reply: 邊度呀 (Cantonese) or 哪里哪里 (Mandarin), "not at all".
+note: What you'll hear back.
+note_yue: A modest reply: 邊度呀, "not at all".
+note_cmn: A modest reply: 哪里哪里, "not at all".
 replies: not-at-all
 
 > phrase: not-at-all
@@ -88,37 +96,47 @@ blurb: Chinese kinship words say exactly which side and which generation someone
 en: Hi Grandma! (your dad's mother)
 yue: 嫲嫲，你好！ | maa4 maa4 nei5 hou2
 cmn: 奶奶，您好！ | nai3 nai5 nin2 hao3
-note: Dad's side: 嫲嫲 / 奶奶. Children traditionally greet every elder by title when they arrive.
+note: Children traditionally greet every elder by title when they arrive.
+note_yue: 嫲嫲 is your dad's mother.
+note_cmn: 奶奶 is your dad's mother. Use 您 with grandparents.
 
 > phrase: hi-grandpa-dad
 en: Hi Grandpa! (your dad's father)
 yue: 爺爺，你好！ | je4 je2 nei5 hou2
 cmn: 爷爷，您好！ / 爺爺，您好！ | ye2 ye5 nin2 hao3
-note: In Cantonese the second 爺 rises (je4 je2); this changed tone is common in family words.
+note_yue: The second 爺 rises (je4 je2); this changed tone is common in family words.
+note_cmn: The second 爷 is light and short (yéye), as in most doubled family words.
 
 > phrase: hi-grandma-mom
 en: Hi Grandma! (your mom's mother)
 yue: 婆婆，你好！ | po4 po2 nei5 hou2
 cmn: 外婆，您好！ | wai4 po2 nin2 hao3
-note: Mom's side: 婆婆 in Cantonese, 外婆 in most Mandarin homes (northern families may say 姥姥 lǎolao).
+note: Your mom's mother has her own title, different from your dad's mother.
+note_yue: 婆婆 is your mom's mother.
+note_cmn: 外婆 in most homes; northern families may say 姥姥 (lǎolao).
 
 > phrase: hi-grandpa-mom
 en: Hi Grandpa! (your mom's father)
 yue: 公公，你好！ | gung4 gung1 nei5 hou2
 cmn: 外公，您好！ | wai4 gong1 nin2 hao3
-note: Cantonese 公公 here is gung4 gung1. Northern Mandarin families may say 姥爷 lǎoye.
+note_yue: 公公 here is gung4 gung1.
+note_cmn: 外公 in most homes; northern families may say 姥爷 (lǎoye).
 
 > phrase: hi-uncle-older
 en: Hello, Uncle! (your dad's older brother)
 yue: 伯父，你好！ | baak3 fu2 nei5 hou2
 cmn: 伯伯，您好！ | bo2 bo5 nin2 hao3
-note: Dad's younger brother is 叔叔 (suk1 suk1 / shūshu). Mom's brother is 舅父 (kau5 fu2) / 舅舅 (jiùjiu).
+note: Each uncle's title says whose brother he is and whether he is older or younger.
+note_yue: 伯父 is your dad's older brother. Dad's younger brother is 叔叔 (suk1 suk1); mom's brother is 舅父 (kau5 fu2).
+note_cmn: 伯伯 is your dad's older brother. Dad's younger brother is 叔叔 (shūshu); mom's brother is 舅舅 (jiùjiu).
 
 > phrase: hi-auntie-mom
 en: Hello, Auntie! (your mom's sister)
 yue: 姨媽，你好！ | ji4 maa1 nei5 hou2
 cmn: 阿姨，您好！ | a1 yi2 nin2 hao3
-note: Dad's sister is 姑媽 (gu1 maa1) / 姑姑 (gūgu). 阿姨 also works for any auntie-aged family friend.
+note: Aunties' titles also say which side of the family they are on.
+note_yue: Dad's sister is 姑媽 (gu1 maa1). 阿姨 also works for any auntie-aged family friend.
+note_cmn: Dad's sister is 姑姑 (gūgu). 阿姨 also works for any auntie-aged family friend.
 
 > phrase: long-time
 en: Long time no see!
@@ -130,7 +148,9 @@ note: The classic opener at reunions and holidays.
 en: How have you been lately?
 yue: 你最近點呀？ | nei5 zeoi3 gan6 dim2 aa3
 cmn: 您最近怎么样？ / 您最近怎麼樣？ | nin2 zui4 jin4 zen3 me5 yang4
-note: Easy follow-up after the title. Expect 幾好 / 挺好的 ("pretty good").
+note: Easy follow-up after the title.
+note_yue: Expect 幾好 ("pretty good").
+note_cmn: Expect 挺好的 ("pretty good").
 replies: pretty-good
 
 > phrase: pretty-good
@@ -138,7 +158,9 @@ who: them
 en: Pretty good, and you?
 yue: 幾好呀，你呢？ | gei2 hou2 aa3 nei5 ne1
 cmn: 挺好的，你呢？ | ting3 hao3 de5 ni3 ne5
-note: 呢 turns the question back: "and you?"
+note: Turning the question back keeps the conversation going.
+note_yue: 呢 turns the question back: "and you?"
+note_cmn: 呢 turns the question back: "and you?"
 
 > phrase: look-healthy
 en: You look so healthy and energetic!
@@ -169,13 +191,17 @@ note: Works for Lunar New Year and January 1st.
 en: Wishing you prosperity! (the classic Lunar New Year greeting)
 yue: 恭喜發財！ | gung1 hei2 faat3 coi4
 cmn: 恭喜发财！ / 恭喜發財！ | gong1 xi3 fa1 cai2
-note: Kids often add 利是逗來 (lai6 si6 dau6 loi4), "red packets, please!" as a cheeky joke.
+note: Say it to everyone you meet over the New Year.
+note_yue: Kids often add 利是逗來 (lai6 si6 dau6 loi4), "red packets, please!" as a cheeky joke.
+note_cmn: Kids often add 红包拿来 ("red packets, please!") as a cheeky joke.
 
 > phrase: good-health
 en: Wishing you good health!
 yue: 身體健康！ | san1 tai2 gin6 hong1
 cmn: 身体健康！ / 身體健康！ | shen1 ti3 jian4 kang1
-note: The best wish for grandparents. Pair it with 恭喜發財 or 新年快樂.
+note: The best wish for grandparents.
+note_yue: Pair it with 恭喜發財 or 新年快樂.
+note_cmn: Pair it with 恭喜发财 or 新年快乐.
 
 > phrase: all-goes-well
 en: May everything go the way you wish!
@@ -193,7 +219,9 @@ note: Take it with both hands, say a wish back, and don't open it in front of th
 en: Do well in your studies! (wish for a younger cousin)
 yue: 學業進步！ | hok6 jip6 zeon3 bou6
 cmn: 学业进步！ / 學業進步！ | xue2 ye4 jin4 bu4
-note: What adults wish kids and students. For working adults say 工作順利 (gung1 zok3 seon6 lei6 / gōngzuò shùnlì).
+note: What adults wish kids and students.
+note_yue: For working adults say 工作順利 (gung1 zok3 seon6 lei6).
+note_cmn: For working adults say 工作顺利 (gōngzuò shùnlì).
 
 > phrase: mid-autumn
 en: Happy Mid-Autumn Festival!
@@ -244,7 +272,9 @@ replies: ate-already, not-yet-eaten
 en: I've eaten already, thanks.
 yue: 食咗喇，唔該。 | sik6 zo2 laa3 m4 goi1
 cmn: 吃过了，谢谢。 / 吃過了，謝謝。 | chi1 guo4 le5 xie4 xie5
-note: 唔該 is the everyday Cantonese "thanks" for a kindness or service.
+note: "Have you eaten?" is really a greeting; this is the usual answer.
+note_yue: 唔該 is the everyday "thanks" for a kindness or service.
+note_cmn: 吃过了 means "already eaten"; 过 marks something done.
 
 > phrase: not-yet-eaten
 en: Not yet!
@@ -256,13 +286,17 @@ note: Saying this to an auntie usually means food will appear in seconds.
 en: Everyone, let's eat!
 yue: 大家食飯喇！ | daai6 gaa1 sik6 faan6 laa3
 cmn: 大家吃饭吧！ / 大家吃飯吧！ | da4 jia1 chi1 fan4 ba5
-note: Younger people traditionally invite each elder to eat by title first: 爺爺食飯，嫲嫲食飯…
+note: Younger people traditionally invite each elder to eat by title first.
+note_yue: For example: 爺爺食飯，嫲嫲食飯…
+note_cmn: For example: 爷爷吃饭，奶奶吃饭…
 
 > phrase: so-delicious
 en: This is so delicious!
 yue: 好好食呀！ | hou2 hou2 sik6 aa3
 cmn: 真好吃！ | zhen1 hao3 chi1
-note: The fastest way to make the cook happy. Cantonese 好好食 = "very good to eat".
+note: The fastest way to make the cook happy.
+note_yue: 好好食 = "very good to eat".
+note_cmn: 真好吃 = "really good to eat".
 
 > phrase: who-cooked
 en: Grandma, you cooked so much food!
@@ -276,7 +310,10 @@ who: them
 en: Eat more! Have some more!
 yue: 食多啲啦！ | sik6 do1 di1 laa1
 cmn: 多吃点！ / 多吃點！ | duo1 chi1 dian3
-note: You will hear this all night. Cantonese puts 多 after the verb; Mandarin puts it before.
+note: You will hear this all night.
+note_yue: 多 comes after the verb: 食多啲, "eat more".
+note_cmn: 多 comes before the verb: 多吃点, "more eat".
+note_both: Cantonese puts 多 after the verb; Mandarin puts it before.
 replies: im-full, just-a-little
 
 > phrase: im-full
@@ -323,7 +360,9 @@ replies: work-hospital, work-busy
 en: I work at a hospital.
 yue: 我喺醫院做嘢。 | ngo5 hai2 ji1 jyun2 zou6 je5
 cmn: 我在医院工作。 / 我在醫院工作。 | wo3 zai4 yi1 yuan4 gong1 zuo4
-note: Swap the place: 公司 (gung1 si1 / gōngsī) company, 學校 (hok6 haau6 / xuéxiào) school.
+note: Swap the place to talk about any workplace or school.
+note_yue: 公司 (gung1 si1) company, 學校 (hok6 haau6) school.
+note_cmn: 公司 (gōngsī) company, 学校 (xuéxiào) school.
 
 > phrase: work-busy
 en: Work is busy, but it's going well.
@@ -336,7 +375,9 @@ who: them
 en: Are you seeing anyone?
 yue: 有冇拍拖呀？ | jau5 mou5 paak3 to1 aa3
 cmn: 有对象了吗？ / 有對象了嗎？ | you3 dui4 xiang4 le5 ma5
-note: 拍拖 (Cantonese) and 对象 (Mandarin) both mean a steady partner.
+note: A favourite question from aunties. A smile and "not yet" works fine.
+note_yue: 拍拖 means going steady with someone.
+note_cmn: 对象 means a steady partner.
 replies: not-yet, will-tell-you
 
 > phrase: not-yet
@@ -364,14 +405,18 @@ who: them
 en: You've lost weight! / You've gotten thinner!
 yue: 你瘦咗喎！ | nei5 sau3 zo2 wo3
 cmn: 你瘦了！ | ni3 shou4 le5
-note: Body comments are normal small talk for many elders. You can just say 係呀 (hai6 aa3) / 是吗 (shì ma).
+note: Body comments are normal small talk for many elders.
+note_yue: You can just say 係呀 (hai6 aa3).
+note_cmn: You can just say 是吗 (shì ma).
 
 > phrase: how-school
 who: them
 en: How's school going?
 yue: 讀書點呀？ | duk6 syu1 dim2 aa3
 cmn: 学习怎么样？ / 學習怎麼樣？ | xue2 xi2 zen3 me5 yang4
-note: Asked to younger cousins. Easy reply: 幾好 / 挺好的.
+note: Asked to younger cousins.
+note_yue: Easy reply: 幾好.
+note_cmn: Easy reply: 挺好的.
 replies: pretty-good
 
 > phrase: where-live
@@ -400,7 +445,9 @@ blurb: End the visit warmly. Leaving without saying goodbye to each elder is a c
 en: I have to head off now.
 yue: 我要走先喇。 | ngo5 jiu3 zau2 sin1 laa3
 cmn: 我得先走了。 | wo3 dei3 xian1 zou3 le5
-note: Cantonese 走先 = "leave first", the natural way to excuse yourself.
+note: The natural way to excuse yourself.
+note_yue: 走先 = "leave first".
+note_cmn: 先走 = "leave first".
 
 > phrase: take-care
 en: Take good care of yourself.
@@ -412,33 +459,41 @@ note: Said to elders when leaving or at the end of a call.
 en: I'll come and see you again soon.
 yue: 我遲啲再嚟探你。 | ngo5 ci4 di1 zoi3 lei4 taam3 nei5
 cmn: 我过几天再来看您。 / 我過幾天再來看您。 | wo3 guo4 ji3 tian1 zai4 lai2 kan4 nin2
-note: 探 (Cantonese) / 看 (Mandarin) is "visit" someone.
+note_yue: 探 is "visit" someone.
+note_cmn: 看 here means "visit" someone; use 您 for elders.
 
 > phrase: call-you
 en: I'll give you a call.
 yue: 我打電話畀你。 | ngo5 daa2 din6 waa2 bei2 nei5
 cmn: 我给您打电话。 / 我給您打電話。 | wo3 gei3 nin2 da3 dian4 hua4
-note: Cantonese puts "to you" (畀你) at the end; Mandarin puts 给您 before the verb.
+note_yue: "To you" (畀你) comes at the end.
+note_cmn: 给您 ("to you") comes before the verb.
+note_both: Cantonese puts "to you" (畀你) at the end; Mandarin puts 给您 before the verb.
 
 > phrase: walk-slowly
 who: them
 en: Take care going home! (literally "walk slowly")
 yue: 慢慢行呀！ | maan6 maan2 haang4 aa3
 cmn: 慢走！ | man4 zou3
-note: What hosts say as you leave. Reply with 拜拜 / 再见.
+note: What hosts say as you leave.
+note_yue: Reply with 拜拜.
+note_cmn: Reply with 再见.
 replies: bye
 
 > phrase: bye
 en: Bye-bye!
 yue: 拜拜！ | baai1 baai3
 cmn: 再见！ / 再見！ | zai4 jian4
-note: Cantonese speakers mostly say 拜拜; 再見 (zoi3 gin3) sounds formal.
+note_yue: Most people say 拜拜; 再見 (zoi3 gin3) sounds formal.
+note_cmn: 再见 is the standard goodbye; 拜拜 is casual and common too.
 
 > phrase: thanks-hosting
 en: Thank you for having me.
 yue: 多謝你哋招呼。 | do1 ze6 nei5 dei6 ziu1 fu1
 cmn: 谢谢你们的招待。 / 謝謝你們的招待。 | xie4 xie5 ni3 men5 de5 zhao1 dai4
-note: 多謝 is the Cantonese thanks for a gift or hospitality (唔該 is for a service).
+note: Thank the hosts as you leave.
+note_yue: 多謝 is the thanks for a gift or hospitality (唔該 is for a service).
+note_cmn: 招待 means hospitality.
 
 > phrase: say-hi-uncle
 en: Please say hi to Uncle for me.
@@ -450,7 +505,9 @@ note: Swap in any relative's title.
 en: Let's video call when I'm back home.
 yue: 我返到屋企同你視像。 | ngo5 faan1 dou3 uk1 kei2 tung4 nei5 si6 zoeng6
 cmn: 我回家以后跟您视频。 / 我回家以後跟您視頻。 | wo3 hui2 jia1 yi3 hou4 gen1 nin2 shi4 pin2
-note: Many grandparents video call on WeChat or WhatsApp. 視像 (HK) and 视频 (mainland) both mean video call.
+note: Many grandparents video call on WeChat or WhatsApp.
+note_yue: 視像 means video call.
+note_cmn: 视频 means video call.
 
 @ dialogue: heading-home
 title: Heading home

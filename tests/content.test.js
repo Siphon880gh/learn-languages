@@ -40,7 +40,7 @@ test('content is not thin: 4+ topics per scenario, 6+ phrases per topic, 150+ ph
 
 test('every phrase has English, a usage note, and both languages', () => {
   for (const sc of scenarios) for (const t of sc.topics) for (const p of t.phrases) {
-    assert.ok(p.en && p.note && p.yue && p.cmn, sc.id + '/' + p.id);
+    assert.ok(p.en && C.notesFor(p, ["yue", "cmn"]).length && p.yue && p.cmn, sc.id + "/" + p.id);
   }
 });
 
@@ -102,4 +102,59 @@ test('a dialogue line can reuse a phrase with =id, and a bad reference is an err
   const errs = C.validate(r.scenarios, R);
   assert.strictEqual(errs.length, 1);
   assert.match(errs[0], /phrase "nope" not found/);
+});
+
+test('es lines parse (Spanish text) and are checked for paired ¿? ¡! and unknown letters', () => {
+  const src = [
+    '# scenario: s', 'title: S', '## topic: t', 'title: T',
+    '> phrase: a', 'en: Hi', 'yue: 你好 | nei5 hou2', 'cmn: 你好 | ni3 hao3', 'es: ¡Hola!', 'note_es: Works with anyone.', 'note: n',
+    '> phrase: b', 'en: Bad', 'yue: 你好 | nei5 hou2', 'cmn: 你好 | ni3 hao3', 'es: ¿Dónde está', 'note: n',
+    '> phrase: c', 'en: Bad', 'yue: 你好 | nei5 hou2', 'cmn: 你好 | ni3 hao3', 'es: Hola!', 'note: n',
+    '> phrase: d', 'en: Bad', 'yue: 你好 | nei5 hou2', 'cmn: 你好 | ni3 hao3', 'es: naïve', 'note: n',
+    '@ dialogue: dl', 'title: D', '- you: =a', '- them: Hello', '  yue: 你好 | nei5 hou2', '  cmn: 你好 | ni3 hao3', '  es: Hola.', '- you: =a'
+  ].join('\n');
+  const r = C.parse(src, 't.txt');
+  assert.deepStrictEqual(r.errors, []);
+  const ps = r.scenarios[0].topics[0].phrases;
+  assert.deepStrictEqual(ps[0].es, { text: '¡Hola!' });
+  assert.strictEqual(ps[0].note_es, 'Works with anyone.');
+  assert.deepStrictEqual(r.scenarios[0].topics[0].dialogues[0].lines[1].es, { text: 'Hola.' });
+  const errs = C.validate(r.scenarios, R).join('\n');
+  assert.match(errs, /s\/b: es: "¿" without "\?"/);
+  assert.match(errs, /s\/c: es: "!" without "¡"/);
+  assert.match(errs, /s\/d: es: letters Spanish does not use: ï/);
+  assert.doesNotMatch(errs, /s\/a:/);
+});
+
+test('notes and blurbs can be split by language; the shared note must not name a language or use characters', () => {
+  const src = [
+    '# scenario: s', 'title: S', 'blurb: For everyone.', '## topic: t', 'title: T', 'blurb: Shared.', 'blurb_cmn: Use 您.',
+    '> phrase: a', 'en: Hi', 'yue: 你好 | nei5 hou2', 'cmn: 你好 | ni3 hao3', 'note: Polite.', 'note_yue: Add 呀.', 'note_cmn: Use 您.', 'note_both: Same word.',
+    '> phrase: b', 'en: Hi', 'yue: 你好 | nei5 hou2', 'cmn: 你好 | ni3 hao3', 'note: In Mandarin use 您.',
+    '> phrase: c', 'en: Hi', 'yue: 你好 | nei5 hou2', 'cmn: 你好 | ni3 hao3', 'note_yue: Only Cantonese.'
+  ].join('\n');
+  const r = C.parse(src, 't.txt');
+  assert.deepStrictEqual(r.errors, []);
+  const t = r.scenarios[0].topics[0];
+  assert.strictEqual(t.blurb_cmn, 'Use 您.');
+  assert.strictEqual(t.phrases[0].note_both, 'Same word.');
+  const errs = C.validate(r.scenarios, R).join('\n');
+  assert.match(errs, /s\/b: the shared note names a language or uses characters/);
+  assert.match(errs, /s\/c: no note for Mandarin/);
+  assert.doesNotMatch(errs, /s\/a:/);
+  assert.deepStrictEqual(C.notesFor(t.phrases[0], ['yue']), [{ lang: null, text: 'Polite.' }, { lang: 'yue', text: 'Add 呀.' }]);
+  assert.deepStrictEqual(C.notesFor(t.phrases[0], ['yue', 'cmn']).map((n) => n.lang), [null, 'yue', 'cmn', 'both']);
+});
+
+test('every content note shown alone is language-neutral, and each studied language gets a note', () => {
+  for (const sc of scenarios) {
+    assert.ok(!/Cantonese|Mandarin|[\u4e00-\u9fff]/.test(sc.blurb), sc.id + ' blurb');
+    for (const t of sc.topics) {
+      assert.ok(!/Cantonese|Mandarin|[\u4e00-\u9fff]/.test(t.blurb || ''), sc.id + '/' + t.id + ' blurb');
+      for (const p of t.phrases) {
+        assert.ok(!/Cantonese|Mandarin|[\u4e00-\u9fff]/.test(p.note || ''), sc.id + '/' + p.id + ' shared note: ' + p.note);
+        for (const lang of ['yue', 'cmn']) assert.ok(C.notesFor(p, [lang]).length > 0, sc.id + '/' + p.id + ' has no note for ' + lang);
+      }
+    }
+  }
 });

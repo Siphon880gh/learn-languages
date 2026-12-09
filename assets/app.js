@@ -63,6 +63,8 @@
   }
   applyStudy();
   function studies(id) { return prefs.study.indexOf(id) >= 0; }
+  /* The studied languages written in characters (they have romanization systems and Traditional / Simplified). */
+  function hanStudy() { return STUDY.filter(function (L) { return L.script === 'han'; }); }
   document.documentElement.classList.toggle('no-tone-colors', !prefs.toneColors);
 
   /* ---------- helpers ---------- */
@@ -521,8 +523,8 @@
     if (!notes.length) return '';
     return '<section class="note-card" aria-labelledby="h-note"><h2 id="h-note">How to use it</h2>' + notes.map(function (n) {
       var tag = '';
-      if (many && n.lang === 'both') tag = '<span class="note-tag">Compared</span>';
-      else if (many && n.lang) tag = '<span class="lang-badge lang-' + n.lang + '-bg" title="' + esc(LANG[n.lang].name) + '">' + LANG[n.lang].short + '</span>';
+      if (many && n.lang === 'both') tag = '<span class="note-tag">Compared</span> ';
+      else if (many && n.lang) tag = '<span class="lang-badge lang-' + n.lang + '-bg" title="' + esc(LANG[n.lang].name) + '">' + LANG[n.lang].short + '</span> ';
       return '<p' + (n.lang && n.lang !== 'both' ? ' class="note-' + n.lang + '"' : '') + '>' + tag + esc(n.text) + '</p>';
     }).join('') + '</section>';
   }
@@ -661,7 +663,7 @@
     DATA.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
     if (!sc) {
       main.innerHTML = crumbs([['Scenarios', href('home')], ['Quick check', '']]) +
-        '<header class="page-head plain"><div><h1>Quick check</h1><p class="lede">Eight questions on meanings, romanization and tones, in both languages. Missed questions come back for review after 1, 3 and 7 days.</p></div></header>' +
+        '<header class="page-head plain"><div><h1>Quick check</h1><p class="lede">Eight questions on meanings, romanization and tones' + (STUDY.length > 1 ? ', mixing ' + esc(Lg.label(prefs.study).replace(/ \+ /g, ' and ')) : ', in ' + esc(STUDY[0].name)) + '. Missed questions come back for review after 1, 3 and 7 days.</p></div></header>' +
         '<div class="tiles">' + DATA.scenarios.map(function (s) { return '<a class="tile tile-' + esc(s.id) + '" href="' + href('quiz', s.id) + '"><span class="tile-icon">' + (ICONS[s.id] || '') + '</span><span class="tile-title">' + esc(s.title) + '</span><span class="tile-foot">8 questions</span></a>'; }).join('') + '</div>';
       return;
     }
@@ -911,7 +913,7 @@
     var sampleSyl = { yue: ['nei5', 'hou2'], cmn: ['ni3', 'hao3'] };
     main.innerHTML = crumbs([['Scenarios', href('home')], ['Romanization', '']]) +
       '<header class="page-head plain"><div><h1>Romanization and script</h1><p class="lede">Choose which spelling systems appear under each character (up to ' + MAX_SYSTEMS + ' per language) and which characters each language uses. Saved in this browser. Tap Learn beside any system, or tap any system name in the app, to study that whole system in a window you can minimize.</p></div></header>' +
-      '<div class="settings-grid">' + LANGS.map(function (L) {
+      '<div class="settings-grid">' + hanStudy().map(function (L) {
         var chosen = prefs.systems[L.id];
         return '<section class="set-card lang-' + L.id + '" aria-labelledby="s-' + L.id + '"><h2 id="s-' + L.id + '"><span class="lang-badge">' + L.short + '</span>' + L.name + '</h2>' +
           '<fieldset class="script-set"><legend>Characters</legend>' +
@@ -929,7 +931,7 @@
           '<button type="button" class="btn ghost" data-reset-sys="' + L.id + '">Back to the top 3</button></section>';
       }).join('') + '</div>' +
       '<section class="set-card wide compare-card" aria-labelledby="s-cmp"><h2 id="s-cmp">Compare every system</h2><p class="muted">The same syllables in each system, so you can read whichever one your textbook, keyboard or family uses. Pinyin and Jyutping are the modern standards; Zhuyin is what Taiwan schools teach; Yale, Wade–Giles and Sidney Lau fill older textbooks and place names.</p>' +
-      LANGS.map(function (L) { return '<h3 class="cmp-h"><span class="lang-badge">' + L.short + '</span>' + L.name + '</h3>' + compareTable(L.id); }).join('') + '</section>' +
+      hanStudy().map(function (L) { return '<h3 class="cmp-h"><span class="lang-badge">' + L.short + '</span>' + L.name + '</h3>' + compareTable(L.id); }).join('') + '</section>' +
       '<section class="set-card wide" aria-labelledby="s-more"><h2 id="s-more">Display and ChatGPT</h2>' +
       '<label class="switch"><input type="checkbox" id="tone-colors"' + (prefs.toneColors ? ' checked' : '') + '> Color characters by tone <small class="muted">(tone numbers and marks always show too)</small></label>' +
       '<fieldset class="param-set"><legend>ChatGPT link format</legend><p class="muted">If ChatGPT opens without your practice prompt filled in, try another format.</p>' +
@@ -946,8 +948,10 @@
   function paintVoices() {
     var el = q('#voice-status');
     if (!el) return;
-    var y = pickVoice('yue'), c = pickVoice('cmn');
-    el.innerHTML = 'Cantonese: ' + (y ? esc(y.name) : '<strong>none found</strong> (add a Chinese, Hong Kong voice in system speech settings)') + '<br>Mandarin: ' + (c ? esc(c.name) : '<strong>none found</strong>');
+    el.innerHTML = STUDY.map(function (L) {
+      var v = pickVoice(L.id);
+      return esc(L.name) + ': ' + (v ? esc(v.name) : '<strong>none found</strong>' + (L.id === 'yue' ? ' (add a Chinese, Hong Kong voice in system speech settings)' : ''));
+    }).join('<br>');
   }
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', paintVoices);
   function paintChatList() {

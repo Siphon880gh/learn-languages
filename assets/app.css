@@ -748,5 +748,11 @@ html.sg-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .sg-modal, .sg-backdrop { animation: none; } }
 @media (max-width: 360px) {
-  .top-in .brand { display: none; } /* "Scenarios" is the home link on the smallest phones */
+  .top-in { gap: 4px; padding-left: 8px; padding-right: 8px; }
+  .brand-mark { width: 30px; height: 30px; }
+  /* two or more study badges: "Scenarios" is the home link, the logo makes room */
+  [data-study-n="2"] .top-in .brand, [data-study-n="3"] .top-in .brand { display: none; }
+  .nav a { padding-left: 5px; padding-right: 5px; }
+  .rt-ui .rt-cta { min-width: 0; }
+  .rt-ui .rt-cta span { max-width: 15ch; }
 }

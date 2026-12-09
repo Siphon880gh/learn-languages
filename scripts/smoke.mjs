@@ -552,7 +552,13 @@ async function run() {
     check(before === 0 && after === 1, 'study: the welcome popover waits for the first-visit choice (' + before + ' then ' + after + ')');
     await fv.ctx.close();
     // Header on one line at tablet widths; home has no sideways scroll at 1024.
-    for (const w of [600, 820, 1024]) {
+    const st = await newPage();
+    await st.page.goto(base + 'index.php?view=settings&study=cmn'); await ready(st.page);
+    check(await st.page.locator('.set-card.lang-yue').count() === 0 && await st.page.locator('.set-card.lang-cmn').count() === 1 && !/Cantonese/.test(await st.page.locator('#voice-status').innerText()), 'study: settings show only the studied language');
+    await st.page.goto(base + 'index.php?view=quiz&study=cmn'); await ready(st.page);
+    check(!/both languages/.test(await st.page.locator('.lede').innerText()), 'study: the quick check intro names only the studied language');
+    await st.ctx.close();
+    for (const w of [320, 600, 820, 1024]) {
       const tb = await newPage({ viewport: { width: w, height: 900 } });
       await tb.page.goto(base + 'index.php?study=yue,cmn'); await ready(tb.page);
       const [hh, sw] = await tb.page.evaluate(() => [document.querySelector('.top-in').getBoundingClientRect().height, document.documentElement.scrollWidth]);

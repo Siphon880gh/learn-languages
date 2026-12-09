@@ -94,6 +94,8 @@
     var next = id ? cat.byId[id] : null;
     return {
       get: get, save: save, labels: LABELS, quizGoal: false, title: 'Learn Languages',
+      // The first-visit "What do you want to study?" choice comes first: no welcome popover over it.
+      popover: !welcomeHeld,
       // Learning dashboard feed (weng/app/learning-dashboard): this app's id and name there.
       hub: { id: 'learn-languages', name: 'Learn Languages', home: href('home') },
       theme: theme(),
@@ -203,10 +205,19 @@
   }
   function dueList() { return C.dueReviews(get()); }
 
+  /* app.js holds the welcome popover while the first-visit study chooser is on screen, and releases it after the choice. */
+  var welcomeHeld = false;
+  function holdWelcome(on) { welcomeHeld = !!on; }
+  function releaseWelcome() {
+    if (!welcomeHeld) return;
+    welcomeHeld = false;
+    if (C.ui.welcome) C.ui.welcome(homeCfg);
+  }
+
   global.LCRetention = {
     quizUnit: quizUnit, completeQuiz: completeQuiz, renderQuizComplete: renderQuizComplete, dueList: dueList,
     KEY: KEY, get: get, save: save, setData: setData, afterRender: afterRender, homeCfg: homeCfg, unitFor: unitFor, unitId: unitId,
     continueHref: continueHref, recordAnswer: recordAnswer, completeFromQuiz: completeFromQuiz, dueCount: function () { return dueCount(get()); },
-    refresh: refresh
+    refresh: refresh, holdWelcome: holdWelcome, releaseWelcome: releaseWelcome
   };
 })(typeof window !== 'undefined' ? window : globalThis);

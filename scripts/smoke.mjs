@@ -266,7 +266,8 @@ async function run() {
   {
     const fresh = await newPage(null, true);
     const pg = fresh.page;
-    await pg.goto(base); await ready(pg);
+    // A learner who has already chosen what to study (a first visit asks that first; see the L1 checks).
+    await pg.goto(base + 'index.php?study=yue,cmn'); await ready(pg);
     await pg.waitForSelector('.rt-pop[role=dialog]', { timeout: 5000 });
     check(true, 'welcome popover shows on the first load of the day');
     if (shots) { await pg.waitForTimeout(350); await pg.screenshot({ path: path.join(shotDir, 'welcome-popover.png') }); }
@@ -518,7 +519,46 @@ async function run() {
     await ph.page.goto(base + 'index.php?view=phrase&id=family.say-again&study=yue,cmn'); await ready(ph.page);
     const over = await ph.page.evaluate(() => { const t = document.querySelector('.top-in'); return t.scrollWidth - t.clientWidth; });
     check(over <= 1, 'study: phone header fits without overflow (' + over + 'px)');
+    // Given Cantonese only on a phone, Then a scenario row's line uses the row's full width.
+    await ph.page.goto(base + 'index.php?view=scenario&id=hospital&study=yue'); await ready(ph.page);
+    const rw = await ph.page.evaluate(() => { const r = document.querySelector('.row'), z = r.querySelector('.row-zh'); return z.getBoundingClientRect().width / r.clientWidth; });
+    check(rw > 0.8, 'study: one-language phone rows use the full width (' + Math.round(rw * 100) + '%)');
     await ph.ctx.close();
+    // Given Mandarin only, Then notes, scenario and topic blurbs never talk about Cantonese (and the reverse).
+    const nt = await newPage();
+    for (const [study, other] of [['cmn', /Cantonese|粵|廣東話/], ['yue', /Mandarin|普通话/]]) {
+      let leaks = [];
+      for (const id of ['family.say-again', 'family.still-learning', 'family.eat-more', 'travel.lost', 'service.have-nice-day']) {
+        await nt.page.goto(base + 'index.php?view=phrase&id=' + id + '&study=' + study); await ready(nt.page);
+        const t = await nt.page.locator('.note-card').innerText();
+        if (other.test(t)) leaks.push(id);
+      }
+      for (const sid of ['travel', 'hospital', 'service']) {
+        await nt.page.goto(base + 'index.php?view=scenario&id=' + sid + '&study=' + study); await ready(nt.page);
+        const t = (await nt.page.locator('.lede').innerText()) + ' ' + (await nt.page.locator('.topic .muted').allInnerTexts()).join(' ');
+        if (/Cantonese|Mandarin/.test(t.replace(study === 'cmn' ? /Mandarin/g : /Cantonese/g, ''))) leaks.push(sid);
+      }
+      check(!leaks.length, 'study: ' + study + ' only, notes and blurbs stay on that language (' + (leaks.join(', ') || 'none leak') + ')');
+    }
+    await nt.page.goto(base + 'index.php?view=phrase&id=family.eat-more&study=yue,cmn'); await ready(nt.page);
+    check(await nt.page.locator('.note-card .note-tag').count() === 1 && await nt.page.locator('.note-card .lang-badge').count() === 2, 'study: both, the note card labels each language and the comparison');
+    await nt.ctx.close();
+    // Given a first visit with the welcome popover on, Then it waits for the study choice, and shows after it.
+    const fv = await newPage(null, true);
+    await fv.page.goto(base); await ready(fv.page); await fv.page.waitForTimeout(1200);
+    const before = await fv.page.locator('.rt-backdrop').count();
+    await fv.page.click('.study-card >> nth=1'); await fv.page.waitForTimeout(1200);
+    const after = await fv.page.locator('.rt-backdrop').count();
+    check(before === 0 && after === 1, 'study: the welcome popover waits for the first-visit choice (' + before + ' then ' + after + ')');
+    await fv.ctx.close();
+    // Header on one line at tablet widths; home has no sideways scroll at 1024.
+    for (const w of [600, 820, 1024]) {
+      const tb = await newPage({ viewport: { width: w, height: 900 } });
+      await tb.page.goto(base + 'index.php?study=yue,cmn'); await ready(tb.page);
+      const [hh, sw] = await tb.page.evaluate(() => [document.querySelector('.top-in').getBoundingClientRect().height, document.documentElement.scrollWidth]);
+      check(hh <= 70 && sw <= w, 'study: header on one line and no sideways scroll at ' + w + 'px (' + hh + 'px, ' + sw + 'px)');
+      await tb.ctx.close();
+    }
   }
 
   // Other sizes and dark mode

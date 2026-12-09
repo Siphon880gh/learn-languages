@@ -28,7 +28,7 @@ for (const { bin, version } of bins) {
       await waitFor(port);
       const get = await request(port, 'GET', '/index.php', null, {});
       assert.strictEqual(get.status, 200);
-      assert.match(get.body, /Learn Chinese/);
+      assert.match(get.body, /Learn Languages/);
 
       const boundary = 'xBOUNDARYx';
       const multipart = '--' + boundary + '\r\nContent-Disposition: form-data; name="f"; filename="shell.php"\r\nContent-Type: application/x-php\r\n\r\n<?php echo 1; ?>\r\n--' + boundary + '--\r\n';

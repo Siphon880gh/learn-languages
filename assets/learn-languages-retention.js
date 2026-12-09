@@ -1,10 +1,10 @@
 /**
- * Learn Chinese — learning retention (weng/.agents/skills/learning-retention), adapter for retention-core.js.
+ * Learn Languages — learning retention (weng/.agents/skills/learning-retention), adapter for retention-core.js.
  * Units: every phrase, id phrase:<scenario>.<phrase>. Both languages are on one page, so one phrase is one unit.
  * Category path: [Scenario title, Topic title].
  * Only "Mark practiced" counts. Opening a phrase, playing audio or opening ChatGPT never counts. Phrases can be
  * practiced again, so a phrase finished on an earlier day shows "Mark reviewed" (half credit, once a day).
- * Pace defaults to 1 new phrase a day. State: localStorage learn-chinese-retention-v1 = { version: 1, retention }.
+ * Pace defaults to 1 new phrase a day. State: localStorage learn-languages-retention-v1 = { version: 1, retention }.
  * app.js calls LCRetention.setData(data) once the phrases load, and LCRetention.afterRender(view, id) after each view.
  */
 (function (global) {
@@ -12,7 +12,7 @@
   var C = global.RetentionCore;
   var doc = global.document;
   if (!C || !doc) return;
-  var KEY = 'learn-chinese-retention-v1';
+  var KEY = 'learn-languages-retention-v1';
   var VERSION = 1;
   var OPTS = { pace: { lessonsPerDay: 1, quizzesPerDay: 0 }, reminderTime: '19:00' };
   var LABELS = { lesson: 'phrase', lessons: 'phrases', quiz: 'quick check', quizzes: 'quick checks' };
@@ -93,9 +93,9 @@
     var id = nextId(r);
     var next = id ? cat.byId[id] : null;
     return {
-      get: get, save: save, labels: LABELS, quizGoal: false, title: 'Learn Chinese',
+      get: get, save: save, labels: LABELS, quizGoal: false, title: 'Learn Languages',
       // Learning dashboard feed (weng/app/learning-dashboard): this app's id and name there.
-      hub: { id: 'learn-chinese', name: 'Learn Chinese', home: href('home') },
+      hub: { id: 'learn-languages', name: 'Learn Languages', home: href('home') },
       theme: theme(),
       highlight: { cards: '.row[data-unit]', idOf: function (row) { return row.getAttribute('data-unit'); } },
       continueHref: next ? href('phrase', next.phraseId) : null, continueTitle: next ? '\u201c' + next.title + '\u201d' : '',
@@ -111,7 +111,7 @@
 
   /** Opt-in reminder while a tab is open; permission is asked only from Enable reminders. */
   function schedule() {
-    C.ui.scheduleReminder({ get: get, save: save, title: 'Learn Chinese', body: 'Time for today\u2019s phrase.', href: continueHref() || href('home') });
+    C.ui.scheduleReminder({ get: get, save: save, title: 'Learn Languages', body: 'Time for today\u2019s phrase.', href: continueHref() || href('home') });
   }
 
   /** Days-ago badges on phrase rows ([data-rt-unit]) and recency on topics and scenarios ([data-rt-cat]). */

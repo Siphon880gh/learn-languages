@@ -6,7 +6,7 @@
   var SG = window.SystemGuides, R = window.Romanize, G = window.ChatGPT;
   if (!SG || !R || !G) return;
 
-  var STORE_KEY = 'learn-chinese-windows-v1';
+  var STORE_KEY = 'learn-languages-windows-v1';
   var TABS = [['overview', 'Overview'], ['symbols', 'Symbols'], ['tones', 'Tones'], ['tips', 'Tips'], ['compare', 'Compare'], ['practice', 'Practice']];
   var LANG = { cmn: { short: '\u666e', name: 'Mandarin', html: 'zh-CN' }, yue: { short: '\u7ca4', name: 'Cantonese', html: 'zh-HK' } };
   var ICON = {

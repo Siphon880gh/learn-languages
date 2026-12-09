@@ -1,4 +1,4 @@
-/* Learn Chinese — draws every view from data/phrases.json. ES5, no build, no framework. */
+/* Learn Languages — draws every view from data/phrases.json. ES5, no build, no framework. */
 (function () {
   'use strict';
   var R = window.Romanize;
@@ -8,7 +8,7 @@
 
   var VIEW = main.getAttribute('data-view') || 'home';
   var ID = main.getAttribute('data-id') || '';
-  var PREFS_KEY = 'learn-chinese-prefs-v1';
+  var PREFS_KEY = 'learn-languages-prefs-v1';
   var MAX_SYSTEMS = 4;
 
   var LANGS = [
@@ -623,7 +623,7 @@
         '<div class="tiles">' + DATA.scenarios.map(function (s) { return '<a class="tile tile-' + esc(s.id) + '" href="' + href('quiz', s.id) + '"><span class="tile-icon">' + (ICONS[s.id] || '') + '</span><span class="tile-title">' + esc(s.title) + '</span><span class="tile-foot">8 questions</span></a>'; }).join('') + '</div>';
       return;
     }
-    document.title = 'Quick check: ' + sc.title + ' · Learn Chinese';
+    document.title = 'Quick check: ' + sc.title + ' · Learn Languages';
     var practiced = {};
     if (window.LCRetention) Object.keys(window.LCRetention.get().completions).forEach(function (k) { if (k.indexOf('phrase:') === 0) practiced[k.slice(7)] = true; });
     var pool = scenarioPool(sc);
@@ -646,7 +646,7 @@
   }
 
   function renderReview() {
-    document.title = 'Review · Learn Chinese';
+    document.title = 'Review · Learn Languages';
     var due = window.LCRetention ? window.LCRetention.dueList() : [];
     var all = [];
     DATA.scenarios.forEach(function (s) { all = all.concat(scenarioPool(s)); });
@@ -680,7 +680,7 @@
     if (started && contId && PH[contId]) { last = PH[contId]; startId = contId; }
     var sample = PH['family.long-time'] ? PH['family.long-time'].p : PH[ORDER[0]].p;
     var total = ORDER.length;
-    document.title = 'Learn Chinese: Cantonese and Mandarin side by side';
+    document.title = 'Learn Languages: Cantonese and Mandarin, alone or side by side';
     main.innerHTML =
       '<section class="hero"><div class="hero-copy"><p class="eyebrow">Cantonese 粵 · Mandarin 普 · side by side</p>' +
       '<h1>Say it both ways.</h1>' +
@@ -715,7 +715,7 @@
 
   /* Right-hand contents: phrase collections and the conversation under each one.
      Collapsed state stays in this browser. Unset means open on a wide window. */
-  var TOC_KEY = 'learn-chinese-toc-v1';
+  var TOC_KEY = 'learn-languages-toc-v1';
   function tocCollapsed() {
     try {
       var v = localStorage.getItem(TOC_KEY);
@@ -814,7 +814,7 @@
     var sc = null;
     DATA.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
     if (!sc) return renderMissing();
-    document.title = sc.title + ' · Learn Chinese';
+    document.title = sc.title + ' · Learn Languages';
     main.innerHTML = crumbs([['Scenarios', href('home')], [sc.title, '']]) +
       '<header class="page-head"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span><div><p class="eyebrow" lang="zh-HK">' + esc(sc.zh) + '</p><h1>' + esc(sc.title) + '</h1><p class="lede">' + esc(sc.blurb) + '</p></div></header>' +
       noticeBox(sc) +
@@ -840,7 +840,7 @@
     var p = e.p, sc = e.sc, t = e.topic, n = t.phrases.length;
     prefs.last = id;
     savePrefs();
-    document.title = p.en + ' · ' + sc.title + ' · Learn Chinese';
+    document.title = p.en + ' · ' + sc.title + ' · Learn Languages';
     var pos = ORDER.indexOf(id);
     var prev = pos > 0 ? ORDER[pos - 1] : null, next = pos < ORDER.length - 1 ? ORDER[pos + 1] : null;
     var answers = REPLIED_BY[id] || [];
@@ -968,11 +968,11 @@
       '<h2>Audio</h2><p>Audio uses your device’s built-in speech voices (for example Sin-Ji for Cantonese and Ting-Ting or Mei-Jia for Mandarin on Apple devices). Quality varies by device.</p>' +
       '<h2>Hospital phrases</h2><p>The nursing pack is for rapport and low-risk, basic care. Use a qualified medical interpreter for consent, diagnosis, medication changes, discharge teaching and anything where a misunderstanding could cause harm.</p>' +
       '<h2>Privacy</h2><p>Settings, progress and saved ChatGPT chat links stay in this browser (localStorage and IndexedDB). The server stores nothing and accepts no uploads.</p>' +
-      '<p class="muted">Made by Weng (Weng Fei Fung) · <a href="https://github.com/Siphon880gh/learn-chinese" target="_blank" rel="noopener">Source on GitHub</a></p></div>';
+      '<p class="muted">Made by Weng (Weng Fei Fung) · <a href="https://github.com/Siphon880gh/learn-languages" target="_blank" rel="noopener">Source on GitHub</a></p></div>';
   }
 
   function renderDiary() {
-    document.title = 'Diary · Learn Chinese';
+    document.title = 'Diary · Learn Languages';
     main.innerHTML = crumbs([['Scenarios', href('home')], ['Diary', '']]) +
       '<header class="page-head plain"><div><h1>Practice diary</h1><p class="lede">Every phrase you marked practiced, newest first, with your badges. Kept in this browser.</p></div></header>' +
       '<ul id="rt-diary-topics" class="rt-topics" aria-label="Topics you have practiced" hidden></ul>' +
@@ -1007,7 +1007,7 @@
         '<button type="button" class="btn small" data-say="' + lang + '" data-text="' + esc(sample[0]) + '">' + ICONS.play + 'Listen</button>' : '') + '</li>';
   }
   function renderTones() {
-    document.title = 'Tones · Learn Chinese';
+    document.title = 'Tones · Learn Languages';
     main.innerHTML = crumbs([['Scenarios', href('home')], ['Tones', '']]) +
       '<header class="page-head plain"><div><h1>Tones, side by side</h1><p class="lede">Mandarin has four tones and a light neutral tone; Cantonese has six, plus short checked syllables. The lines show pitch on a five-level scale (5 is highest). Colors match the characters on every phrase page, and the tone number or mark is always written too.</p></div></header>' +
       LANGS.map(function (L) {

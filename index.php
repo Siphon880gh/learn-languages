@@ -1,6 +1,6 @@
 <?php
 /**
- * Learn Chinese — Cantonese and Mandarin side by side.
+ * Learn Languages — Cantonese and Mandarin (and more), alone or side by side.
  * One entry file, no router, no Composer. PHP 7.4 and 8.x.
  * From this folder: php -S localhost:8080   then open http://localhost:8080
  * The page shell is rendered here; assets/app.js draws each view from data/phrases.json in the browser.
@@ -43,7 +43,7 @@ function lc_load_phrases()
 /** Title for the <title> tag and the noscript fallback. */
 function lc_page_title($view, $id, array $data)
 {
-    $base = 'Learn Chinese: Cantonese and Mandarin side by side';
+    $base = 'Learn Languages: Cantonese and Mandarin, alone or side by side';
     foreach ($data['scenarios'] as $sc) {
         if ($view === 'scenario' && $sc['id'] === $id) {
             return $sc['title'] . ' · ' . $base;
@@ -52,7 +52,7 @@ function lc_page_title($view, $id, array $data)
             foreach ($sc['topics'] as $t) {
                 foreach ($t['phrases'] as $p) {
                     if ($p['id'] === $id) {
-                        return $p['en'] . ' · ' . $sc['title'] . ' · Learn Chinese';
+                        return $p['en'] . ' · ' . $sc['title'] . ' · Learn Languages';
                     }
                 }
             }
@@ -119,16 +119,16 @@ header('Referrer-Policy: same-origin');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?php echo h($title); ?></title>
-<meta name="description" content="Learn Cantonese and Mandarin side by side for family gatherings, travel, hospital care and customer service, with Jyutping, Yale, Pinyin, Zhuyin, Wade-Giles and more.">
+<meta name="description" content="Learn Languages: study Cantonese and Mandarin alone or side by side for family gatherings, travel, hospital care and customer service, with Jyutping, Yale, Pinyin, Zhuyin, Wade-Giles and more.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b03a2e'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='PingFang SC,sans-serif'%3E%E4%B8%AD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b03a2e'/%3E%3Cpath d='M15 46 12 54l9-4a21 21 0 1 0-6-4z' fill='none' stroke='white' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M24 28h16M24 36h10' stroke='white' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="<?php echo h(asset('assets/app.css')); ?>">
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="index.php" aria-label="Learn Chinese home"><span class="brand-mark" aria-hidden="true">中</span><span class="brand-text">Learn Chinese<small>粵 · 普</small></span></a>
+    <a class="brand" href="index.php" aria-label="Learn Languages home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17.5 3.8 21l3.6-1.5A9 9 0 1 0 5 17.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></span><span class="brand-text">Learn Languages<small data-brand-langs>粵 · 普</small></span></a>
     <nav class="nav" aria-label="Main">
       <div class="nav-drop">
         <a href="index.php"<?php echo $view === 'home' ? ' aria-current="page"' : ''; ?>>Scenarios</a>
@@ -148,7 +148,7 @@ header('Referrer-Policy: same-origin');
 <main id="app" class="app" tabindex="-1" data-view="<?php echo h($view); ?>" data-id="<?php echo h($id); ?>"
   data-phrases="<?php echo h(asset('data/phrases.json')); ?>" data-chars="<?php echo h(asset('data/chars.json')); ?>">
   <noscript>
-    <h1>Learn Chinese</h1>
+    <h1>Learn Languages</h1>
     <p>This app needs JavaScript to draw the phrases, romanizations and audio. It has <?php echo (int) $count; ?> phrases across family, travel, hospital and customer service.</p>
   </noscript>
   <p class="loading" data-loading>Loading phrases…</p>
@@ -157,6 +157,7 @@ header('Referrer-Policy: same-origin');
   <p>By Weng (Weng Fei Fung). Progress, settings and saved ChatGPT chats stay in this browser. Dictionary data: CC-CEDICT (CC BY-SA 4.0), to-jyutping, pinyin-pro. <a href="index.php?view=credits">Credits and licenses</a>.</p>
 </footer>
 <div id="sheet-root"></div>
+<script src="<?php echo h(asset('assets/storage-migrate.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/romanize.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/chatgpt.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/quiz.js')); ?>"></script>
@@ -164,7 +165,7 @@ header('Referrer-Policy: same-origin');
 <script src="<?php echo h(asset('assets/systems.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/systems-ui.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/retention-core.js')); ?>"></script>
-<script src="<?php echo h(asset('assets/learn-chinese-retention.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/learn-languages-retention.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/app.js')); ?>"></script>
 </body>
 </html>

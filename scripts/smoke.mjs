@@ -47,7 +47,7 @@ async function run() {
     const ctx = await browser.newContext(Object.assign({ viewport: { width: 1280, height: 860 } }, opts || {}));
     // The welcome popover shows once a day; most checks turn it off so it cannot block clicks.
     if (!keepPopover) await ctx.addInitScript(() => {
-      if (!localStorage.getItem('learn-chinese-retention-v1')) localStorage.setItem('learn-chinese-retention-v1', JSON.stringify({ version: 1, retention: { popover: { onLoad: false, lastShownOn: null } } }));
+      if (!localStorage.getItem('learn-languages-retention-v1')) localStorage.setItem('learn-languages-retention-v1', JSON.stringify({ version: 1, retention: { popover: { onLoad: false, lastShownOn: null } } }));
     });
     ctx.on('page', async (p) => { if (await p.opener()) { await p.waitForLoadState().catch(() => {}); p.close().catch(() => {}); } });
     await ctx.route('https://chatgpt.com/**', (r) => r.fulfill({ status: 200, body: 'stub' }));
@@ -59,6 +59,30 @@ async function run() {
   async function ready(page) { await page.waitForSelector('#app[data-ready="1"]', { timeout: 10000 }); }
 
   const { ctx, page } = await newPage();
+
+  // Rebrand: a learner from the Learn Chinese days keeps settings, progress and saved chats.
+  {
+    const mctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+    await mctx.route('https://chatgpt.com/**', (r) => r.fulfill({ status: 200, body: 'stub' }));
+    const mp = await mctx.newPage();
+    mp.on('pageerror', (e) => errors.push(String(e)));
+    await mp.goto(base + 'lib/guard.php').catch(() => {});
+    await mp.evaluate(() => new Promise((res) => {
+      localStorage.clear();
+      localStorage.setItem('learn-chinese-prefs-v1', JSON.stringify({ script: { yue: 'trad', cmn: 'trad' } }));
+      localStorage.setItem('learn-chinese-retention-v1', JSON.stringify({ version: 1, retention: { popover: { onLoad: false, lastShownOn: null } } }));
+      const req = indexedDB.open('learn-chinese', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('threads', { keyPath: 'key' });
+      req.onsuccess = () => { const t = req.result.transaction('threads', 'readwrite'); t.objectStore('threads').put({ key: 'phrase:family.speak-slowly:yue', url: 'https://chatgpt.com/c/old-thread', label: '', updatedAt: 1 }); t.oncomplete = () => { req.result.close(); res(); }; };
+    }));
+    await mp.goto(base + 'index.php?view=phrase&id=family.speak-slowly'); await mp.waitForSelector('#app[data-ready="1"]');
+    check(await mp.evaluate(() => !!localStorage.getItem('learn-languages-prefs-v1') && !!localStorage.getItem('learn-languages-retention-v1')), 'rebrand: old learn-chinese settings and progress are copied to learn-languages keys');
+    check(await mp.locator('[data-script="cmn:trad"]').getAttribute('aria-pressed') === 'true', 'rebrand: the migrated script choice is applied');
+    await mp.waitForFunction(() => { const a = document.querySelector('.lang-yue .chat-main'); return a && a.getAttribute('href') === 'https://chatgpt.com/c/old-thread'; }, null, { timeout: 5000 }).catch(() => {});
+    check(await mp.locator('.lang-yue .chat-main').getAttribute('href') === 'https://chatgpt.com/c/old-thread', 'rebrand: a ChatGPT chat saved under the old name still reopens');
+    check(/Learn Languages/.test(await mp.title()) && (await mp.locator('.brand-text').textContent()).indexOf('Learn Languages') === 0, 'rebrand: title and header say Learn Languages');
+    await mctx.close();
+  }
 
   // Home
   await page.goto(base); await ready(page);
@@ -217,15 +241,15 @@ async function run() {
     await pg.waitForSelector('[data-quiz-result]');
     check(answered === 8, 'quick check runs 8 questions to a result');
     check(await pg.locator('#rt-quiz-complete [data-rt-mark-complete], #rt-quiz-complete[data-rt-state]').count() >= 1, 'quick check page shows its Complete card');
-    const rv = await pg.evaluate(() => { const d = JSON.parse(localStorage.getItem('learn-chinese-retention-v1')); return Object.keys(d.retention.review || {}).length; });
+    const rv = await pg.evaluate(() => { const d = JSON.parse(localStorage.getItem('learn-languages-retention-v1')); return Object.keys(d.retention.review || {}).length; });
     const res = await pg.locator('[data-quiz-result]').getAttribute('data-quiz-result');
     check(rv > 0 || res === 'pass', 'missed questions are scheduled for review');
     // make one question due today and review it
     await pg.evaluate(() => {
-      const d = JSON.parse(localStorage.getItem('learn-chinese-retention-v1'));
+      const d = JSON.parse(localStorage.getItem('learn-languages-retention-v1'));
       const now = new Date(); const day = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
       d.retention.review = { 'tone:family.speak-slowly:yue:4': { unitId: 'phrase:family.speak-slowly', title: 'x', href: null, dueOn: day, step: 0, wrongAt: now.toISOString() } };
-      localStorage.setItem('learn-chinese-retention-v1', JSON.stringify(d));
+      localStorage.setItem('learn-languages-retention-v1', JSON.stringify(d));
     });
     await pg.goto(base + 'index.php?view=review'); await ready(pg);
     await pg.waitForSelector('.q-opt');
@@ -233,7 +257,7 @@ async function run() {
     await pg.locator('.q-opt[data-answer="2"]').click();
     await pg.click('.q-next');
     await pg.waitForSelector('.q-result');
-    const step = await pg.evaluate(() => JSON.parse(localStorage.getItem('learn-chinese-retention-v1')).retention.review['tone:family.speak-slowly:yue:4']);
+    const step = await pg.evaluate(() => JSON.parse(localStorage.getItem('learn-languages-retention-v1')).retention.review['tone:family.speak-slowly:yue:4']);
     check(step && step.step === 1, 'a right answer moves the review to the next gap (3 days)');
     await m4.ctx.close();
   }
@@ -263,8 +287,8 @@ async function run() {
     await pg.click('#rt-complete [data-rt-mark-complete]');
     await pg.waitForSelector('#rt-complete[data-rt-state="done"]');
     check(true, 'Mark practiced completes the phrase');
-    await pg.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-chinese')).units.done >= 1; } catch (e) { return false; } }, null, { timeout: 5000 }).catch(() => {});
-    const hub = await pg.evaluate(() => JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-chinese') || 'null'));
+    await pg.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-languages')).units.done >= 1; } catch (e) { return false; } }, null, { timeout: 5000 }).catch(() => {});
+    const hub = await pg.evaluate(() => JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-languages') || 'null'));
     check(hub && hub.units && hub.units.total === 211 && hub.units.done >= 1, 'dashboard snapshot counts every phrase (' + (hub && hub.units ? hub.units.done + '/' + hub.units.total : 'none') + ')');
     await pg.reload(); await ready(pg);
     await pg.waitForSelector('#rt-complete[data-rt-state="done"]');
@@ -339,7 +363,7 @@ async function run() {
     check(await g.locator('.sg-tile').count() === 1 && await g.locator('#sg-taskbar').isVisible(), 'minimize puts the guide in the taskbar');
     check(await g.evaluate(() => document.getElementById('app').inert !== true), 'the page is usable again after minimizing');
     check(await g.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-system') === 'cmn:pinyin'), 'focus returns to the link that opened the guide');
-    check(await g.evaluate(() => JSON.parse(localStorage.getItem('learn-chinese-windows-v1')).items.length === 1), 'minimized guide is remembered in localStorage');
+    check(await g.evaluate(() => JSON.parse(localStorage.getItem('learn-languages-windows-v1')).items.length === 1), 'minimized guide is remembered in localStorage');
 
     // taskbar and corner buttons do not overlap (desktop)
     await g.waitForTimeout(700);
@@ -400,7 +424,7 @@ async function run() {
       await g.keyboard.press('Escape');
     }
     check(true, 'all 13 guides render all 6 sections');
-    check(await g.evaluate(() => JSON.parse(localStorage.getItem('learn-chinese-windows-v1')).items.length === 0), 'closing leaves nothing in the taskbar state');
+    check(await g.evaluate(() => JSON.parse(localStorage.getItem('learn-languages-windows-v1')).items.length === 0), 'closing leaves nothing in the taskbar state');
 
     if (shots) {
       await g.goto(base + 'index.php?view=phrase&id=family.speak-slowly'); await ready(g);

@@ -1,4 +1,4 @@
-/* Learn Chinese — warm paper, vermilion accent, teal for Cantonese, indigo for Mandarin. Light and dark. */
+/* Learn Languages — warm paper, vermilion accent, teal for Cantonese, indigo for Mandarin. Light and dark. */
 :root {
   --bg: #f6f2ea; --surface: #fffdf8; --surface-2: #f1ebe0; --ink: #1d1914; --muted: #6a6157; --line: #e3dbcd;
   --accent: #a8352a; --accent-ink: #fff; --accent-soft: #f5e1dc;
@@ -48,6 +48,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .top-in { max-width: 1160px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-height: 44px; }
 .brand-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 600 20px var(--zh-cn); }
+.brand-mark svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .brand-text { font: 600 17px/1.1 var(--display); display: flex; flex-direction: column; }
 .brand-text small { font: 12px var(--zh-hk); color: var(--muted); letter-spacing: .1em; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }

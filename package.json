@@ -1,8 +1,8 @@
 {
-  "name": "learn-chinese",
+  "name": "learn-languages",
   "private": true,
   "version": "1.0.0",
-  "description": "Cantonese and Mandarin side by side for family, travel, hospital, and customer service.",
+  "description": "Cantonese, Mandarin and Spanish for family, travel, hospital, and customer service: study one language or several side by side.",
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
     "test": "TZ=America/Los_Angeles node --test tests/*.test.js",

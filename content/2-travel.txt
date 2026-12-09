@@ -211,7 +211,9 @@ yue: 唔該，埋單。 | m4 goi1 maai4 daan1
 cmn: 服务员，买单。 / 服務員，買單。 | fu2 wu4 yuan2 mai3 dan1
 es: La cuenta, por favor.
 note_es: Short and clear. Catch the waiter's eye and sign a scribble in the air.
-note: In Hong Kong you can also make a "writing" gesture in the air. Tipping isn't expected in most places.
+note: Tipping isn't expected in most places.
+note_yue: 埋單 = settle the bill. In Hong Kong you can also make a "writing" gesture in the air.
+note_cmn: 买单 = pay the bill; 服务员 gets the waiter's attention.
 
 > phrase: pay-card
 replies: hear-cash-only, hear-cash-or-card
@@ -413,7 +415,9 @@ yue: 我要個膠袋，唔該。 | ngo5 jiu3 go3 gaau1 doi2 m4 goi1
 cmn: 我要一个袋子，谢谢。 / 我要一個袋子，謝謝。 | wo3 yao4 yi2 ge4 dai4 zi5 xie4 xie5
 es: ¿Me da una bolsa, por favor?
 note_es: Bolsa = bag. Many shops charge for one.
-note: Plastic bags usually cost a small fee in Hong Kong and mainland shops.
+note: Plastic bags usually cost a small fee.
+note_yue: In Hong Kong ask for 膠袋 (gaau1 doi2).
+note_cmn: In mainland shops ask for 袋子 or 塑料袋.
 
 > phrase: receipt
 en: Can I have a receipt?
@@ -516,7 +520,9 @@ yue: 唔該幫我報警！ | m4 goi1 bong1 ngo5 bou3 ging2
 cmn: 请帮我报警！ / 請幫我報警！ | qing3 bang1 wo3 bao4 jing3
 es: ¡Llame a la policía, por favor!
 note_es: Llame (usted). The emergency number is 911 in Mexico and the US, 112 in Spain.
-note: Emergency numbers: 999 in Hong Kong, 110 police / 120 ambulance in mainland China, 110 / 119 in Taiwan.
+note: Shout it loudly, then call the local emergency number.
+note_yue: Emergency number in Hong Kong and Macau: 999.
+note_cmn: Mainland China: 110 police, 120 ambulance. Taiwan: 110 police, 119 ambulance.
 
 > phrase: lost-passport
 replies: hear-what-happened
@@ -663,12 +669,12 @@ note_cmn: 那边 means "over there".
 > phrase: hear-passport-please
 who: them
 en: May I see your passport, please?
-yue: 唔該俾你護照我睇吓。 | m4 goi1 bei2 nei5 wu6 ziu3 ngo5 tai2 haa5
+yue: 唔該畀你護照我睇吓。 | m4 goi1 bei2 nei5 wu6 ziu3 ngo5 tai2 haa5
 cmn: 请出示您的护照。 / 請出示您的護照。 | qing3 chu1 shi4 nin2 de5 hu4 zhao4
 es: ¿Me permite su pasaporte, por favor?
 note_es: Heard at hotel check-in and border counters. ¿Me permite…? is a polite "may I have…?"
 note: Heard at hotel check-in and border counters.
-note_yue: 俾…我睇吓 is "let me take a look at …".
+note_yue: 畀…我睇吓 is "let me take a look at …".
 note_cmn: This is formal and official-sounding.
 
 > phrase: hear-password-on-card

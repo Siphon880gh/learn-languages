@@ -271,7 +271,10 @@ yue: 深呼吸。 | sam1 fu1 kap1
 cmn: 深呼吸。 | shen1 hu1 xi1
 es: Respire hondo.
 note_es: Respire (usted) hondo = breathe deeply. Then: Suelte el aire (breathe out).
-note: Same characters, very different sounds. Good pair to compare side by side.
+note: Breathe in with them to show what you mean.
+note_yue: sam1 fu1 kap1: the last syllable is short and clipped.
+note_cmn: shēn hūxī: all three syllables are first tone, high and level.
+note_both: Same characters, very different sounds. Good pair to compare side by side.
 
 > phrase: open-mouth
 en: Please open your mouth.

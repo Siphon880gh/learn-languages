@@ -42,7 +42,8 @@ yue: 陳先生，今日有乜嘢可以幫到你？ | can4 sin1 saang1 gam1 jat6 
 cmn: 陈先生，今天有什么可以帮您？ / 陳先生，今天有什麼可以幫您？ | chen2 xian1 sheng5 jin1 tian1 you3 shen2 me5 ke3 yi3 bang1 nin2
 es: Señor Chan, ¿en qué le puedo ayudar hoy?
 note_es: Señor or señora + family name. Many Latin Americans have two family names; use the first: señora García (from García López).
-note: The same family name is spelled differently in Hong Kong and in the mainland.
+note: Use the family name with Mr or Ms once you know it.
+note_both: The same family name is spelled differently in Hong Kong (Chan) and in the mainland (Chén).
 note_yue: 陳 is Chan in Hong Kong spelling. Ms: 小姐 (siu2 ze2).
 note_cmn: 陈 is Chén in pinyin. Ms: 小姐 (xiǎojiě) or 女士 (nǚshì).
 
@@ -103,7 +104,7 @@ cmn: 请您提供一下订单号。 / 請您提供一下訂單號。 | qing3 nin
 es: ¿Me podría dar su número de pedido?
 note_es: Número de pedido = order number. Número de orden in some countries.
 note_yue: 訂單號碼 is "order number".
-note_cmn: 订单号 ("order number") is said without 码.
+note_cmn: 订单号 ("order number") is the usual short form; 订单号码 is also fine.
 
 > phrase: phone-number
 en: What's your phone number?
@@ -207,7 +208,9 @@ yue: 唔好意思，為你帶嚟不便。 | m4 hou2 ji3 si1 wai6 nei5 daai3 lei4
 cmn: 给您带来不便，非常抱歉。 / 給您帶來不便，非常抱歉。 | gei3 nin2 dai4 lai2 bu2 bian4 fei1 chang2 bao4 qian4
 es: Disculpe las molestias.
 note_es: Molestias = inconvenience. Lamentamos las molestias is more formal.
-note: The standard service apology in both languages.
+note: The standard service apology.
+note_yue: 不便 = inconvenience; 唔好意思 softens it.
+note_cmn: 给您带来不便 = bringing you inconvenience; 非常抱歉 = very sorry.
 
 > phrase: let-me-check
 en: Let me check that for you.

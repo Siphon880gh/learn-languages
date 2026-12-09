@@ -22,8 +22,9 @@ yue: 唔好意思，可唔可以再講多次？ | m4 hou2 ji3 si1 ho2 m4 ho2 ji5
 cmn: 不好意思，可以再说一遍吗？ / 不好意思，可以再說一遍嗎？ | bu4 hao3 yi4 si5 ke3 yi3 zai4 shuo1 yi2 bian4 ma5
 es: Perdón, ¿me lo puede repetir?
 note_es: Me lo puede repetir = can you repeat it for me. With a cousin: ¿me lo repites?
-note_yue: 講多次 is literally "say one more time"; the word order is the reverse of English.
+note_yue: 講多次 is literally "say more time": 多 ("more") comes after the verb.
 note_cmn: 再说一遍 is literally "again say one time". 遍 counts a full pass, from start to finish.
+note_both: Cantonese puts 多 after the verb (講多次); Mandarin puts 再 before it (再说一遍).
 
 > phrase: what-mean
 en: What does that mean?
@@ -289,7 +290,10 @@ yue: 生日快樂！ | saang1 jat6 faai3 lok6
 cmn: 生日快乐！ / 生日快樂！ | sheng1 ri4 kuai4 le4
 es: ¡Feliz cumpleaños!
 note_es: Then the family sings Las mañanitas in Mexico, or Cumpleaños feliz elsewhere.
-note: Same characters in both languages, very different sounds. Compare them side by side.
+note: Say it with a smile; then everyone sings.
+note_yue: saang1 jat6 faai3 lok6: four syllables, each with its own tone.
+note_cmn: shēngrì kuàilè: 日 is a retroflex rì, and 乐 here is lè (joy), not yuè (music).
+note_both: Same characters in both languages, very different sounds. Compare them side by side.
 
 > phrase: long-life
 en: Wishing you a long, long life! (for an elder's birthday)

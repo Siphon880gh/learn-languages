@@ -152,7 +152,7 @@ test('every content note shown alone is language-neutral, and each studied langu
     for (const t of sc.topics) {
       assert.ok(!/Cantonese|Mandarin|[\u4e00-\u9fff]/.test(t.blurb || ''), sc.id + '/' + t.id + ' blurb');
       for (const p of t.phrases) {
-        assert.ok(!/Cantonese|Mandarin|[\u4e00-\u9fff]/.test(p.note || ''), sc.id + '/' + p.id + ' shared note: ' + p.note);
+        assert.ok(!/Cantonese|Mandarin|[\u4e00-\u9fff]|both languages|side by side|Hong Kong|mainland|Taiwan|Macau/i.test(p.note || ''), sc.id + '/' + p.id + ' shared note: ' + p.note);
         for (const lang of ['yue', 'cmn']) assert.ok(C.notesFor(p, [lang]).length > 0, sc.id + '/' + p.id + ' has no note for ' + lang);
       }
     }

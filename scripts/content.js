@@ -106,7 +106,7 @@ function parse(source, fileName) {
 
 var NOTE_LANGS = ['yue', 'cmn', 'es'];
 var NAMES = { yue: 'Cantonese', cmn: 'Mandarin', es: 'Spanish' };
-var NEUTRAL_BAD = /Cantonese|Mandarin|[\u3400-\u9fff]/;
+var NEUTRAL_BAD = /Cantonese|Mandarin|[\u3400-\u9fff]|\bboth languages\b|side by side|Hong Kong|mainland|Taiwan|Macau/i;
 
 /** The notes a learner studying `study` sees: the shared note, one per studied language, and the comparison when both
  * Chinese languages are studied. Returns [{ lang: null | id | 'both', text }]. */

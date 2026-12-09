@@ -160,7 +160,7 @@ test('every content note shown alone is language-neutral, and each studied langu
 });
 
 // Scenarios whose Spanish is written (L3 adds one at a time; all four when done).
-const ES_DONE = ['family', 'travel'];
+const ES_DONE = ['family', 'travel', 'hospital'];
 test('Spanish: every phrase and conversation line in a finished scenario has es, and the engine reads every word', () => {
   const S = require('../assets/spanish.js');
   for (const sc of scenarios) {

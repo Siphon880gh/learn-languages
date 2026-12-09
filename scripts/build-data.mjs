@@ -90,6 +90,7 @@ for (const sc of scenarios.sort((x, y) => x.order - y.order)) {
         yue: scripts('yue', p.yue, where), cmn: scripts('cmn', p.cmn, where) };
       withSplit(po, p, 'note');
       if (p.es) po.es = { text: p.es.text };
+      if (p.en_es) po.en_es = p.en_es;
       crossCheck(where, 'yue', po.yue); crossCheck(where, 'cmn', po.cmn);
       for (const L of [po.yue, po.cmn]) L.tokens.forEach((k) => { if (k.t) { charSet.add(k.t); charSet.add(k.s); } });
       to.phrases.push(po); phraseCount++;
@@ -106,6 +107,8 @@ for (const sc of scenarios.sort((x, y) => x.order - y.order)) {
         const where = sc.id + '/' + d.id + '#' + (k + 1);
         const lo = { who: l.who, en: src.en, yue: scripts('yue', src.yue, where), cmn: scripts('cmn', src.cmn, where) };
         if (l.ref) lo.ref = sc.id + '.' + l.ref;
+        if (src.es) lo.es = { text: src.es.text };
+        if (src.en_es) lo.en_es = src.en_es;
         crossCheck(where, 'yue', lo.yue); crossCheck(where, 'cmn', lo.cmn);
         for (const L of [lo.yue, lo.cmn]) L.tokens.forEach((x) => { if (x.t) { charSet.add(x.t); charSet.add(x.s); } });
         dd.lines.push(lo);

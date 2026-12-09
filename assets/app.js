@@ -3,23 +3,23 @@
   'use strict';
   var R = window.Romanize;
   var G = window.ChatGPT;
+  var Lg = window.Languages;
   var main = document.getElementById('app');
-  if (!main || !R || !G) return;
+  if (!main || !R || !G || !Lg) return;
 
   var VIEW = main.getAttribute('data-view') || 'home';
   var ID = main.getAttribute('data-id') || '';
   var PREFS_KEY = 'learn-languages-prefs-v1';
   var MAX_SYSTEMS = 4;
 
-  var LANGS = [
-    { id: 'yue', name: 'Cantonese', zh: '粵語', short: '粵', voices: ['zh-hk', 'yue'], ttsLang: 'zh-HK', htmlLang: { trad: 'zh-HK', simp: 'zh-Hans-HK' } },
-    { id: 'cmn', name: 'Mandarin', zh: '普通话', short: '普', voices: ['zh-cn', 'cmn', 'zh-tw'], ttsLang: 'zh-CN', htmlLang: { trad: 'zh-TW', simp: 'zh-CN' } }
-  ];
-  var LANG = { yue: LANGS[0], cmn: LANGS[1] };
+  /* Every language the app knows (assets/languages.js); views draw STUDY, the ones the learner chose. */
+  var LANGS = Lg.LANGS;
+  var LANG = {};
+  LANGS.forEach(function (l) { LANG[l.id] = l; });
 
   /* ---------- preferences (this browser only) ---------- */
   function defaultPrefs() {
-    return { systems: { yue: R.defaults('yue'), cmn: R.defaults('cmn') }, script: { yue: 'trad', cmn: 'simp' }, toneColors: true, param: G.DEFAULT_PARAM, last: '' };
+    return { systems: { yue: R.defaults('yue'), cmn: R.defaults('cmn') }, script: { yue: 'trad', cmn: 'simp' }, toneColors: true, param: G.DEFAULT_PARAM, last: '', study: Lg.DEFAULT_STUDY.slice(), studyChosen: false };
   }
   function loadPrefs() {
     var d = defaultPrefs();
@@ -36,6 +36,8 @@
         if (typeof raw.toneColors === 'boolean') d.toneColors = raw.toneColors;
         if (G.PARAMS.indexOf(raw.param) >= 0) d.param = raw.param;
         if (typeof raw.last === 'string') d.last = raw.last;
+        if (Lg.normalize(raw.study)) d.study = Lg.normalize(raw.study);
+        if (typeof raw.studyChosen === 'boolean') d.studyChosen = raw.studyChosen;
       }
     } catch (e) { /* private mode or bad JSON: use defaults */ }
     return d;
@@ -47,6 +49,20 @@
     return null;
   }
   var prefs = loadPrefs();
+  /* ?study=yue,cmn (or any mix) sets what the learner studies and is remembered, so a shared link opens the same mix. */
+  var urlStudy = (function () {
+    var m = /[?&]study=([^&#]*)/.exec(location.search);
+    try { return m ? Lg.fromParam(decodeURIComponent(m[1])) : null; } catch (e) { return null; }
+  })();
+  if (urlStudy) { prefs.study = urlStudy; prefs.studyChosen = true; savePrefs(); }
+  var STUDY = [];
+  function applyStudy() {
+    STUDY = prefs.study.map(function (id) { return LANG[id]; });
+    document.documentElement.setAttribute('data-study-n', String(STUDY.length));
+    document.documentElement.setAttribute('data-study-langs', prefs.study.join(' '));
+  }
+  applyStudy();
+  function studies(id) { return prefs.study.indexOf(id) >= 0; }
   document.documentElement.classList.toggle('no-tone-colors', !prefs.toneColors);
 
   /* ---------- helpers ---------- */
@@ -106,6 +122,18 @@
     });
     ORDER.forEach(function (id) {
       PH[id].p.replies.forEach(function (r) { (REPLIED_BY[r] = REPLIED_BY[r] || []).push(id); });
+    });
+    localizeData();
+  }
+  /* English that names "Cantonese / Mandarin" shows only the studied languages; the authored text is kept in en0. */
+  function localizeData() {
+    if (!DATA) return;
+    function fix(o) { if (o.en0 === undefined) o.en0 = o.en; o.en = Lg.localizeEn(o.en0, prefs.study); }
+    DATA.scenarios.forEach(function (sc) {
+      sc.topics.forEach(function (t) {
+        t.phrases.forEach(fix);
+        (t.dialogues || []).forEach(function (d) { d.lines.forEach(fix); });
+      });
     });
   }
 
@@ -357,7 +385,7 @@
       gloss: c.gloss ? c.gloss.split(';').slice(0, 2).join(';') : '',
       phrase: phrase ? { text: scriptText(phrase[lang], lang), en: phrase.en } : null,
       otherLang: (function () {
-        var ol = lang === 'yue' ? 'cmn' : 'yue', ord = readingFor(ol, ch, phrase);
+        var ol = lang === 'yue' ? 'cmn' : 'yue', ord = studies(ol) ? readingFor(ol, ch, phrase) : null;
         return ord ? { name: LANG[ol].name, reading: conv(ol, ord.syl, prefs.systems[ol][0]) } : null;
       })()
     });
@@ -387,7 +415,7 @@
       '<div class="sheet-meta"><p class="sheet-forms">' + (c.s !== c.t ? 'Traditional ' + esc(c.t) + ' · Simplified ' + esc(c.s) : 'Same in Traditional and Simplified') + '</p>' +
       (c.gloss ? '<p class="gloss">' + esc(c.gloss.split(';').slice(0, 4).join(';')) + '</p>' : '') + '</div>' +
       '<button type="button" class="icon-btn" data-close aria-label="Close">' + ICONS.close + '</button></div>' +
-      '<div class="sheet-body">' + sheetLang(lang, ch, phrase, true) + sheetLang(ol, ch, phrase, false) + '</div></div>';
+      '<div class="sheet-body' + (studies(ol) ? '' : ' single') + '">' + sheetLang(lang, ch, phrase, true) + (studies(ol) ? sheetLang(ol, ch, phrase, false) : '') + '</div></div>';
     document.body.classList.add('sheet-open');
     hydrateChat(root);
     var closeBtn = q('.icon-btn', root);
@@ -517,33 +545,33 @@
     if (!e) return '';
     var p = e.p;
     return '<a class="row" data-unit="phrase:' + esc(id) + '" href="' + href('phrase', id) + '"><span class="row-en" data-rt-unit="phrase:' + esc(id) + '">' + esc(p.en) + whoTag(p) + '</span>' +
-      LANGS.map(function (L) {
+      STUDY.map(function (L) {
         var side = p[L.id];
         return '<span class="row-zh lang-' + L.id + '"><span class="row-chars" lang="' + htmlLang(L.id) + '">' + esc(scriptText(side, L.id)) + '</span><span class="row-rom">' + esc(romLine(L.id, side, prefs.systems[L.id][0])) + '</span></span>';
       }).join('') + '</a>';
   }
 
-  /* A topic's conversation: each line in both languages, linked to its phrase page. */
+  /* A topic's conversation: each line in every studied language, linked to its phrase page. */
   function dialogueCard(d, scTitle) {
-    var grammar = LANGS.map(function (L) {
+    var grammar = STUDY.map(function (L) {
       var prompt = G.dialogueGrammarPrompt({ lang: L.id, title: d.title, scenario: scTitle, lines: d.lines.map(function (l) { return { who: l.who, text: scriptText(l[L.id], L.id), en: l.en }; }) });
       return '<a class="btn small grammar-link" data-grammar="' + L.id + '" href="' + esc(G.grammarUrl(prompt)) + '" target="_blank" rel="noopener" aria-label="Explain the ' + L.name + ' grammar of this conversation in ChatGPT">' + ICONS.grammar + '<span class="lang-badge mini">' + L.short + '</span>Grammar</a>';
     }).join('');
-    var plays = LANGS.map(function (L) {
+    var plays = STUDY.map(function (L) {
       var text = d.lines.map(function (l) { return scriptText(l[L.id], L.id); }).join(' ');
       return '<button type="button" class="btn small" data-say="' + L.id + '" data-text="' + esc(text) + '">' + ICONS.play + '<span class="lang-badge mini">' + L.short + '</span>Play</button>';
     }).join('');
     return '<section class="dialogue" aria-labelledby="dl-' + esc(d.id) + '"><header class="dl-head"><div><p class="eyebrow">Conversation</p><h3 id="dl-' + esc(d.id) + '">' + esc(d.title) + '</h3>' + (d.blurb ? '<p class="muted">' + esc(d.blurb) + '</p>' : '') + '</div><div class="dl-play">' + plays + grammar + '</div></header>' +
       '<ol class="dl-lines">' + d.lines.map(function (l) {
         var inner = '<span class="dl-who ' + l.who + '">' + (l.who === 'you' ? 'You' : 'Them') + '</span><span class="dl-en">' + esc(l.en) + '</span>' +
-          LANGS.map(function (L) { return '<span class="dl-zh lang-' + L.id + '"><span lang="' + htmlLang(L.id) + '" class="dl-chars">' + esc(scriptText(l[L.id], L.id)) + '</span><span class="dl-rom">' + esc(romLine(L.id, l[L.id], prefs.systems[L.id][0])) + '</span></span>'; }).join('');
+          STUDY.map(function (L) { return '<span class="dl-zh lang-' + L.id + '"><span lang="' + htmlLang(L.id) + '" class="dl-chars">' + esc(scriptText(l[L.id], L.id)) + '</span><span class="dl-rom">' + esc(romLine(L.id, l[L.id], prefs.systems[L.id][0])) + '</span></span>'; }).join('');
         return '<li class="dl-line ' + l.who + '">' + (l.ref ? '<a href="' + href('phrase', l.ref) + '">' + inner + '</a>' : '<div>' + inner + '</div>') + '</li>';
       }).join('') + '</ol></section>';
   }
 
   /* ---------- quick checks and review ---------- */
   function quizEnv(pool) {
-    return { phrase: function (id) { return PH[id] ? PH[id].p : null; }, pool: pool, R: R, system: function (l) { return prefs.systems[l][0]; }, rnd: Math.random };
+    return { phrase: function (id) { return PH[id] ? PH[id].p : null; }, pool: pool, R: R, system: function (l) { return prefs.systems[l][0]; }, rnd: Math.random, langs: prefs.study.slice() };
   }
   function scenarioPool(sc) {
     var out = [];
@@ -652,9 +680,9 @@
     DATA.scenarios.forEach(function (s) { all = all.concat(scenarioPool(s)); });
     var qs = [];
     due.forEach(function (d) {
-      var pid = String(d.id).split(':')[1];
+      var parts = String(d.id).split(':'), pid = parts[1];
       var e = PH[pid];
-      if (!e) return;
+      if (!e || !studies(parts[2])) return;
       var qq = window.Quiz.fromId(d.id, quizEnv(scenarioPool(e.sc)));
       if (qq) qs.push(qq);
     });
@@ -682,14 +710,17 @@
     var total = ORDER.length;
     document.title = 'Learn Languages: Cantonese and Mandarin, alone or side by side';
     main.innerHTML =
-      '<section class="hero"><div class="hero-copy"><p class="eyebrow">Cantonese 粵 · Mandarin 普 · side by side</p>' +
-      '<h1>Say it both ways.</h1>' +
-      '<p class="lede">Everyday phrases for family gatherings, travel, the hospital ward and the service desk. Every phrase shows Cantonese and Mandarin together, with characters, the three most useful romanizations for each language, audio, and a ChatGPT coach that listens and scores you.</p>' +
+      (prefs.studyChosen ? '' : studyChooser()) +
+      '<section class="hero"><div class="hero-copy"><p class="eyebrow">' + STUDY.map(function (L) { return esc(L.name + ' ' + L.short); }).join(' · ') + (STUDY.length > 1 ? ' · side by side' : '') + '</p>' +
+      '<h1>' + (STUDY.length > 1 ? 'Say it ' + (STUDY.length === 2 ? 'both' : 'every') + ' way' + (STUDY.length === 2 ? 's' : '') + '.' : 'Say it in ' + esc(STUDY[0].name) + '.') + '</h1>' +
+      '<p class="lede">Everyday phrases for family gatherings, travel, the hospital ward and the service desk. ' +
+      (STUDY.length > 1 ? 'Every phrase shows ' + esc(Lg.label(prefs.study).replace(' + ', ' and ')) + ' together' : 'Every phrase is shown in ' + esc(STUDY[0].name)) +
+      ', with characters, the three most useful romanizations, audio, and a ChatGPT coach that listens and scores you, or explains the grammar.</p>' +
       '<div class="hero-actions"><a class="btn primary lg" href="' + href('phrase', startId) + '">' + (last ? 'Continue: ' + esc(last.p.en) : 'Start with family') + ICONS.arrowR + '</a>' +
       '<a class="btn lg" href="' + href('settings') + '">Romanization systems</a></div>' +
       '<p class="stats">' + total + ' phrases · 4 scenarios · ' + Object.keys(CHARS).length + ' characters with readings · one new phrase a day</p></div>' +
       '<a class="hero-card" href="' + href('phrase', sample.id) + '" aria-label="Example phrase: ' + esc(sample.en) + '"><p class="hc-en">' + esc(sample.en) + '</p>' +
-      LANGS.map(function (L) {
+      STUDY.map(function (L) {
         var side = sample[L.id];
         return '<div class="hc-lang lang-' + L.id + '"><span class="lang-badge">' + L.short + '</span><div class="hc-ruby" lang="' + htmlLang(L.id) + '">' + side.tokens.map(function (tk) {
           if (tk.p) return '';
@@ -707,8 +738,9 @@
           '<span class="tile-foot" data-rt-cat="' + esc(sc.title) + '">' + plural(sc.count, 'phrase', 'phrases') + ' · ' + plural(sc.topics.length, 'topic', 'topics') + (sc.notice ? ' · basic care only' : '') + '</span></a>';
       }).join('') + '</div></section>' +
       '<section class="how" aria-labelledby="how"><h2 id="how" class="section-title">How it works</h2><ol class="how-list">' +
-      '<li><strong>Read both languages at once.</strong> Cantonese is written in Traditional characters and Mandarin in Simplified by default; switch either with 繁 / 简.</li>' +
-      '<li><strong>Tap a character.</strong> Hear it, see its tone shape, and read it in every romanization system for both languages.</li>' +
+      (STUDY.length > 1 ? '<li><strong>Read ' + (STUDY.length === 2 ? 'both languages' : 'every language') + ' at once.</strong> Cantonese is written in Traditional characters and Mandarin in Simplified by default; switch either with 繁 / 简. Change what you study any time from <em>Studying</em> at the top.</li>'
+        : '<li><strong>Focus on ' + esc(STUDY[0].name) + '.</strong> Switch between Traditional 繁 and Simplified 简 on the card, or add another language from <em>Studying</em> at the top.</li>') +
+      '<li><strong>Tap a character.</strong> Hear it, see its tone shape, and read it in every romanization system' + (STUDY.length > 1 ? ' for each language' : '') + '.</li>' +
       '<li><strong>Practice out loud with ChatGPT.</strong> The button opens ChatGPT with the phrase ready; it says it, listens to you, and scores you. Paste the chat link back once and the button reopens that chat next time.</li>' +
       '</ol></section>';
   }
@@ -823,7 +855,7 @@
       '<div class="sc-body">' + tocHtml(sc) +
       '<div class="sc-main">' +
       '<nav class="topic-nav" aria-label="Topics">' + sc.topics.map(function (t) { return '<a class="chip" href="#t-' + esc(t.id) + '">' + esc(t.title) + ' <span class="n">' + t.phrases.length + '</span></a>'; }).join('') + '</nav>' +
-      '<div class="row-head" aria-hidden="true"><span>English</span><span><span class="lang-badge">粵</span>Cantonese</span><span><span class="lang-badge">普</span>Mandarin</span></div>' +
+      '<div class="row-head" aria-hidden="true"><span>English</span>' + STUDY.map(function (L) { return '<span class="lang-' + L.id + '"><span class="lang-badge">' + L.short + '</span>' + L.name + '</span>'; }).join('') + '</div>' +
       sc.topics.map(function (t) {
         return '<section class="topic" id="t-' + esc(t.id) + '"><h2 data-rt-cat="' + esc(sc.title + ' > ' + t.title) + '">' + esc(t.title) + '</h2>' + (t.blurb ? '<p class="muted">' + esc(t.blurb) + '</p>' : '') +
           '<div class="rows">' + t.phrases.map(function (p) { return miniRow(p.id); }).join('') + '</div>' +
@@ -848,7 +880,7 @@
       noticeBox(sc, true) +
       '<header class="ph-head"><p class="eyebrow">' + esc(t.title) + ' · ' + (e.i + 1) + ' of ' + n + '</p><h1>' + esc(p.en) + '</h1>' +
       '<p class="ph-who">' + (p.who === 'them' ? '<span class="who them">You’ll hear this</span>' : '<span class="who you">You say this</span>') + '</p></header>' +
-      '<div class="pair">' + langCard(p, 'yue', sc) + langCard(p, 'cmn', sc) + '</div>' +
+      '<div class="pair n' + STUDY.length + '">' + STUDY.map(function (L) { return langCard(p, L.id, sc); }).join('') + '</div>' +
       '<section class="note-card" aria-labelledby="h-note"><h2 id="h-note">How to use it</h2><p>' + esc(p.note) + '</p></section>' +
       '<section id="rt-complete" class="rt-slot" aria-label="Mark this phrase practiced"></section>' +
       (p.replies.length ? '<section class="replies" aria-labelledby="h-rep"><h2 id="h-rep">Replies you might hear</h2><div class="rows">' + p.replies.map(miniRow).join('') + '</div></section>' : '') +
@@ -1006,11 +1038,14 @@
       (sample ? '<p class="tc-ex"><span class="tc-ch tone-' + lang + '-' + tone + '" lang="' + LANG[lang].htmlLang[lang === 'yue' ? 'trad' : 'simp'] + '">' + esc(sample[0]) + '</span><span class="tc-rd">' + sys.map(function (x) { return esc(conv(lang, sample[1], x)); }).join(' · ') + '</span><span class="tc-gl">' + esc(sample[2]) + '</span></p>' +
         '<button type="button" class="btn small" data-say="' + lang + '" data-text="' + esc(sample[0]) + '">' + ICONS.play + 'Listen</button>' : '') + '</li>';
   }
+  function toneLangs() { return STUDY.filter(function (L) { return L.tones; }); }
   function renderTones() {
     document.title = 'Tones · Learn Languages';
     main.innerHTML = crumbs([['Scenarios', href('home')], ['Tones', '']]) +
-      '<header class="page-head plain"><div><h1>Tones, side by side</h1><p class="lede">Mandarin has four tones and a light neutral tone; Cantonese has six, plus short checked syllables. The lines show pitch on a five-level scale (5 is highest). Colors match the characters on every phrase page, and the tone number or mark is always written too.</p></div></header>' +
-      LANGS.map(function (L) {
+      '<header class="page-head plain"><div><h1>' + (toneLangs().length > 1 ? 'Tones, side by side' : 'Tones') + '</h1><p class="lede">' +
+      (toneLangs().length > 1 ? 'Mandarin has four tones and a light neutral tone; Cantonese has six, plus short checked syllables.' : studies('cmn') ? 'Mandarin has four tones and a light neutral tone.' : 'Cantonese has six tones, plus short checked syllables.') +
+      ' The lines show pitch on a five-level scale (5 is highest). Colors match the characters on every phrase page, and the tone number or mark is always written too.</p></div></header>' +
+      toneLangs().map(function (L) {
         var set = TONE_SETS[L.id];
         var tones = Object.keys(R.TONES[L.id]).map(Number).sort();
         return '<section class="tone-sec lang-' + L.id + '" aria-labelledby="tn-' + L.id + '"><h2 id="tn-' + L.id + '"><span class="lang-badge">' + L.short + '</span>' + L.name + ' tones</h2>' +
@@ -1106,6 +1141,93 @@
     var again = q('[data-script="' + parts[0] + ':' + parts[1] + '"]');
     if (again) again.focus();
   });
+
+  /* ---------- what to study: header switcher and first-visit chooser ---------- */
+  function studyOptions(cls) {
+    return Lg.presets().map(function (pr) {
+      var on = pr.langs.join(',') === prefs.study.join(',');
+      return '<button type="button" class="' + cls + '" data-study="' + esc(pr.langs.join(',')) + '" aria-pressed="' + on + '">' +
+        '<span class="study-badges">' + pr.langs.map(function (id) { return '<span class="lang-badge lang-' + id + '-bg">' + LANG[id].short + '</span>'; }).join('') + '</span>' +
+        '<span class="study-name">' + esc(pr.label) + '</span></button>';
+    }).join('');
+  }
+  function studyChooser() {
+    return '<section class="study-choose" aria-labelledby="study-choose-h"><div><h2 id="study-choose-h">What do you want to study?</h2>' +
+      '<p class="muted">Pick one language or study them side by side. You can change this any time from <strong>Studying</strong> at the top of every page.</p></div>' +
+      '<div class="study-choices">' + studyOptions('study-card') + '</div></section>';
+  }
+  function paintStudySwitch() {
+    var root = q('[data-study-switch]');
+    var brand = q('[data-brand-langs]');
+    if (brand) brand.textContent = Lg.shortLabel(prefs.study);
+    if (!root) return;
+    root.innerHTML = '<button type="button" class="study-btn" aria-haspopup="true" aria-expanded="false" aria-controls="study-menu" aria-label="Studying ' + esc(Lg.label(prefs.study)) + '. Change">' +
+      '<span class="study-k">Studying</span><span class="study-badges">' + STUDY.map(function (L) { return '<span class="lang-badge lang-' + L.id + '-bg" title="' + esc(L.name) + '">' + L.short + '</span>'; }).join('') + '</span>' + ICONS.chevron + '</button>' +
+      '<div id="study-menu" class="study-menu" hidden><p class="study-h" id="study-menu-h">What are you studying?</p>' +
+      '<div class="study-list" role="group" aria-labelledby="study-menu-h">' + studyOptions('study-opt') + '</div>' +
+      '<fieldset class="study-mix"><legend>Or pick your own mix</legend>' + LANGS.map(function (L) {
+        return '<label class="check"><input type="checkbox" data-study-lang="' + L.id + '"' + (studies(L.id) ? ' checked' : '') + '> <span class="lang-badge lang-' + L.id + '-bg">' + L.short + '</span> ' + esc(L.name) + '</label>';
+      }).join('') + '<p class="study-err muted" aria-live="polite"></p></fieldset></div>';
+  }
+  function setStudyMenu(open) {
+    var btn = q('.study-btn'), menu = q('#study-menu');
+    if (!btn || !menu) return;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { menu.removeAttribute('hidden'); var f = q('[aria-pressed="true"], .study-opt', menu); if (f) f.focus(); }
+    else menu.setAttribute('hidden', '');
+  }
+  function setStudy(list, fromMenu) {
+    var ok = Lg.normalize(list);
+    if (!ok) return false;
+    prefs.study = ok;
+    prefs.studyChosen = true;
+    savePrefs();
+    applyStudy();
+    localizeData();
+    paintStudySwitch();
+    var y = window.scrollY;
+    closeSheet();
+    render();
+    window.scrollTo(0, VIEW === 'home' ? 0 : y);
+    if (fromMenu) { setStudyMenu(true); }
+    toast('Studying ' + Lg.label(ok) + '.');
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var b = e.target.closest('[data-study]');
+    if (b) {
+      var inMenu = !!b.closest('#study-menu');
+      setStudy(b.getAttribute('data-study').split(','), false);
+      if (inMenu) { var sb = q('.study-btn'); if (sb) sb.focus(); }
+      return;
+    }
+    if (e.target.closest('.study-btn')) { var btn = q('.study-btn'); setStudyMenu(btn.getAttribute('aria-expanded') !== 'true'); return; }
+    if (!e.target.closest('[data-study-switch]')) setStudyMenu(false);
+  });
+  document.addEventListener('change', function (e) {
+    var cb = e.target;
+    if (!cb || !cb.getAttribute || !cb.getAttribute('data-study-lang')) return;
+    var picked = qa('[data-study-lang]').filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-study-lang'); });
+    if (!picked.length) {
+      cb.checked = true;
+      var err = q('.study-err');
+      if (err) err.textContent = 'Keep at least one language.';
+      return;
+    }
+    setStudy(picked, true);
+    var again = q('[data-study-lang="' + cb.getAttribute('data-study-lang') + '"]');
+    if (again) again.focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var menu = q('#study-menu');
+    if (!menu || menu.hasAttribute('hidden')) return;
+    setStudyMenu(false);
+    var btn = q('.study-btn');
+    if (btn) btn.focus();
+  });
+  paintStudySwitch();
 
   function render() {
     if (VIEW === 'scenario') renderScenario(ID);

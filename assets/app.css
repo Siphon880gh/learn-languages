@@ -120,8 +120,45 @@ h3 { font-size: 15px; }
 .chip .n { color: var(--muted); font-size: 12px; }
 .tag { display: inline-block; font: 600 11px var(--font); padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; }
 .lang-badge { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font: 600 15px var(--zh-hk); margin-right: 8px; vertical-align: -4px; color: #fff; }
-.lang-yue .lang-badge, .row-head span:nth-child(2) .lang-badge { background: var(--yue); }
-.lang-cmn .lang-badge, .row-head span:nth-child(3) .lang-badge { background: var(--cmn); }
+.lang-yue .lang-badge, .lang-badge.lang-yue-bg { background: var(--yue); }
+.lang-cmn .lang-badge, .lang-badge.lang-cmn-bg { background: var(--cmn); }
+
+/* What to study: header switcher and the first-visit chooser */
+.study-switch { position: relative; margin-left: auto; }
+.study-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 14px var(--font); cursor: pointer; }
+.study-btn:hover { background: var(--surface-2); }
+.study-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.study-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.study-k { color: var(--muted); }
+.study-badges { display: inline-flex; gap: 4px; }
+.study-badges .lang-badge { margin: 0; width: 24px; height: 24px; font-size: 14px; vertical-align: 0; }
+.study-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: 300px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 12px; }
+.study-h { margin: 2px 4px 8px; font-weight: 600; }
+.study-list { display: grid; gap: 4px; }
+.study-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--ink); font: 15px var(--font); text-align: left; cursor: pointer; }
+.study-opt:hover, .study-opt:focus-visible { background: var(--surface-2); }
+.study-opt[aria-pressed="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); font-weight: 600; }
+.study-opt[aria-pressed="true"]::after { content: "✓"; margin-left: auto; color: var(--accent); }
+.study-mix { border: 0; border-top: 1px solid var(--line); margin: 10px 0 0; padding: 10px 4px 0; }
+.study-mix legend { padding: 0; font-size: 13px; color: var(--muted); }
+.study-mix .check { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.study-mix .check .lang-badge { margin: 0; width: 24px; height: 24px; font-size: 14px; }
+.study-mix input { width: 20px; height: 20px; accent-color: var(--accent); }
+.study-err:empty { display: none; }
+.study-choose { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; margin: 0 0 26px; padding: 20px 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); }
+.study-choose h2 { font: 600 20px var(--display); margin: 0 0 4px; }
+.study-choose p { margin: 0; }
+.study-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.study-card { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px 8px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 600 15px var(--font); cursor: pointer; }
+.study-card:hover { border-color: var(--accent); }
+.study-card[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.study-card .lang-badge { margin: 0; }
+
+/* One studied language: one full-width card, two-column rows */
+[data-study-n="1"] .pair { grid-template-columns: 1fr; }
+[data-study-n="1"] .row, [data-study-n="1"] .row-head { grid-template-columns: 1fr 1fr; }
+[data-study-n="1"] .dl-line > a, [data-study-n="1"] .dl-line > div { grid-template-columns: 56px 1fr 1fr; }
+.sheet-body.single { grid-template-columns: 1fr; }
 @media (prefers-color-scheme: dark) { .lang-badge { color: #10100e; } }
 
 /* tones: color is always paired with the tone mark/number in the readings */
@@ -354,7 +391,12 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; accent-
   .row-en { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-  .top-in { padding: 8px 14px; }
+  .top-in { padding: 8px 14px; gap: 8px; }
+  .study-k { display: none; }
+  .nav a[href$="view=diary"] { display: none; } /* the bottom bar has a Diary button on phones */
+  .study-btn { padding: 6px 6px 6px 8px; gap: 4px; }
+  .study-menu { position: fixed; left: 10px; right: 10px; top: 64px; width: auto; }
+  .study-choose { grid-template-columns: 1fr; padding: 16px; }
   .brand-text { display: none; }
   .legend::before { display: none; }
   .nav { flex-wrap: nowrap; gap: 0; }
@@ -376,6 +418,11 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; accent-
 }
 @media (max-width: 430px) {
   .nav a[href$="credits"] { display: none; }
+  .top-in { gap: 6px; padding: 8px 10px; }
+  .study-btn { padding: 4px 4px 4px 6px; gap: 2px; min-width: 44px; }
+  .study-btn svg { width: 14px; height: 14px; }
+  .study-badges .lang-badge { width: 22px; height: 22px; font-size: 13px; }
+  .nav a { padding: 8px 7px; }
   .nav .long { display: none; }
 }
 @media (min-width: 431px) { .nav .short { display: none; } }
@@ -678,3 +725,6 @@ html.sg-open { overflow: hidden; }
   .sg-tb-label span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sg-modal, .sg-backdrop { animation: none; } }
+@media (max-width: 360px) {
+  .top-in .brand { display: none; } /* "Scenarios" is the home link on the smallest phones */
+}

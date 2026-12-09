@@ -129,6 +129,7 @@ header('Referrer-Policy: same-origin');
 <header class="top">
   <div class="top-in">
     <a class="brand" href="index.php" aria-label="Learn Languages home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17.5 3.8 21l3.6-1.5A9 9 0 1 0 5 17.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg></span><span class="brand-text">Learn Languages<small data-brand-langs>粵 · 普</small></span></a>
+    <div class="study-switch" data-study-switch></div>
     <nav class="nav" aria-label="Main">
       <div class="nav-drop">
         <a href="index.php"<?php echo $view === 'home' ? ' aria-current="page"' : ''; ?>>Scenarios</a>
@@ -158,6 +159,7 @@ header('Referrer-Policy: same-origin');
 </footer>
 <div id="sheet-root"></div>
 <script src="<?php echo h(asset('assets/storage-migrate.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/languages.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/romanize.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/chatgpt.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/quiz.js')); ?>"></script>

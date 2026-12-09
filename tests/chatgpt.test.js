@@ -59,3 +59,34 @@ test('thread store falls back to memory when IndexedDB is missing', async () => 
   await G.deleteThread('char:yue:講');
   assert.strictEqual(await G.getThread('char:yue:講'), null);
 });
+
+test('grammar links always prefill through ?m=', () => {
+  assert.strictEqual(G.GRAMMAR_PARAM, 'm');
+  const u = G.grammarUrl('分析 & explain?');
+  assert.ok(u.startsWith('https://chatgpt.com/?m='));
+  assert.strictEqual(new URL(u).searchParams.get('m'), '分析 & explain?');
+});
+
+test('grammar prompt asks for sentence-level and phrase-level analysis of the phrase', () => {
+  const p = G.grammarPrompt({ lang: 'yue', text: '可唔可以講慢少少呀？', other: '可唔可以讲慢少少呀？', readings: [{ name: 'Jyutping', value: 'ho2 m4 ho2 ji5 gong2 maan6 siu2 siu2 aa3' }], en: 'Could you say that a little more slowly?', scenario: 'Family & holidays' });
+  assert.match(p, /^Analyze and explain the grammar of this Cantonese sentence \(Family & holidays\)/);
+  assert.match(p, /可唔可以講慢少少呀？  \(可唔可以讲慢少少呀？\)/);
+  assert.match(p, /Jyutping: ho2 m4/);
+  assert.match(p, /Sentence level:/);
+  assert.match(p, /Phrase level:/);
+  assert.match(p, /how Mandarin would phrase/);
+  assert.match(p, /Traditional characters and Jyutping/);
+  const m = G.grammarPrompt({ lang: 'cmn', text: '可以说慢一点吗？' });
+  assert.match(m, /Mandarin sentence/);
+  assert.match(m, /how Cantonese would phrase/);
+  assert.match(m, /Pinyin with tone marks/);
+});
+
+test('dialogue grammar prompt lists every line with speaker and meaning', () => {
+  const p = G.dialogueGrammarPrompt({ lang: 'cmn', title: 'At the desk', scenario: 'Service', lines: [{ who: 'them', text: '您好！', en: 'Hello!' }, { who: 'you', text: '我想问一下。', en: 'I have a question.' }] });
+  assert.match(p, /Mandarin conversation, "At the desk" \(Service\)/);
+  assert.match(p, /1\. Them: 您好！  \("Hello!"\)/);
+  assert.match(p, /2\. Me: 我想问一下。/);
+  assert.match(p, /Sentence level:/);
+  assert.match(p, /Phrase level:/);
+});

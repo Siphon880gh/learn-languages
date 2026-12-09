@@ -68,6 +68,57 @@
     return lines.join('\n');
   }
 
+  /* Grammar links always use ?m= (the prefill technique Weng asked for), whatever the practice-link setting says. */
+  var GRAMMAR_PARAM = 'm';
+
+  function grammarUrl(prompt) { return chatgptUrl(prompt, GRAMMAR_PARAM); }
+
+  function scriptNote(lang) {
+    return 'Write ' + (lang === 'yue' ? 'Traditional characters and Jyutping' : 'Simplified characters and Pinyin with tone marks') + ' unless I ask otherwise.';
+  }
+
+  /* Analyze one phrase at the phrase level and the sentence level.
+   * opts: {lang, text, other, readings:[{name,value}], en, note, scenario} */
+  function grammarPrompt(opts) {
+    var lang = LANG_NAME[opts.lang] || 'Chinese';
+    var other = opts.lang === 'yue' ? 'Mandarin' : opts.lang === 'cmn' ? 'Cantonese' : 'the other variety';
+    var lines = [];
+    lines.push('Analyze and explain the grammar of this ' + lang + ' sentence' + (opts.scenario ? ' (' + opts.scenario + ')' : '') + '. I am an English speaker learning ' + lang + '; explain like a patient tutor, in plain English, without jargon you do not define.');
+    lines.push(opts.text + (opts.other && opts.other !== opts.text ? '  (' + opts.other + ')' : ''));
+    if (opts.readings && opts.readings.length) lines.push(readingLine(opts.readings));
+    if (opts.en) lines.push('Meaning: "' + opts.en + '"');
+    if (opts.note) lines.push('Usage note: ' + opts.note);
+    lines.push('');
+    lines.push('1. Sentence level: say what kind of sentence it is (statement, yes/no question, question-word question, request, exclamation) and give its overall structure as a formula, for example Subject + Time + Verb + Object + Particle. If it has more than one clause, show how the clauses connect.');
+    lines.push('2. Phrase level: break it into its phrases (noun phrases, verb phrases, adverbials, complements, particles). Show them as a table with the characters, romanization, a literal word-by-word gloss and the grammatical role of each.');
+    lines.push('3. Explain each grammar point it uses (for example A-not-A questions, aspect markers, measure words, resultative or degree complements, sentence-final particles), and what changes in meaning or tone if I drop or swap it.');
+    lines.push('4. Compare the word order with the English meaning, and point out anything that does not translate word for word.');
+    lines.push('5. Say how politeness or register shows in the grammar, and briefly how ' + other + ' would phrase the same idea differently.');
+    lines.push('6. Turn it into a reusable pattern with slots, and give three new sentences built on that pattern (characters, romanization, English).');
+    lines.push('7. End with one short question that checks I understood the main grammar point, and wait for my answer.');
+    lines.push(scriptNote(opts.lang));
+    return lines.join('\n');
+  }
+
+  /* Analyze a whole conversation line by line, then the patterns across it.
+   * opts: {lang, title, scenario, lines:[{who, text, en}]} */
+  function dialogueGrammarPrompt(opts) {
+    var lang = LANG_NAME[opts.lang] || 'Chinese';
+    var lines = [];
+    lines.push('Analyze and explain the grammar of this short ' + lang + ' conversation' + (opts.title ? ', "' + opts.title + '"' : '') + (opts.scenario ? ' (' + opts.scenario + ')' : '') + '. I am an English speaker learning ' + lang + '; explain like a patient tutor, in plain English.');
+    (opts.lines || []).forEach(function (l, i) {
+      lines.push((i + 1) + '. ' + (l.who === 'you' ? 'Me' : 'Them') + ': ' + l.text + (l.en ? '  ("' + l.en + '")' : ''));
+    });
+    lines.push('');
+    lines.push('For each line:');
+    lines.push('- Sentence level: the sentence type and its structure as a formula (for example Subject + Verb + Object + Particle).');
+    lines.push('- Phrase level: split it into its phrases with romanization, a literal gloss and the role of each, and name the grammar points it uses.');
+    lines.push('Then, across the whole conversation: how the replies connect to the questions (ellipsis, dropped subjects, particles that soften or ask), the two or three most useful patterns with one new example each, and anything whose word order differs from English.');
+    lines.push('End with one short question that checks I understood, and wait for my answer.');
+    lines.push(scriptNote(opts.lang));
+    return lines.join('\n');
+  }
+
   /* Accept only real ChatGPT conversation links: chatgpt.com or chat.openai.com, path /c/<id> or /share/<id>
    * (also /g/<gpt>/c/<id>). Returns the clean URL or null. */
   function parseThreadUrl(input) {
@@ -203,6 +254,10 @@
     charPrompt: charPrompt,
     phrasePrompt: phrasePrompt,
     systemPrompt: systemPrompt,
+    GRAMMAR_PARAM: GRAMMAR_PARAM,
+    grammarUrl: grammarUrl,
+    grammarPrompt: grammarPrompt,
+    dialogueGrammarPrompt: dialogueGrammarPrompt,
     parseThreadUrl: parseThreadUrl,
     threadKey: threadKey,
     getThread: getThread,

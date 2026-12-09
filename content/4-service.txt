@@ -14,18 +14,24 @@ blurb_cmn: Use 您 with customers.
 en: Hello, this is customer service. How can I help you?
 yue: 你好，呢度係客戶服務部，有乜嘢可以幫到你？ | nei5 hou2 ni1 dou6 hai6 haak3 wu6 fuk6 mou6 bou6 jau5 mat1 je5 ho2 ji5 bong1 dou2 nei5
 cmn: 您好，这里是客服中心，请问有什么可以帮您？ / 您好，這裡是客服中心，請問有什麼可以幫您？ | nin2 hao3 zhe4 li3 shi4 ke4 fu2 zhong1 xin1 qing3 wen4 you3 shen2 me5 ke3 yi3 bang1 nin2
+es: Buenos días, habla servicio al cliente. ¿En qué le puedo ayudar?
+note_es: Buenos días until noon, buenas tardes after. Habla servicio al cliente = this is customer service, the standard phone opening.
 note: The standard opening line. Smile while you say it; people can hear it on the phone.
 
 > phrase: welcome
 en: Welcome! (to someone walking in)
 yue: 歡迎光臨！ | fun1 jing4 gwong1 lam4
 cmn: 欢迎光临！ / 歡迎光臨！ | huan1 ying2 guang1 lin2
+es: ¡Bienvenido!
+note_es: Bienvenida to a woman, bienvenidos to a group. Shops in Mexico also say ¡Pásele!
 note: Shops and restaurants greet every customer this way.
 
 > phrase: may-i-have-name
 en: May I have your name, please?
 yue: 請問點稱呼你呀？ | cing2 man6 dim2 cing1 fu1 nei5 aa3
 cmn: 请问您贵姓？ / 請問您貴姓？ | qing3 wen4 nin2 gui4 xing4
+es: ¿Me podría dar su nombre, por favor?
+note_es: Polite and standard on the phone. Also ¿A nombre de quién? (under whose name?).
 note: Asks "how should I address you?" politely.
 note_yue: Then use 陳先生 (Mr Chan) style.
 note_cmn: Then use 陈先生 (Mr Chen) style. 贵姓 asks for the family name.
@@ -34,6 +40,8 @@ note_cmn: Then use 陈先生 (Mr Chen) style. 贵姓 asks for the family name.
 en: Mr Chan, how can I help you today?
 yue: 陳先生，今日有乜嘢可以幫到你？ | can4 sin1 saang1 gam1 jat6 jau5 mat1 je5 ho2 ji5 bong1 dou2 nei5
 cmn: 陈先生，今天有什么可以帮您？ / 陳先生，今天有什麼可以幫您？ | chen2 xian1 sheng5 jin1 tian1 you3 shen2 me5 ke3 yi3 bang1 nin2
+es: Señor Chan, ¿en qué le puedo ayudar hoy?
+note_es: Señor or señora + family name. Many Latin Americans have two family names; use the first: señora García (from García López).
 note: The same family name is spelled differently in Hong Kong and in the mainland.
 note_yue: 陳 is Chan in Hong Kong spelling. Ms: 小姐 (siu2 ze2).
 note_cmn: 陈 is Chén in pinyin. Ms: 小姐 (xiǎojiě) or 女士 (nǚshì).
@@ -42,12 +50,16 @@ note_cmn: 陈 is Chén in pinyin. Ms: 小姐 (xiǎojiě) or 女士 (nǚshì).
 en: Please hold for a moment.
 yue: 唔該等一等。 | m4 goi1 dang2 jat1 dang2
 cmn: 请稍等。 / 請稍等。 | qing3 shao1 deng3
+es: Un momento, por favor.
+note_es: Also Permítame un momento (allow me a moment), very common in Mexico.
 note: Always say it before putting a caller on hold.
 
 > phrase: thanks-waiting
 en: Thank you for waiting.
 yue: 多謝你耐心等候。 | do1 ze6 nei5 noi6 sam1 dang2 hau6
 cmn: 谢谢您的耐心等待。 / 謝謝您的耐心等待。 | xie4 xie5 nin2 de5 nai4 xin1 deng3 dai4
+es: Gracias por esperar.
+note_es: Gracias por su paciencia (thank you for your patience) is a little warmer.
 note: Say this the moment you come back on the line.
 
 > phrase: need-help
@@ -55,6 +67,8 @@ who: them
 en: I'd like to ask about my bill.
 yue: 我想問吓我張單。 | ngo5 soeng2 man6 haa5 ngo5 zoeng1 daan1
 cmn: 我想问一下我的账单。 / 我想問一下我的帳單。 | wo3 xiang3 wen4 yi2 xia4 wo3 de5 zhang4 dan1
+es: Quisiera preguntar sobre mi factura.
+note_es: Common opener from callers. Factura or cuenta = bill; recibo for utilities in Mexico.
 note: Common opener from callers.
 note_yue: 單 = bill.
 note_cmn: 账单 = bill.
@@ -64,6 +78,8 @@ who: them
 en: My order hasn't arrived yet.
 yue: 我嘅訂單仲未到。 | ngo5 ge3 deng6 daan1 zung6 mei6 dou3
 cmn: 我的订单还没到。 / 我的訂單還沒到。 | wo3 de5 ding4 dan1 hai2 mei2 dao4
+es: Mi pedido todavía no ha llegado.
+note_es: Pedido = order. In some countries also orden.
 note: Respond with empathy first, then ask for the order number.
 replies: understand, order-number
 
@@ -84,6 +100,8 @@ blurb: Numbers, names and spelling. Read everything back.
 en: Could you give me your order number?
 yue: 可唔可以話我知你嘅訂單號碼？ | ho2 m4 ho2 ji5 waa6 ngo5 zi1 nei5 ge3 deng6 daan1 hou6 maa5
 cmn: 请您提供一下订单号。 / 請您提供一下訂單號。 | qing3 nin2 ti2 gong1 yi2 xia4 ding4 dan1 hao4
+es: ¿Me podría dar su número de pedido?
+note_es: Número de pedido = order number. Número de orden in some countries.
 note_yue: 訂單號碼 is "order number".
 note_cmn: 订单号 ("order number") is said without 码.
 
@@ -91,6 +109,8 @@ note_cmn: 订单号 ("order number") is said without 码.
 en: What's your phone number?
 yue: 你嘅電話號碼係幾多號？ | nei5 ge3 din6 waa2 hou6 maa5 hai6 gei2 do1 hou6
 cmn: 您的电话号码是多少？ / 您的電話號碼是多少？ | nin2 de5 dian4 hua4 hao4 ma3 shi4 duo1 shao5
+es: ¿Cuál es su número de teléfono?
+note_es: Many callers read numbers in pairs: cincuenta y cinco, treinta y dos… Write them down as you hear them.
 note_yue: 幾多號 asks "what number".
 note_cmn: In phone numbers, 1 is often read 幺 (yāo) to avoid confusion with 七 (qī).
 
@@ -98,6 +118,8 @@ note_cmn: In phone numbers, 1 is often read 幺 (yāo) to avoid confusion with �
 en: Could you spell that for me?
 yue: 可唔可以串一次畀我聽？ | ho2 m4 ho2 ji5 cyun3 jat1 ci3 bei2 ngo5 teng1
 cmn: 可以拼一下吗？ / 可以拼一下嗎？ | ke3 yi3 pin1 yi2 xia4 ma5
+es: ¿Me lo podría deletrear?
+note_es: Deletrear = spell. Callers may spell with names: B de Bogotá, V de Venezuela, since b and v sound the same.
 note: For English names and emails.
 note_yue: 串 means "spell".
 note_cmn: 拼 means "spell".
@@ -106,6 +128,8 @@ note_cmn: 拼 means "spell".
 en: Let me read that back to confirm.
 yue: 我讀返一次確認吓。 | ngo5 duk6 faan1 jat1 ci3 kok3 jing6 haa5
 cmn: 我跟您确认一下。 / 我跟您確認一下。 | wo3 gen1 nin2 que4 ren4 yi2 xia4
+es: Se lo repito para confirmar.
+note_es: Se lo repito (to usted) = let me repeat it to you. Read numbers back in small groups.
 note: Read numbers back in small groups.
 note_yue: For example: 九一二三，四五六七.
 note_cmn: For example: 九一二三，四五六七.
@@ -114,6 +138,8 @@ note_cmn: For example: 九一二三，四五六七.
 en: Is that correct?
 yue: 啱唔啱呀？ | ngaam1 m4 ngaam1 aa3
 cmn: 对吗？ / 對嗎？ | dui4 ma5
+es: ¿Es correcto?
+note_es: Expect Sí, correcto or Sí, así es (yes, that's right).
 note_yue: Expect 啱 (yes, right) or 唔啱 (no).
 note_cmn: Expect 对 (yes, right) or 不对 (no).
 replies: yes-correct
@@ -123,12 +149,16 @@ who: them
 en: Yes, that's right.
 yue: 啱，冇錯。 | ngaam1 mou5 co3
 cmn: 对，没错。 / 對，沒錯。 | dui4 mei2 cuo4
+es: Sí, así es.
+note_es: Así es = that's right. Also Correcto or Exacto.
 note: The customer confirms; move on.
 
 > phrase: email-address
 en: What's your email address?
 yue: 你嘅電郵地址係乜嘢？ | nei5 ge3 din6 jau4 dei6 zi2 hai6 mat1 je5
 cmn: 您的邮箱地址是什么？ / 您的郵箱地址是什麼？ | nin2 de5 you2 xiang1 di4 zhi3 shi4 shen2 me5
+es: ¿Cuál es su correo electrónico?
+note_es: Correo or correo electrónico = email. "@" is arroba, "." is punto, "_" is guion bajo.
 note: "@" is read "at".
 note_yue: Hong Kong says 電郵.
 note_cmn: The mainland says 邮箱 or 电子邮件.
@@ -137,12 +167,16 @@ note_cmn: The mainland says 邮箱 or 电子邮件.
 en: For security, could you confirm your date of birth?
 yue: 為咗保安，可唔可以確認你嘅出生日期？ | wai6 zo2 bou2 on1 ho2 m4 ho2 ji5 kok3 jing6 nei5 ge3 ceot1 sang1 jat6 kei4
 cmn: 为了安全，请确认一下您的出生日期。 / 為了安全，請確認一下您的出生日期。 | wei4 le5 an1 quan2 qing3 que4 ren4 yi2 xia4 nin2 de5 chu1 sheng1 ri4 qi1
+es: Por seguridad, ¿me podría confirmar su fecha de nacimiento?
+note_es: Por seguridad = for security. Dates are day, month, year.
 note: Explaining why you ask makes verification feel less intrusive.
 
 > phrase: last-four
 en: What are the last four digits of your card?
 yue: 你張卡最後四個數字係乜嘢？ | nei5 zoeng1 kaat1 zeoi3 hau6 sei3 go3 sou3 zi6 hai6 mat1 je5
 cmn: 您卡号的最后四位是多少？ / 您卡號的最後四位是多少？ | nin2 ka3 hao4 de5 zui4 hou4 si4 wei4 shi4 duo1 shao5
+es: ¿Cuáles son los últimos cuatro dígitos de su tarjeta?
+note_es: Dígitos = digits. Listen for each number on its own.
 note: Never ask for a full card number or PIN unless your process requires it.
 
 @ dialogue: confirm-details
@@ -163,24 +197,32 @@ blurb: Empathy, checking, timelines, transfers and refunds.
 en: I understand how you feel.
 yue: 我明白你嘅感受。 | ngo5 ming4 baak6 nei5 ge3 gam2 sau6
 cmn: 我理解您的心情。 / 我理解您的心情。 | wo3 li3 jie3 nin2 de5 xin1 qing2
+es: Entiendo cómo se siente.
+note_es: Se siente (usted). Also Lo entiendo perfectamente (I completely understand).
 note: Say this before any explanation; upset customers need to feel heard first.
 
 > phrase: sorry-inconvenience
 en: Sorry for the inconvenience.
 yue: 唔好意思，為你帶嚟不便。 | m4 hou2 ji3 si1 wai6 nei5 daai3 lei4 bat1 bin6
 cmn: 给您带来不便，非常抱歉。 / 給您帶來不便，非常抱歉。 | gei3 nin2 dai4 lai2 bu2 bian4 fei1 chang2 bao4 qian4
+es: Disculpe las molestias.
+note_es: Molestias = inconvenience. Lamentamos las molestias is more formal.
 note: The standard service apology in both languages.
 
 > phrase: let-me-check
 en: Let me check that for you.
 yue: 我而家幫你查吓。 | ngo5 ji4 gaa1 bong1 nei5 caa4 haa5
 cmn: 我现在帮您查一下。 / 我現在幫您查一下。 | wo3 xian4 zai4 bang1 nin2 cha2 yi2 xia4
+es: Permítame revisarlo.
+note_es: Permítame (usted) = allow me. Revisar = check.
 note: Follow with a time estimate so silence on the line doesn't feel like neglect.
 
 > phrase: two-minutes
 en: It will take about two minutes.
 yue: 大約要兩分鐘。 | daai6 joek3 jiu3 loeng5 fan1 zung1
 cmn: 大概需要两分钟。 / 大概需要兩分鐘。 | da4 gai4 xu1 yao4 liang3 fen1 zhong1
+es: Esto tomará unos dos minutos.
+note_es: Unos = about. Tardará unos dos minutos also works.
 note_yue: Use 兩 (not 二) before a measure word.
 note_cmn: Use 两 (not 二) before a measure word.
 
@@ -188,6 +230,8 @@ note_cmn: Use 两 (not 二) before a measure word.
 en: Your order has shipped and should arrive in three days.
 yue: 你嘅訂單已經寄出，大約三日內會到。 | nei5 ge3 deng6 daan1 ji5 ging1 gei3 ceot1 daai6 joek3 saam1 jat6 noi6 wui5 dou3
 cmn: 您的订单已经发货了，大约三天内到。 / 您的訂單已經發貨了，大約三天內到。 | nin2 de5 ding4 dan1 yi3 jing1 fa1 huo4 le5 da4 yue1 san1 tian1 nei4 dao4
+es: Su pedido ya fue enviado y debería llegar en tres días.
+note_es: Fue enviado = has shipped. Días hábiles = working days.
 note_yue: Days are counted with 日 (jat6).
 note_cmn: Days are counted with 天.
 
@@ -195,18 +239,24 @@ note_cmn: Days are counted with 天.
 en: The refund will reach your account in five to seven working days.
 yue: 退款會喺五至七個工作天內退返你個戶口。 | teoi3 fun2 wui5 hai2 ng5 zi3 cat1 go3 gung1 zok3 tin1 noi6 teoi3 faan1 nei5 go3 wu6 hau2
 cmn: 退款会在五到七个工作日内退回您的账户。 / 退款會在五到七個工作日內退回您的帳戶。 | tui4 kuan3 hui4 zai4 wu3 dao4 qi1 ge4 gong1 zuo4 ri4 nei4 tui4 hui2 nin2 de5 zhang4 hu4
+es: El reembolso llegará a su cuenta en cinco a siete días hábiles.
+note_es: Reembolso = refund. Días hábiles = working days.
 note: Always give a range and say "working days" so expectations are clear.
 
 > phrase: transfer
 en: I'll transfer you to the right department.
 yue: 我幫你轉駁去相關部門。 | ngo5 bong1 nei5 zyun2 bok3 heoi3 soeng1 gwaan1 bou6 mun4
 cmn: 我帮您转接到相关部门。 / 我幫您轉接到相關部門。 | wo3 bang1 nin2 zhuan3 jie1 dao4 xiang1 guan1 bu4 men2
+es: Le voy a transferir al departamento correcto.
+note_es: Transferir or comunicar: Le comunico con el área de facturación (billing).
 note: Tell them who they'll speak to and why before you transfer.
 
 > phrase: call-back
 en: I'll call you back within today.
 yue: 我今日之內會覆你電話。 | ngo5 gam1 jat6 zi1 noi6 wui5 fuk1 nei5 din6 waa2
 cmn: 我今天之内给您回电话。 / 我今天之內給您回電話。 | wo3 jin1 tian1 zhi1 nei4 gei3 nin2 hui2 dian4 hua4
+es: Le devuelvo la llamada hoy mismo.
+note_es: Devolver la llamada = call back. Hoy mismo = today, for sure. Only promise a time you can keep.
 note: Only promise a time you can keep.
 note_yue: 覆電話 means "return a call".
 note_cmn: 回电话 means "return a call".
@@ -215,6 +265,8 @@ note_cmn: 回电话 means "return a call".
 en: I'm sorry, we're not able to do that, but here's what I can do.
 yue: 唔好意思，我哋做唔到，不過我可以咁樣幫你。 | m4 hou2 ji3 si1 ngo5 dei6 zou6 m4 dou2 bat1 gwo3 ngo5 ho2 ji5 gam2 joeng2 bong1 nei5
 cmn: 很抱歉，这个我们做不到，不过我可以这样帮您。 / 很抱歉，這個我們做不到，不過我可以這樣幫您。 | hen3 bao4 qian4 zhe4 ge5 wo3 men5 zuo4 bu2 dao4 bu2 guo4 wo3 ke3 yi3 zhe4 yang4 bang1 nin2
+es: Lo siento, eso no lo podemos hacer, pero esto es lo que sí puedo hacer.
+note_es: Sí puedo stresses what you can do. Then say the offer clearly.
 note: Pair every "no" with an alternative.
 
 > phrase: want-refund
@@ -222,6 +274,8 @@ who: them
 en: I want a refund.
 yue: 我想退錢。 | ngo5 soeng2 teoi3 cin2
 cmn: 我想退款。 | wo3 xiang3 tui4 kuan3
+es: Quiero un reembolso.
+note_es: What you may hear. Also Quiero que me devuelvan el dinero.
 note_yue: Colloquially 退錢 ("return money"); the formal word is 退款.
 note_cmn: 退款 is the standard word for a refund.
 replies: understand, let-me-check
@@ -231,6 +285,8 @@ who: them
 en: I want to speak to your manager.
 yue: 我要搵你哋經理。 | ngo5 jiu3 wan2 nei5 dei6 ging1 lei5
 cmn: 我要找你们经理。 / 我要找你們經理。 | wo3 yao4 zhao3 ni3 men5 jing1 li3
+es: Quiero hablar con su gerente.
+note_es: Gerente or supervisor. Stay calm: Con gusto le comunico.
 note: Stay calm, acknowledge, and follow your escalation process.
 replies: understand, transfer
 
@@ -253,12 +309,16 @@ blurb: Phone lines are hard. These keep you polite and in control.
 en: Sorry, the line isn't very clear.
 yue: 唔好意思，條線唔係好清楚。 | m4 hou2 ji3 si1 tiu4 sin3 m4 hai6 hou2 cing1 co2
 cmn: 不好意思，信号不太好。 / 不好意思，訊號不太好。 | bu4 hao3 yi4 si5 xin4 hao4 bu2 tai4 hao3
+es: Disculpe, no se escucha bien.
+note_es: No se escucha bien = I can't hear well. Also La llamada se está cortando (the call is breaking up).
 note: Puts the blame on the line, not the customer's accent.
 
 > phrase: speak-up
 en: Could you speak a little louder?
 yue: 可唔可以講大聲少少？ | ho2 m4 ho2 ji5 gong2 daai6 seng1 siu2 siu2
 cmn: 您可以大声一点吗？ / 您可以大聲一點嗎？ | nin2 ke3 yi3 da4 sheng1 yi4 dian3 ma5
+es: ¿Podría hablar un poco más fuerte?
+note_es: Más fuerte = louder. Also Más alto.
 note_yue: 少少 ("a little") comes after the adjective.
 note_cmn: 一点 ("a little") comes after the adjective.
 
@@ -266,6 +326,8 @@ note_cmn: 一点 ("a little") comes after the adjective.
 en: Could you please speak a bit more slowly?
 yue: 麻煩你講慢少少。 | maa4 faan4 nei5 gong2 maan6 siu2 siu2
 cmn: 麻烦您说慢一点。 / 麻煩您說慢一點。 | ma2 fan5 nin2 shuo1 man4 yi4 dian3
+es: ¿Podría hablar un poco más despacio, por favor?
+note_es: Más despacio = more slowly. Asking politely keeps the caller patient.
 note: Extra polite.
 note_yue: 麻煩你 means "may I trouble you".
 note_cmn: 麻烦您 means "may I trouble you".
@@ -274,18 +336,25 @@ note_cmn: 麻烦您 means "may I trouble you".
 en: One moment, let me write that down.
 yue: 等一等，我寫低先。 | dang2 jat1 dang2 ngo5 se2 dai1 sin1
 cmn: 稍等，我记一下。 / 稍等，我記一下。 | shao1 deng3 wo3 ji4 yi2 xia4
+es: Un momento, lo voy a anotar.
+note_es: Anotar = write down. Lo apunto also works.
 note: Buys time naturally.
 
 > phrase: in-english
 en: Would you prefer to continue in English?
 yue: 你想唔想用英文講？ | nei5 soeng2 m4 soeng2 jung6 jing1 man2 gong2
 cmn: 您想用英语沟通吗？ / 您想用英語溝通嗎？ | nin2 xiang3 yong4 ying1 yu3 gou1 tong1 ma5
+es: ¿Prefiere continuar en inglés?
+note_es: Prefiere (usted). Offer it kindly; many callers will say yes, gracias.
 note: Offer the choice; never insist.
 
 > phrase: get-colleague
 en: I'll get a colleague who speaks Cantonese / Mandarin.
 yue: 我搵個識講廣東話嘅同事幫你。 | ngo5 wan2 go3 sik1 gong2 gwong2 dung1 waa2 ge3 tung4 si6 bong1 nei5
 cmn: 我找一位会说普通话的同事帮您。 / 我找一位會說普通話的同事幫您。 | wo3 zhao3 yi2 wei4 hui4 shuo1 pu3 tong1 hua4 de5 tong2 shi4 bang1 nin2
+es: Voy a buscar a un compañero que hable español.
+en_es: I'll get a colleague who speaks Spanish.
+note_es: Compañero, or compañera for a woman colleague. Hable (subjunctive) because the colleague isn't known yet.
 note: The right move for complex or sensitive issues.
 
 @ dialogue: bad-line
@@ -305,6 +374,8 @@ blurb: End every interaction warmly and with clear next steps.
 en: Is there anything else I can help you with?
 yue: 仲有冇其他嘢可以幫到你？ | zung6 jau5 mou5 kei4 taa1 je5 ho2 ji5 bong1 dou2 nei5
 cmn: 还有什么可以帮您的吗？ / 還有什麼可以幫您的嗎？ | hai2 you3 shen2 me5 ke3 yi3 bang1 nin2 de5 ma5
+es: ¿Hay algo más en que le pueda ayudar?
+note_es: Le pueda ayudar (usted). The standard closing question.
 note: Always ask before closing.
 replies: nothing-else
 
@@ -313,12 +384,16 @@ who: them
 en: No, that's all. Thank you.
 yue: 冇喇，唔該晒。 | mou5 laa3 m4 goi1 saai3
 cmn: 没有了，谢谢。 / 沒有了，謝謝。 | mei2 you3 le5 xie4 xie5
+es: No, es todo. Gracias.
+note_es: Es todo = that's all. Also Nada más, gracias.
 note: Your cue to close.
 
 > phrase: case-number
 en: Your reference number is 3825.
 yue: 你嘅參考編號係三八二五。 | nei5 ge3 caam1 haau2 pin1 hou6 hai6 saam1 baat3 ji6 ng5
 cmn: 您的参考编号是三八二五。 / 您的參考編號是三八二五。 | nin2 de5 can1 kao3 bian1 hao4 shi4 san1 ba1 er4 wu3
+es: Su número de referencia es tres, ocho, dos, cinco.
+note_es: Read digits one by one. Also número de folio or de caso.
 note: Read digits one by one.
 note_yue: Use 二 (ji6) for digits in codes, 兩 for counting.
 note_cmn: Use 二 (èr) for digits in codes, 两 for counting.
@@ -327,12 +402,16 @@ note_cmn: Use 二 (èr) for digits in codes, 两 for counting.
 en: Thank you for calling.
 yue: 多謝你嘅來電。 | do1 ze6 nei5 ge3 loi4 din6
 cmn: 感谢您的来电。 / 感謝您的來電。 | gan3 xie4 nin2 de5 lai2 dian4
+es: Gracias por llamar.
+note_es: Gracias por comunicarse con nosotros is more formal.
 note: Standard phone closing.
 
 > phrase: have-nice-day
 en: Have a nice day!
 yue: 祝你有愉快嘅一日！ | zuk1 nei5 jau5 jyu4 faai3 ge3 jat1 jat6
 cmn: 祝您生活愉快！ | zhu4 nin2 sheng1 huo2 yu2 kuai4
+es: ¡Que tenga un buen día!
+note_es: Que tenga (usted). After noon: ¡Que tenga buena tarde!
 note: A warm way to close.
 note_yue: 祝你有愉快嘅一日 is a word-for-word "have a nice day".
 note_cmn: Service staff usually wish 生活愉快 ("a happy life") rather than "a nice day".
@@ -341,18 +420,24 @@ note_cmn: Service staff usually wish 生活愉快 ("a happy life") rather than "
 en: Thank you, please come again!
 yue: 多謝，歡迎再嚟！ | do1 ze6 fun1 jing4 zoi3 lei4
 cmn: 谢谢，欢迎再来！ / 謝謝，歡迎再來！ | xie4 xie5 huan1 ying2 zai4 lai2
+es: ¡Gracias, vuelva pronto!
+note_es: Vuelva pronto = come back soon. Shops in Mexico also say ¡Que le vaya bien!
 note: At the counter as the customer leaves.
 
 > phrase: receipt-email
 en: The receipt has been sent to your email.
 yue: 收據已經寄咗去你嘅電郵。 | sau1 geoi3 ji5 ging1 gei3 zo2 heoi3 nei5 ge3 din6 jau4
 cmn: 收据已经发到您的邮箱了。 / 收據已經發到您的郵箱了。 | shou1 ju4 yi3 jing1 fa1 dao4 nin2 de5 you2 xiang1 le5
+es: Le enviamos el recibo a su correo.
+note_es: Correo = email. Revise su bandeja de entrada (check your inbox).
 note: Confirms the next step so they don't need to call back.
 
 > phrase: sorry-again
 en: Sorry again, and thank you for your understanding.
 yue: 再次講聲唔好意思，多謝你嘅體諒。 | zoi3 ci3 gong2 seng1 m4 hou2 ji3 si1 do1 ze6 nei5 ge3 tai2 loeng6
 cmn: 再次抱歉，感谢您的理解。 / 再次抱歉，感謝您的理解。 | zai4 ci4 bao4 qian4 gan3 xie4 nin2 de5 li3 jie3
+es: Disculpe de nuevo, y gracias por su comprensión.
+note_es: Comprensión = understanding. A warm way to close a hard call.
 note: Ends a complaint call on a respectful note.
 
 @ dialogue: wrap-up

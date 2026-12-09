@@ -467,6 +467,60 @@ async function run() {
     await ph.ctx.close();
   }
 
+  // ---- L1: choose what to study (Given / When / Then)
+  {
+    const { ctx: sc, page: sp } = await newPage();
+    // Given a first visit, When the home page opens, Then it asks what to study and defaults to both Chinese languages.
+    await sp.goto(base); await ready(sp);
+    check(await sp.locator('.study-choose .study-card').count() === 3, 'study: first visit shows the chooser with 3 options');
+    check((await sp.locator('.study-btn .lang-badge').allTextContents()).join('') === '粵普', 'study: header shows Cantonese + Mandarin by default');
+    // When they pick Cantonese from the header menu, Then only Cantonese shows everywhere, and the choice is remembered.
+    await sp.click('.study-btn');
+    check(await sp.locator('#study-menu').isVisible(), 'study: header button opens the menu');
+    await sp.click('#study-menu [data-study="yue"]'); await ready(sp);
+    check(await sp.locator('#study-menu').isHidden(), 'study: picking a preset closes the menu');
+    check(await sp.locator('.study-choose').count() === 0 && /Say it in Cantonese/.test(await sp.locator('.hero h1').textContent()), 'study: chooser goes away and home says Say it in Cantonese');
+    check(await sp.locator('.hero-card .hc-lang').count() === 1, 'study: home sample shows one language');
+    await sp.goto(base + 'index.php?view=phrase&id=family.say-again'); await ready(sp);
+    check(await sp.locator('.lang-card').count() === 1 && await sp.locator('.lang-yue').count() >= 1 && await sp.locator('.lang-cmn').count() === 0, 'study: Cantonese only shows just the Cantonese card after reload');
+    check(await sp.locator('.lang-yue [data-grammar]').count() === 1 && await sp.locator('.lang-yue .chat-main').count() === 1, 'study: the Cantonese card keeps Practice and Explain the grammar');
+    await sp.locator('.lang-yue .glyph').first().click(); await sp.waitForSelector('.sheet');
+    check(await sp.locator('.sheet .sheet-lang').count() === 1, 'study: character sheet shows only Cantonese');
+    const cp = decodeURIComponent(await sp.locator('.sheet .chat-main').getAttribute('href'));
+    check(cp.indexOf('Mandarin reading') < 0, 'study: Cantonese-only practice prompt does not bring in Mandarin');
+    await sp.keyboard.press('Escape');
+    // Mandarin only via the link parameter
+    await sp.goto(base + 'index.php?view=scenario&id=family&study=cmn'); await ready(sp);
+    check(await sp.locator('.row').first().locator('.row-zh').count() === 1 && await sp.locator('.row .lang-yue').count() === 0, 'study: ?study=cmn shows Mandarin-only rows');
+    check(await sp.locator('.dialogue').first().locator('.dl-zh').count() === await sp.locator('.dialogue').first().locator('.dl-line').count() && await sp.locator('.dialogue [data-grammar="yue"], .dialogue [data-say="yue"]').count() === 0, 'study: conversations show only Mandarin lines, Play and Grammar');
+    check((await sp.locator('.dl-en').allTextContents()).some((t) => t === 'Your Mandarin is really good!'), 'study: English that names the language says Mandarin only');
+    await sp.goto(base + 'index.php?view=tones'); await ready(sp);
+    check(await sp.locator('.tone-sec').count() === 1 && await sp.locator('#tn-cmn').count() === 1, 'study: tone guide shows only Mandarin');
+    await sp.goto(base + 'index.php?view=quiz&id=travel'); await ready(sp);
+    check(await sp.locator('.q-lang').first().textContent().then((t) => /Mandarin/.test(t)), 'study: quick check asks in Mandarin');
+    check(await sp.evaluate(() => JSON.parse(localStorage.getItem('learn-languages-prefs-v1')).study.join(',')) === 'cmn', 'study: ?study= is remembered');
+    // Custom mix: the last language cannot be unticked
+    await sp.click('.study-btn');
+    await sp.locator('[data-study-lang="cmn"]').uncheck({ force: true }).catch(() => {});
+    check(await sp.locator('[data-study-lang="cmn"]').isChecked() && /at least one/.test(await sp.locator('.study-err').textContent()), 'study: the last language cannot be unticked');
+    await sp.locator('[data-study-lang="yue"]').check(); await ready(sp);
+    check((await sp.locator('.study-btn .lang-badge').allTextContents()).join('') === '粵普', 'study: ticking Cantonese brings back both');
+    await sp.goto(base + 'index.php?view=phrase&id=family.say-again'); await ready(sp);
+    check(await sp.locator('.lang-card').count() === 2, 'study: both languages show side by side again');
+    if (shots) {
+      await sp.goto(base + 'index.php?view=phrase&id=family.say-again&study=yue'); await ready(sp);
+      await sp.screenshot({ path: path.join(shotDir, 'study-cantonese-only.png') });
+      await sp.click('.study-btn'); await sp.waitForTimeout(150);
+      await sp.screenshot({ path: path.join(shotDir, 'study-menu.png') });
+    }
+    await sc.close();
+    const ph = await newPage({ viewport: { width: 375, height: 812 } });
+    await ph.page.goto(base + 'index.php?view=phrase&id=family.say-again&study=yue,cmn'); await ready(ph.page);
+    const over = await ph.page.evaluate(() => { const t = document.querySelector('.top-in'); return t.scrollWidth - t.clientWidth; });
+    check(over <= 1, 'study: phone header fits without overflow (' + over + 'px)');
+    await ph.ctx.close();
+  }
+
   // Other sizes and dark mode
   if (shots) {
     const ipad = await newPage({ viewport: { width: 820, height: 1180 } });

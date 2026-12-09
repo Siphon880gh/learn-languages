@@ -14,8 +14,8 @@ blurb_cmn: Use 您 with customers.
 en: Hello, this is customer service. How can I help you?
 yue: 你好，呢度係客戶服務部，有乜嘢可以幫到你？ | nei5 hou2 ni1 dou6 hai6 haak3 wu6 fuk6 mou6 bou6 jau5 mat1 je5 ho2 ji5 bong1 dou2 nei5
 cmn: 您好，这里是客服中心，请问有什么可以帮您？ / 您好，這裡是客服中心，請問有什麼可以幫您？ | nin2 hao3 zhe4 li3 shi4 ke4 fu2 zhong1 xin1 qing3 wen4 you3 shen2 me5 ke3 yi3 bang1 nin2
-es: Buenos días, habla servicio al cliente. ¿En qué le puedo ayudar?
-note_es: Buenos días until noon, buenas tardes after. Habla servicio al cliente = this is customer service, the standard phone opening.
+es: Servicio al cliente, buenos días. ¿En qué le puedo ayudar?
+note_es: Buenos días until noon, buenas tardes after, buenas noches after dark.
 note: The standard opening line. Smile while you say it; people can hear it on the phone.
 
 > phrase: welcome
@@ -224,8 +224,8 @@ note: Follow with a time estimate so silence on the line doesn't feel like negle
 en: It will take about two minutes.
 yue: 大約要兩分鐘。 | daai6 joek3 jiu3 loeng5 fan1 zung1
 cmn: 大概需要两分钟。 / 大概需要兩分鐘。 | da4 gai4 xu1 yao4 liang3 fen1 zhong1
-es: Esto tomará unos dos minutos.
-note_es: Unos = about. Tardará unos dos minutos also works.
+es: Esto va a tardar unos dos minutos.
+note_es: Unos = about. Tardar = to take (time).
 note_yue: Use 兩 (not 二) before a measure word.
 note_cmn: Use 两 (not 二) before a measure word.
 
@@ -242,16 +242,16 @@ note_cmn: Days are counted with 天.
 en: The refund will reach your account in five to seven working days.
 yue: 退款會喺五至七個工作天內退返你個戶口。 | teoi3 fun2 wui5 hai2 ng5 zi3 cat1 go3 gung1 zok3 tin1 noi6 teoi3 faan1 nei5 go3 wu6 hau2
 cmn: 退款会在五到七个工作日内退回您的账户。 / 退款會在五到七個工作日內退回您的帳戶。 | tui4 kuan3 hui4 zai4 wu3 dao4 qi1 ge4 gong1 zuo4 ri4 nei4 tui4 hui2 nin2 de5 zhang4 hu4
-es: El reembolso llegará a su cuenta en cinco a siete días hábiles.
-note_es: Reembolso = refund. Días hábiles = working days.
+es: El reembolso llegará a su cuenta en un plazo de cinco a siete días hábiles.
+note_es: Reembolso = refund. Días hábiles = working days. En un plazo de = within.
 note: Always give a range and say "working days" so expectations are clear.
 
 > phrase: transfer
 en: I'll transfer you to the right department.
 yue: 我幫你轉駁去相關部門。 | ngo5 bong1 nei5 zyun2 bok3 heoi3 soeng1 gwaan1 bou6 mun4
 cmn: 我帮您转接到相关部门。 / 我幫您轉接到相關部門。 | wo3 bang1 nin2 zhuan3 jie1 dao4 xiang1 guan1 bu4 men2
-es: Le voy a transferir al departamento correcto.
-note_es: Transferir or comunicar: Le comunico con el área de facturación (billing).
+es: Lo voy a transferir al departamento correspondiente.
+note_es: La voy a transferir to a woman. Also Le comunico con el área de facturación (billing).
 note: Tell them who they'll speak to and why before you transfer.
 
 > phrase: call-back
@@ -356,8 +356,8 @@ en: I'll get a colleague who speaks Cantonese / Mandarin.
 yue: 我搵個識講廣東話嘅同事幫你。 | ngo5 wan2 go3 sik1 gong2 gwong2 dung1 waa2 ge3 tung4 si6 bong1 nei5
 cmn: 我找一位会说普通话的同事帮您。 / 我找一位會說普通話的同事幫您。 | wo3 zhao3 yi2 wei4 hui4 shuo1 pu3 tong1 hua4 de5 tong2 shi4 bang1 nin2
 es: Voy a buscar a un compañero que hable español.
-en_es: I'll get a colleague who speaks Spanish.
 note_es: Compañero, or compañera for a woman colleague. Hable (subjunctive) because the colleague isn't known yet.
+en_es: I'll get a colleague who speaks Spanish.
 note: The right move for complex or sensitive issues.
 
 @ dialogue: bad-line
@@ -387,8 +387,8 @@ who: them
 en: No, that's all. Thank you.
 yue: 冇喇，唔該晒。 | mou5 laa3 m4 goi1 saai3
 cmn: 没有了，谢谢。 / 沒有了，謝謝。 | mei2 you3 le5 xie4 xie5
-es: No, es todo. Gracias.
-note_es: Es todo = that's all. Also Nada más, gracias.
+es: No, eso es todo. Gracias.
+note_es: Eso es todo = that's all. Also Nada más, gracias.
 note: Your cue to close.
 
 > phrase: case-number
@@ -431,7 +431,7 @@ note: At the counter as the customer leaves.
 en: The receipt has been sent to your email.
 yue: 收據已經寄咗去你嘅電郵。 | sau1 geoi3 ji5 ging1 gei3 zo2 heoi3 nei5 ge3 din6 jau4
 cmn: 收据已经发到您的邮箱了。 / 收據已經發到您的郵箱了。 | shou1 ju4 yi3 jing1 fa1 dao4 nin2 de5 you2 xiang1 le5
-es: Le enviamos el recibo a su correo.
+es: Ya le enviamos el recibo a su correo.
 note_es: Correo = email. Revise su bandeja de entrada (check your inbox).
 note: Confirms the next step so they don't need to call back.
 

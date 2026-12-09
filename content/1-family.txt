@@ -183,8 +183,8 @@ note: The classic opener at reunions and holidays.
 en: How have you been lately?
 yue: 你最近點呀？ | nei5 zeoi3 gan6 dim2 aa3
 cmn: 您最近怎么样？ / 您最近怎麼樣？ | nin2 zui4 jin4 zen3 me5 yang4
-es: ¿Cómo ha estado?
-note_es: Ha estado (usted) for elders. With a cousin: ¿Cómo has estado?
+es: ¿Cómo has estado?
+note_es: Relatives use tú with younger family. To an elder: ¿Cómo ha estado?
 note: Easy follow-up after the title.
 note_yue: Expect 幾好 ("pretty good").
 note_cmn: Expect 挺好的 ("pretty good").
@@ -195,8 +195,8 @@ who: them
 en: Pretty good, and you?
 yue: 幾好呀，你呢？ | gei2 hou2 aa3 nei5 ne1
 cmn: 挺好的，你呢？ | ting3 hao3 de5 ni3 ne5
-es: Muy bien, ¿y tú?
-note_es: ¿Y tú? turns the question back. To an elder: ¿y usted?
+es: Muy bien, ¿y usted?
+note_es: ¿Y usted? turns the question back to an elder. With a cousin: ¿y tú?
 note: Turning the question back keeps the conversation going.
 note_yue: 呢 turns the question back: "and you?"
 note_cmn: 呢 turns the question back: "and you?"
@@ -205,8 +205,8 @@ note_cmn: 呢 turns the question back: "and you?"
 en: You look so healthy and energetic!
 yue: 你好精神呀！ | nei5 hou2 zing1 san4 aa3
 cmn: 您气色真好！ / 您氣色真好！ | nin2 qi4 se4 zhen1 hao3
-es: ¡Se ve muy bien, con mucha energía!
-note_es: Se ve (usted) = you look. A compliment elders appreciate.
+es: ¡Te ves muy bien, con mucha energía!
+note_es: What Grandma says to you. To an elder: ¡Se ve muy bien!
 note: The compliment elders like most. Avoid commenting on weight, even though relatives may comment on yours.
 
 @ dialogue: arriving
@@ -280,8 +280,8 @@ note_cmn: For working adults say 工作顺利 (gōngzuò shùnlì).
 en: Happy Mid-Autumn Festival!
 yue: 中秋節快樂！ | zung1 cau1 zit3 faai3 lok6
 cmn: 中秋节快乐！ / 中秋節快樂！ | zhong1 qiu1 jie2 kuai4 le4
-es: ¡Feliz Festival de Medio Otoño!
-note_es: Festival de Medio Otoño (or de la Luna) is the usual Spanish name.
+es: ¡Feliz Festival del Medio Otoño!
+note_es: Festival del Medio Otoño, or Festival de la Luna.
 note: Mooncakes, lanterns and family dinner on the 15th day of the 8th lunar month.
 
 > phrase: happy-birthday
@@ -356,7 +356,7 @@ note: Saying this to an auntie usually means food will appear in seconds.
 en: Everyone, let's eat!
 yue: 大家食飯喇！ | daai6 gaa1 sik6 faan6 laa3
 cmn: 大家吃饭吧！ / 大家吃飯吧！ | da4 jia1 chi1 fan4 ba5
-es: ¡A comer, todos!
+es: ¡Todos a comer!
 note_es: A comer = let's eat. Hosts also say ¡Siéntense, ya está la comida!
 note: Younger people traditionally invite each elder to eat by title first.
 note_yue: For example: 爺爺食飯，嫲嫲食飯…
@@ -437,8 +437,8 @@ who: them
 en: What kind of work are you doing now?
 yue: 你而家做緊乜嘢工呀？ | nei5 ji4 gaa1 zou6 gan2 mat1 je5 gung1 aa3
 cmn: 你现在做什么工作？ / 你現在做什麼工作？ | ni3 xian4 zai4 zuo4 shen2 me5 gong1 zuo4
-es: ¿En qué estás trabajando ahora?
-note_es: What you'll hear. Relatives use tú with younger family.
+es: ¿Y en qué trabajas ahora?
+note_es: What you'll hear. Trabajar en = to work in or as. Relatives use tú with younger family.
 note: Asked at every reunion. Keep your answer short and concrete.
 replies: work-hospital, work-busy
 
@@ -494,8 +494,8 @@ replies: will-tell-you
 en: Don't worry, when there's news I'll tell you first.
 yue: 唔使擔心，有消息一定話你知。 | m4 sai2 daam1 sam1 jau5 siu1 sik1 jat1 ding6 waa6 nei5 zi1
 cmn: 别担心，有消息一定告诉您。 / 別擔心，有消息一定告訴您。 | bie2 dan1 xin1 you3 xiao1 xi5 yi2 ding4 gao4 su5 nin2
-es: No se preocupe; si hay noticias, se lo digo primero a usted.
-note_es: Se lo digo a usted = I'll tell you (usted). With a cousin: no te preocupes, te aviso.
+es: No se preocupe; cuando haya noticias, usted es la primera en saberlo.
+note_es: To a grandfather or uncle: el primero. Cuando haya (subjunctive) = whenever there is.
 note: Warm and polite, and it ends the question gracefully.
 
 > phrase: lost-weight
@@ -576,8 +576,8 @@ note_cmn: 看 here means "visit" someone; use 您 for elders.
 en: I'll give you a call.
 yue: 我打電話畀你。 | ngo5 daa2 din6 waa2 bei2 nei5
 cmn: 我给您打电话。 / 我給您打電話。 | wo3 gei3 nin2 da3 dian4 hua4
-es: Yo le llamo.
-note_es: Le llamo (to usted) = I'll call you. In Mexico you will also hear le hablo.
+es: Yo la llamo.
+note_es: La llamo = I'll call you (usted, a woman); lo llamo for a man. In Mexico also: le hablo. In Spain: le llamo.
 note_yue: "To you" (畀你) comes at the end.
 note_cmn: 给您 ("to you") comes before the verb.
 note_both: Cantonese puts "to you" (畀你) at the end; Mandarin puts 给您 before the verb.
@@ -625,7 +625,7 @@ note: Swap in any relative's title.
 en: Let's video call when I'm back home.
 yue: 我返到屋企同你視像。 | ngo5 faan1 dou3 uk1 kei2 tung4 nei5 si6 zoeng6
 cmn: 我回家以后跟您视频。 / 我回家以後跟您視頻。 | wo3 hui2 jia1 yi3 hou4 gen1 nin2 shi4 pin2
-es: Cuando llegue a casa, hacemos videollamada.
+es: Cuando regrese a casa, hacemos una videollamada.
 note_es: Videollamada = video call. Many grandparents use WhatsApp.
 note: Many grandparents video call on WeChat or WhatsApp.
 note_yue: 視像 means video call.

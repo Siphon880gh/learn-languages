@@ -72,7 +72,7 @@ en: This one, please.
 yue: 呢個，唔該。 | ni1 go3 m4 goi1
 cmn: 这个，谢谢。 / 這個，謝謝。 | zhe4 ge5 xie4 xie5
 es: Este, por favor.
-note_es: Point as you say it. Esta for a feminine noun (esta camisa); este alone is fine when pointing.
+note_es: Point as you say it. Esta for a feminine noun (esta camisa). If you don't know the word: esto.
 note: Pointing plus "this one" gets you through most menus and shops.
 
 > phrase: no-thanks
@@ -187,8 +187,8 @@ replies: hear-anything-else
 en: One basket of shrimp dumplings, please.
 yue: 唔該，一籠蝦餃。 | m4 goi1 jat1 lung4 haa1 gaau2
 cmn: 请来一笼虾饺。 / 請來一籠蝦餃。 | qing3 lai2 yi4 long2 xia1 jiao3
-es: Una canasta de dumplings de camarón, por favor.
-note_es: Canasta or cestita = basket. Dim sum dishes keep their names; camarón is shrimp (gamba in Spain).
+es: Una orden de dumplings de camarón, por favor.
+note_es: Una orden = one serving (in Spain: una ración). Dim sum dishes keep their names; camarón is gamba in Spain.
 note: The classic dim sum order.
 note_yue: 籠 is the bamboo steamer basket. 燒賣 (siu1 maai2) and 叉燒包 (caa1 siu1 baau1) are the other classics.
 note_cmn: 笼 is the bamboo steamer basket. 烧卖 (shāomài) and 叉烧包 (chāshāobāo) are the other classics.
@@ -199,7 +199,7 @@ en: Could we have some more water?
 yue: 唔該，畀多啲水。 | m4 goi1 bei2 do1 di1 seoi2
 cmn: 请再给我们一点水。 / 請再給我們一點水。 | qing3 zai4 gei3 wo3 men5 yi4 dian3 shui3
 es: ¿Nos trae más agua, por favor?
-note_es: Nos trae = could you bring us. Agua natural is still water; con gas is sparkling.
+note_es: Agua sin gas = still; con gas = sparkling. Natural can mean room temperature (Spain) or plain, unflavoured (Mexico).
 note: Hot water or tea is the default.
 note_yue: Ask for 凍水 (dung3 seoi2) if you want it cold.
 note_cmn: Ask for 冰水 (bīng shuǐ) if you want it cold.
@@ -651,8 +651,8 @@ who: them
 en: This price is already very cheap.
 yue: 呢個價錢已經好平喇。 | ni1 go3 gaa3 cin4 ji5 ging1 hou2 peng4 laa3
 cmn: 这个价钱已经很便宜了。 / 這個價錢已經很便宜了。 | zhe4 ge5 jia4 qian2 yi3 jing1 hen3 pian2 yi2 le5
-es: Ese precio ya es muy barato.
-note_es: The seller's answer to bargaining. Smile and try once more, or say Está bien.
+es: Ya se lo estoy dejando muy barato.
+note_es: The seller's answer to bargaining: I'm already giving it to you very cheap. Smile and try once more, or say Está bien.
 note: The usual first answer to haggling. Smile and try once more, or say thanks and walk on.
 
 > phrase: hear-fitting-room

@@ -22,8 +22,8 @@ en: Do you speak Cantonese or Mandarin?
 yue: 你講廣東話定普通話呀？ | nei5 gong2 gwong2 dung1 waa2 ding6 pou2 tung1 waa2 aa3
 cmn: 您说广东话还是普通话？ / 您說廣東話還是普通話？ | nin2 shuo1 guang3 dong1 hua4 hai2 shi4 pu3 tong1 hua4
 es: ¿Habla español o inglés?
-en_es: Do you speak Spanish or English?
 note_es: Ask this first. Some patients from Mexico or Guatemala speak an Indigenous language first: ask ¿Habla otro idioma?
+en_es: Do you speak Spanish or English?
 note: Ask this before anything else.
 note_yue: Many older patients from Guangdong or Hong Kong prefer Cantonese; others speak Taishanese or another variety.
 note_cmn: Most patients from the mainland or Taiwan speak Mandarin; some older patients prefer a regional language.
@@ -35,8 +35,8 @@ en: I speak Cantonese.
 yue: 我講廣東話。 | ngo5 gong2 gwong2 dung1 waa2
 cmn: 我说广东话。 / 我說廣東話。 | wo3 shuo1 guang3 dong1 hua4
 es: Hablo español.
-en_es: I speak Spanish.
 note_es: What you may hear back. Ask for a Spanish interpreter (intérprete de español).
+en_es: I speak Spanish.
 note: What you may hear back. Ask for an interpreter in that language specifically.
 note_yue: A Mandarin interpreter may not be understood by a Cantonese speaker.
 note_cmn: A Cantonese speaker may not understand a Mandarin interpreter; ask for a Cantonese one.
@@ -47,8 +47,8 @@ en: I speak Mandarin.
 yue: 我講普通話。 | ngo5 gong2 pou2 tung1 waa2
 cmn: 我说普通话。 / 我說普通話。 | wo3 shuo1 pu3 tong1 hua4
 es: Hablo un poco de inglés.
-en_es: I speak a little English.
 note_es: What you may hear back. A little English is not enough for care: still offer the interpreter.
+en_es: I speak a little English.
 note: What you may hear back.
 note_yue: 普通話 is the word for Mandarin.
 note_cmn: In Taiwan it's often called 國語 (guóyǔ); same language.
@@ -100,8 +100,8 @@ note_cmn: 出生日期 is "date of birth".
 en: I'll be right back.
 yue: 我好快返嚟。 | ngo5 hou2 faai3 faan1 lei4
 cmn: 我马上回来。 / 我馬上回來。 | wo3 ma3 shang4 hui2 lai2
-es: Ahorita regreso.
-note_es: Ahorita (Mexico) = in a moment. Elsewhere: Ya vuelvo or Enseguida regreso.
+es: Regreso en un momento.
+note_es: Clear and calm. Ahorita regreso is common in Mexico but vague: ahorita can mean much later.
 note: Reassures patients that you haven't forgotten them.
 
 @ dialogue: first-meeting
@@ -140,8 +140,8 @@ note: Follow with "please point to it".
 en: Please point to where it hurts.
 yue: 唔該指畀我睇邊度痛。 | m4 goi1 zi2 bei2 ngo5 tai2 bin1 dou6 tung3
 cmn: 请指给我看哪里疼。 / 請指給我看哪裡疼。 | qing3 zhi3 gei3 wo3 kan4 na3 li3 teng2
-es: Por favor, señale dónde le duele.
-note_es: Señale (usted) = point. Pointing avoids body-part vocabulary mistakes.
+es: Por favor, señáleme dónde le duele.
+note_es: Señáleme (usted) = point for me. Pointing avoids body-part vocabulary mistakes.
 note: Pointing avoids body-part vocabulary entirely.
 
 > phrase: hurt-here
@@ -156,7 +156,7 @@ note: Touch gently or point while you ask.
 en: From zero to ten, ten being the worst pain, how bad is it?
 yue: 由零到十，十係最痛，你有幾痛？ | jau4 ling4 dou3 sap6 sap6 hai6 zeoi3 tung3 nei5 jau5 gei2 tung3
 cmn: 从零到十，十是最疼，您有多疼？ / 從零到十，十是最疼，您有多疼？ | cong2 ling2 dao4 shi2 shi2 shi4 zui4 teng2 nin2 you3 duo1 teng2
-es: Del cero al diez, donde diez es el peor dolor, ¿cuánto le duele?
+es: Del cero al diez, donde cero es sin dolor y diez es el peor dolor, ¿cuánto le duele?
 note_es: Show a printed pain scale too. Listen for a number.
 note: Show a printed 0–10 scale or faces scale at the same time if you have one.
 
@@ -326,16 +326,16 @@ note: Put the call bell in their hand and let them try it while you watch.
 en: Please don't get out of bed by yourself.
 yue: 唔好自己落床。 | m4 hou2 zi6 gei2 lok6 cong4
 cmn: 请不要自己下床。 / 請不要自己下床。 | qing3 bu2 yao4 zi4 ji3 xia4 chuang2
-es: Por favor, no se levante de la cama solo.
-note_es: Sola for a woman. Llámeme para ayudarle = call me so I can help you.
+es: Por favor, no se levante de la cama sin ayuda.
+note_es: Sin ayuda = without help. Add Llámeme y le ayudo (call me and I'll help you).
 note: Fall prevention. Follow with the call-button phrase.
 
 > phrase: nothing-to-eat
 en: Nothing to eat or drink after midnight.
 yue: 半夜十二點之後唔好食嘢飲嘢。 | bun3 je6 sap6 ji6 dim2 zi1 hau6 m4 hou2 sik6 je5 jam2 je5
 cmn: 半夜十二点以后不要吃东西、喝水。 / 半夜十二點以後不要吃東西、喝水。 | ban4 ye4 shi2 er4 dian3 yi3 hou4 bu2 yao4 chi1 dong1 xi5 he1 shui3
-es: No coma ni beba nada después de la medianoche.
-note_es: Nada = nothing. Confirm with an interpreter before procedures.
+es: No coma ni tome nada, ni siquiera agua, después de la medianoche.
+note_es: Ni siquiera agua = not even water; patients often assume water is fine. Tomar is the everyday verb for drinking in Mexico. Confirm with an interpreter before procedures.
 note: Before procedures. Confirm understanding with an interpreter; NPO mistakes can cancel surgery.
 
 @ dialogue: blood-draw
@@ -451,8 +451,8 @@ note: A natural opener on morning rounds.
 en: Do you wear glasses or a hearing aid?
 yue: 你有冇戴眼鏡或者助聽器？ | nei5 jau5 mou5 daai3 ngaan5 geng2 waak6 ze2 zo6 ting3 hei3
 cmn: 您戴眼镜或者助听器吗？ / 您戴眼鏡或者助聽器嗎？ | nin2 dai4 yan3 jing4 huo4 zhe3 zhu4 ting1 qi4 ma5
-es: ¿Usa lentes o aparato para oír?
-note_es: Lentes in Latin America; gafas in Spain. Aparato para oír or audífono = hearing aid. Communication works much better once these are on.
+es: ¿Usa lentes o aparato auditivo?
+note_es: Lentes in Latin America; gafas in Spain. Aparato auditivo = hearing aid; audífono also means hearing aid but can mean earphones. Communication works much better once these are on.
 note: Communication works much better once these are on.
 note_cmn: 镜 in 眼镜 is often light: yǎnjing.
 

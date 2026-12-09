@@ -75,3 +75,16 @@ test('idsFor covers meaning, romanization and every character in both languages'
   assert.strictEqual(ids.length, 2 + 4 + 2 + 4);
   for (const id of ids) assert.ok(Q.fromId(id, env(1)), id);
 });
+
+test('build: studying one language asks only that language', () => {
+  for (const only of ['yue', 'cmn']) {
+    const qs = Q.build(pool, {}, 8, Object.assign(env(3), { langs: [only] }));
+    assert.strictEqual(qs.length, 8);
+    assert.ok(qs.every((q) => q.lang === only), only);
+  }
+});
+
+test('idsFor can be limited to the studied languages', () => {
+  const ids = Q.idsFor(pool[0], ['cmn']);
+  assert.ok(ids.length > 0 && ids.every((id) => id.split(':')[2] === 'cmn'));
+});

@@ -79,9 +79,9 @@
   }
 
   /** Every question id a phrase can produce (one tone question per character position). */
-  function idsFor(p) {
+  function idsFor(p, langs) {
     var out = [];
-    ['yue', 'cmn'].forEach(function (lang) {
+    (langs && langs.length ? langs : ['yue', 'cmn']).forEach(function (lang) {
       out.push('meaning:' + p.id + ':' + lang);
       out.push('rom:' + p.id + ':' + lang);
       hanIndexes(p[lang]).forEach(function (i) { out.push('tone:' + p.id + ':' + lang + ':' + i); });
@@ -91,7 +91,7 @@
 
   /**
    * A quick check of `n` questions for a scenario: prefer phrases you have practiced, then the first phrases in order.
-   * Mixes types and alternates languages so both get equal weight.
+   * Mixes types and alternates the studied languages (env.langs, default Cantonese and Mandarin) so each gets equal weight.
    */
   function build(scenarioPhrases, practiced, n, env) {
     var rnd = env.rnd || Math.random;
@@ -101,8 +101,9 @@
     var chosen = shuffle(done, rnd).concat(rest).slice(0, n);
     while (chosen.length < n && scenarioPhrases.length) chosen.push(scenarioPhrases[chosen.length % scenarioPhrases.length]);
     var out = [];
+    var langs = env.langs && env.langs.length ? env.langs : ['yue', 'cmn'];
     chosen.forEach(function (p, k) {
-      var lang = k % 2 === 0 ? 'yue' : 'cmn';
+      var lang = langs[k % langs.length];
       var type = TYPES[k % 3];
       var id;
       if (type === 'tone') {

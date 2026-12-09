@@ -159,7 +159,8 @@
   }
 
   /* ---- IndexedDB thread store {key, url, label, updatedAt}; falls back to memory if IndexedDB is blocked ---- */
-  var DB_NAME = 'learn-chinese';
+  var DB_NAME = 'learn-languages';
+  var OLD_DB_NAME = 'learn-chinese';
   var STORE = 'threads';
   var memory = {};
   var dbPromise = null;
@@ -174,12 +175,41 @@
           var db = req.result;
           if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'key' });
         };
-        req.onsuccess = function () { resolve(req.result); };
+        req.onsuccess = function () { copyOldThreads(req.result, function () { resolve(req.result); }); };
         req.onerror = function () { resolve(null); };
         req.onblocked = function () { resolve(null); };
       } catch (e) { resolve(null); }
     });
     return dbPromise;
+  }
+
+  /* Saved chats from the app's old name (Learn Chinese) are copied once into this database. The old database is opened
+   * only if it exists (an upgrade from version 0 means it does not, so that open is aborted and nothing is created). */
+  var THREADS_DONE = 'learn-languages-threads-migrated-v1';
+  function copyOldThreads(db, done) {
+    var ls = null;
+    try { ls = typeof localStorage !== 'undefined' ? localStorage : null; } catch (e) { ls = null; }
+    try { if (!ls || ls.getItem(THREADS_DONE)) return done(); } catch (e) { return done(); }
+    function finish() { try { ls.setItem(THREADS_DONE, '1'); } catch (e) { /* private mode */ } done(); }
+    try {
+      var req = indexedDB.open(OLD_DB_NAME);
+      req.onupgradeneeded = function (ev) { if (!ev.oldVersion) req.transaction.abort(); };
+      req.onerror = function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); finish(); };
+      req.onsuccess = function () {
+        var old = req.result;
+        if (!old.objectStoreNames.contains(STORE)) { old.close(); return finish(); }
+        var all = old.transaction(STORE, 'readonly').objectStore(STORE).getAll();
+        all.onerror = function () { old.close(); finish(); };
+        all.onsuccess = function () {
+          old.close();
+          var recs = all.result || [];
+          if (!recs.length) return finish();
+          var t = db.transaction(STORE, 'readwrite'), st = t.objectStore(STORE);
+          recs.forEach(function (r) { st.put(r); });
+          t.oncomplete = finish; t.onerror = finish;
+        };
+      };
+    } catch (e) { finish(); }
   }
 
   function tx(mode, fn) {

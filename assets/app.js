@@ -86,7 +86,8 @@
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>',
     info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg>',
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h8"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg>',
-    talk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.2 4 19.5l3.1-1.2A8 8 0 1 0 5 16.2z"/></svg>'
+    talk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.2 4 19.5l3.1-1.2A8 8 0 1 0 5 16.2z"/></svg>',
+    grammar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="5" rx="1.5"/><rect x="14" y="5" width="7" height="5" rx="1.5"/><rect x="8.5" y="15" width="7" height="5" rx="1.5"/><path d="M6.5 10v2.5h11V10M12 12.5V15"/></svg>'
   };
 
   /* ---------- data ---------- */
@@ -217,6 +218,11 @@
       '<a role="menuitem" class="menu-item chat-new" href="' + esc(fresh) + '" target="_blank" rel="noopener">Start a new chat</a>' +
       '<button role="menuitem" type="button" class="menu-item chat-forget">Forget the saved chat</button>' +
       '</div></div>';
+  }
+
+  /* Grammar analysis: a plain link that opens ChatGPT with the prompt in ?m= (no saved thread, it is a one-off read). */
+  function grammarLink(prompt, label) {
+    return '<a class="btn grammar-link" data-grammar href="' + esc(G.grammarUrl(prompt)) + '" target="_blank" rel="noopener">' + ICONS.grammar + '<span>' + esc(label) + '</span></a>';
   }
 
   function hydrateChat(root) {
@@ -497,7 +503,11 @@
       (other !== text ? '<p class="alt-script" lang="' + LANG[lang].htmlLang[prefs.script[lang] === 'simp' ? 'trad' : 'simp'] + '"><span class="muted" lang="en">' + (prefs.script[lang] === 'simp' ? 'Traditional' : 'Simplified') + ':</span> ' + esc(other) + '</p>' : '') +
       '<div class="actions"><button type="button" class="btn primary" data-say="' + lang + '" data-text="' + esc(text) + '">' + ICONS.play + 'Listen</button>' +
       '<button type="button" class="btn" data-say="' + lang + '" data-slow="1" data-text="' + esc(text) + '">' + ICONS.slow + 'Slow</button>' +
-      chatButton(G.threadKey('phrase', p.id, lang), prompt, 'Practice with ChatGPT') + '</div>' +
+      chatButton(G.threadKey('phrase', p.id, lang), prompt, 'Practice with ChatGPT') +
+      grammarLink(G.grammarPrompt({
+        lang: lang, text: text, other: other, en: p.en, note: p.note, scenario: sc.title,
+        readings: [{ name: systemById(lang, systems[0]).short, value: romLine(lang, side, systems[0]) }]
+      }), 'Explain the grammar') + '</div>' +
       '<dl class="lines">' + systems.map(function (s) { return '<div><dt>' + sysLink(lang, s, systemById(lang, s).short) + '</dt><dd>' + esc(romLine(lang, side, s)) + '</dd></div>'; }).join('') + '</dl>' +
       '</section>';
   }
@@ -514,12 +524,16 @@
   }
 
   /* A topic's conversation: each line in both languages, linked to its phrase page. */
-  function dialogueCard(d) {
+  function dialogueCard(d, scTitle) {
+    var grammar = LANGS.map(function (L) {
+      var prompt = G.dialogueGrammarPrompt({ lang: L.id, title: d.title, scenario: scTitle, lines: d.lines.map(function (l) { return { who: l.who, text: scriptText(l[L.id], L.id), en: l.en }; }) });
+      return '<a class="btn small grammar-link" data-grammar="' + L.id + '" href="' + esc(G.grammarUrl(prompt)) + '" target="_blank" rel="noopener" aria-label="Explain the ' + L.name + ' grammar of this conversation in ChatGPT">' + ICONS.grammar + '<span class="lang-badge mini">' + L.short + '</span>Grammar</a>';
+    }).join('');
     var plays = LANGS.map(function (L) {
       var text = d.lines.map(function (l) { return scriptText(l[L.id], L.id); }).join(' ');
       return '<button type="button" class="btn small" data-say="' + L.id + '" data-text="' + esc(text) + '">' + ICONS.play + '<span class="lang-badge mini">' + L.short + '</span>Play</button>';
     }).join('');
-    return '<section class="dialogue" aria-labelledby="dl-' + esc(d.id) + '"><header class="dl-head"><div><p class="eyebrow">Conversation</p><h3 id="dl-' + esc(d.id) + '">' + esc(d.title) + '</h3>' + (d.blurb ? '<p class="muted">' + esc(d.blurb) + '</p>' : '') + '</div><div class="dl-play">' + plays + '</div></header>' +
+    return '<section class="dialogue" aria-labelledby="dl-' + esc(d.id) + '"><header class="dl-head"><div><p class="eyebrow">Conversation</p><h3 id="dl-' + esc(d.id) + '">' + esc(d.title) + '</h3>' + (d.blurb ? '<p class="muted">' + esc(d.blurb) + '</p>' : '') + '</div><div class="dl-play">' + plays + grammar + '</div></header>' +
       '<ol class="dl-lines">' + d.lines.map(function (l) {
         var inner = '<span class="dl-who ' + l.who + '">' + (l.who === 'you' ? 'You' : 'Them') + '</span><span class="dl-en">' + esc(l.en) + '</span>' +
           LANGS.map(function (L) { return '<span class="dl-zh lang-' + L.id + '"><span lang="' + htmlLang(L.id) + '" class="dl-chars">' + esc(scriptText(l[L.id], L.id)) + '</span><span class="dl-rom">' + esc(romLine(L.id, l[L.id], prefs.systems[L.id][0])) + '</span></span>'; }).join('');
@@ -813,7 +827,7 @@
       sc.topics.map(function (t) {
         return '<section class="topic" id="t-' + esc(t.id) + '"><h2 data-rt-cat="' + esc(sc.title + ' > ' + t.title) + '">' + esc(t.title) + '</h2>' + (t.blurb ? '<p class="muted">' + esc(t.blurb) + '</p>' : '') +
           '<div class="rows">' + t.phrases.map(function (p) { return miniRow(p.id); }).join('') + '</div>' +
-          (t.dialogues || []).map(dialogueCard).join('') + '</section>';
+          (t.dialogues || []).map(function (d) { return dialogueCard(d, sc.title); }).join('') + '</section>';
       }).join('') +
       '</div></div>';
     focusHash();

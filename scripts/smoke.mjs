@@ -107,6 +107,13 @@ async function run() {
   check((await page.locator('.lang-yue .ruby').textContent()).indexOf('讲') >= 0, 'Cantonese switches to Simplified');
   await page.click('.lang-yue [data-script="yue:trad"]');
   check(await page.locator('.lang-yue .chat-main').getAttribute('href').then((h) => h.startsWith('https://chatgpt.com/?prompt=')), 'phrase ChatGPT link uses ?prompt=');
+  {
+    const gHref = await page.locator('.lang-yue [data-grammar]').getAttribute('href');
+    const gm = new URL(gHref).searchParams.get('m') || '';
+    check(gHref.startsWith('https://chatgpt.com/?m=') && /Sentence level/.test(gm) && /Phrase level/.test(gm) && gm.indexOf('可唔可以講慢少少呀') >= 0, 'phrase grammar link opens ChatGPT with the analysis prompt in ?m=');
+    const cmnM = new URL(await page.locator('.lang-cmn [data-grammar]').getAttribute('href')).searchParams.get('m') || '';
+    check(/Mandarin sentence/.test(cmnM) && cmnM.indexOf('说慢一点') >= 0, 'Mandarin grammar link carries the Mandarin phrase');
+  }
   if (shots) await page.screenshot({ path: path.join(shotDir, 'phrase-desktop.png'), fullPage: true });
   const pagerKids = await page.locator('.pager').evaluate((nav) => Array.from(nav.children).map((el) => el.hasAttribute('data-prev') ? 'prev' : el.hasAttribute('data-next') ? 'next' : el.hasAttribute('data-phrase-list') ? 'list' : 'pad'));
   check(pagerKids[1] === 'list', 'phrase list button sits between previous and next');
@@ -191,6 +198,10 @@ async function run() {
     await pg.goto(base + 'index.php?view=scenario&id=family'); await ready(pg);
     check(await pg.locator('.dialogue').count() === 6, 'family shows a conversation for each of its 6 topics');
     check(await pg.locator('.dialogue').first().locator('.dl-line a').count() >= 3, 'conversation lines link to their phrases');
+    {
+      const dm = new URL(await pg.locator('.dialogue').first().locator('[data-grammar="yue"]').getAttribute('href')).searchParams.get('m') || '';
+      check(/Cantonese conversation/.test(dm) && /1\. (Me|Them): /.test(dm) && /Phrase level/.test(dm), 'conversation grammar link lists each line in ?m=');
+    }
     if (shots) { await pg.locator('.dialogue').first().scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(shotDir, 'dialogue.png') }); }
     await pg.goto(base + 'index.php?view=quiz&id=travel'); await ready(pg);
     let answered = 0;

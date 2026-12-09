@@ -88,3 +88,52 @@ test('idsFor can be limited to the studied languages', () => {
   const ids = Q.idsFor(pool[0], ['cmn']);
   assert.ok(ids.length > 0 && ids.every((id) => id.split(':')[2] === 'cmn'));
 });
+
+// ---- Spanish (L4): meaning, stressed syllable, missing written accent
+const S = require('../assets/spanish.js');
+const envEs = (seed) => Object.assign(env(seed), { S, langs: ['es'] });
+
+test('Spanish meaning question reads the Spanish line and offers English', () => {
+  const q = Q.fromId('meaning:family.speak-slowly:es', envEs(1));
+  assert.strictEqual(q.lang, 'es');
+  assert.strictEqual(q.answer, 'Could you say that a little more slowly?');
+  assert.strictEqual(q.options.length, 4);
+});
+
+test('Spanish stress question: pick the stressed syllable of a word, answer is its index', () => {
+  // ¿Podría hablar un poco más despacio?  words: Podría(0) hablar(1) un(2) poco(3) más(4) despacio(5)
+  const q = Q.fromId('stress:family.speak-slowly:es:0', envEs(2));
+  assert.strictEqual(q.word, 'Podría');
+  assert.deepStrictEqual(q.syl, ['Po', 'drí', 'a']);
+  assert.deepStrictEqual(q.options, ['0', '1', '2']);
+  assert.strictEqual(q.answer, '1');
+  assert.strictEqual(q.reason, 'accent');
+  const d = Q.fromId('stress:family.speak-slowly:es:5', envEs(2));
+  assert.strictEqual(d.answer, '1'); // des·PA·cio
+  assert.strictEqual(d.reason, 'vowel-n-s');
+  assert.strictEqual(Q.fromId('stress:family.speak-slowly:es:2', envEs(2)), null, 'one-syllable words have no stress question');
+});
+
+test('Spanish accent question: pick the right spelling among the word without its accent and with a wrong one', () => {
+  const q = Q.fromId('accent:family.speak-slowly:es:0', envEs(3));
+  assert.strictEqual(q.answer, 'Podría');
+  assert.ok(q.options.includes('Podria'));
+  assert.ok(q.options.length >= 3 && new Set(q.options).size === q.options.length);
+  q.options.filter((o) => o !== 'Podría').forEach((o) => assert.notStrictEqual(o, 'Podría'));
+  assert.strictEqual(Q.fromId('accent:family.speak-slowly:es:1', envEs(3)), null, 'hablar has no written accent');
+});
+
+test('idsFor and build cover Spanish with its own question types', () => {
+  const p = byId['family.speak-slowly'];
+  const ids = Q.idsFor(p, ['es'], S);
+  assert.ok(ids.includes('meaning:family.speak-slowly:es'));
+  assert.ok(ids.includes('stress:family.speak-slowly:es:0'));
+  assert.ok(ids.includes('accent:family.speak-slowly:es:0'));
+  assert.ok(!ids.some((id) => /^(rom|tone):/.test(id)));
+  const qs = Q.build(pool, {}, 9, envEs(4));
+  assert.strictEqual(qs.length, 9);
+  assert.ok(qs.every((x) => x.lang === 'es'));
+  assert.deepStrictEqual([...new Set(qs.map((x) => x.type))].sort(), ['accent', 'meaning', 'stress']);
+  const mix = Q.build(pool, {}, 8, Object.assign(envEs(5), { langs: ['yue', 'es'] }));
+  assert.deepStrictEqual([...new Set(mix.map((x) => x.lang))].sort(), ['es', 'yue']);
+});

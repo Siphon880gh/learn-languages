@@ -1,0 +1,362 @@
+# scenario: travel
+title: Travel
+blurb: Order food, get around, shop and get help.
+order: 2
+
+## topic: basics
+title: Travel basics
+blurb: The ten phrases you'll use every single day of a trip.
+
+> phrase: excuse-me
+en: Excuse me… (to get someone's attention)
+note: Opens almost any request politely.
+
+> phrase: thank-you-service
+en: Thank you! (for a service or small favour)
+
+> phrase: dont-understand
+en: Sorry, I don't understand.
+
+> phrase: speak-english
+en: Do you speak English?
+
+> phrase: how-much
+en: How much is it?
+note: Point at the item while you ask.
+
+> phrase: where-toilet
+en: Where is the restroom?
+
+> phrase: this-one
+replies: hear-anything-else
+en: This one, please.
+note: Pointing plus "this one" gets you through most menus and shops.
+
+> phrase: no-thanks
+en: No, thank you.
+note: Polite way to turn down an offer, a flyer or an extra bag.
+
+> phrase: write-it-down
+replies: hear-no-problem
+en: Could you write it down for me?
+note: Handy for addresses and prices; you can then paste the characters into a map app.
+
+> phrase: i-am-tourist
+en: I'm a tourist. It's my first time here.
+note: People are often extra patient once they know.
+
+@ dialogue: market-stall
+title: At a market stall
+blurb: When English runs out.
+- you: =excuse-me
+- you: =speak-english
+- you: =dont-understand
+- you: =write-it-down
+- them: =hear-no-problem
+- you: =thank-you-service
+
+## topic: food
+title: Restaurants and ordering
+blurb: Get a table, order, handle spice and allergies, and pay.
+
+> phrase: table-for-two
+replies: hear-how-many
+en: A table for two, please.
+note: Just say the number of people.
+
+> phrase: menu-please
+en: Could I see the menu, please?
+note: Many places now use a QR code instead of a paper menu.
+
+> phrase: recommend
+en: What do you recommend?
+
+> phrase: not-spicy
+en: Not spicy, please.
+
+> phrase: allergy-peanut
+en: I'm allergic to peanuts.
+note: Show it written down too if the allergy is serious.
+
+> phrase: vegetarian
+en: I'm vegetarian.
+note: Ask about hidden meat stock too.
+
+> phrase: pot-of-tea
+en: A pot of pu'er tea, please.
+
+> phrase: har-gow
+replies: hear-anything-else
+en: One basket of shrimp dumplings, please.
+note: The classic dim sum order.
+
+> phrase: more-water
+replies: hear-no-problem
+en: Could we have some more water?
+note: Hot water or tea is the default.
+
+> phrase: bill-please
+replies: hear-cash-or-card
+en: The bill, please.
+note: Tipping isn't expected in most places.
+
+> phrase: pay-card
+replies: hear-cash-only, hear-cash-or-card
+en: Can I pay by card?
+
+@ dialogue: dim-sum
+title: Dim sum lunch
+blurb: Seated, served and paid.
+- them: =hear-how-many
+- you: =table-for-two
+- you: =pot-of-tea
+- you: =har-gow
+- them: =hear-anything-else
+- you: =bill-please
+- them: =hear-cash-or-card
+- you: =pay-card
+
+## topic: getting-around
+title: Getting around
+blurb: Directions, the subway, taxis and buses.
+
+> phrase: how-get-to
+replies: hear-go-straight, hear-ten-minutes
+en: How do I get to the MTR station?
+
+> phrase: is-it-far
+replies: hear-ten-minutes
+en: Is it far from here?
+note: Listen for "very close" or a number of minutes' walk.
+
+> phrase: go-to-address
+en: Please take me to this address.
+note: Show the driver the address written down.
+
+> phrase: stop-here
+en: Please stop here.
+
+> phrase: turn-left
+en: Turn left at the corner, please.
+
+> phrase: which-exit
+en: Which exit should I take?
+note: Big stations have lettered exits (A1, B2). Signs list landmarks for each exit.
+
+> phrase: which-bus
+en: Which bus goes to the airport?
+
+> phrase: how-long
+replies: hear-ten-minutes
+en: How long does it take?
+note: Listen for a number of minutes.
+
+> phrase: one-ticket
+en: One ticket to Shenzhen, please.
+
+> phrase: lost
+replies: hear-what-happened, hear-go-straight
+en: I'm lost. Can you help me?
+
+@ dialogue: find-station
+title: Finding the station
+blurb: Ask, listen for the turn, check the distance.
+- you: =excuse-me
+- you: =how-get-to
+- them: =hear-go-straight
+- you: =is-it-far
+- them: =hear-ten-minutes
+- you: =thank-you-service
+
+## topic: shopping
+title: Shopping and markets
+blurb: Browse, ask for sizes, bargain at markets and pay.
+
+> phrase: just-looking
+en: I'm just looking, thanks.
+note: Stops an eager salesperson politely.
+
+> phrase: too-expensive
+replies: hear-best-price
+en: That's too expensive. Can you make it cheaper?
+note: Fine at street markets and night markets, not in malls or supermarkets.
+
+> phrase: try-on
+replies: hear-fitting-room
+en: Can I try it on?
+
+> phrase: bigger-size
+replies: hear-sold-out
+en: Do you have a bigger size?
+
+> phrase: other-colour
+replies: hear-sold-out
+en: Do you have it in another colour?
+
+> phrase: ill-take-it
+replies: hear-cash-or-card
+en: I'll take it.
+note: Short and clear.
+
+> phrase: need-bag
+en: I need a bag, please.
+note: Plastic bags usually cost a small fee.
+
+> phrase: receipt
+en: Can I have a receipt?
+
+> phrase: discount
+replies: hear-best-price
+en: Is there any discount?
+note: Discounts are stated as the share you pay, not the share you save.
+
+> phrase: open-hours
+replies: hear-close-at-ten
+en: What time do you close?
+
+@ dialogue: jacket
+title: Buying a jacket
+blurb: Try it on, ask for a size, bargain once.
+- you: =try-on
+- them: =hear-fitting-room
+- you: =bigger-size
+- them: =hear-sold-out
+- you: =too-expensive
+- them: =hear-best-price
+- you: =ill-take-it
+- you: =need-bag
+
+## topic: help
+title: Hotel and getting help
+blurb: Check in, fix small problems, and get help in an emergency.
+
+> phrase: check-in
+replies: hear-passport-please
+en: Hi, I'd like to check in. I have a reservation.
+note: Have your passport ready.
+
+> phrase: wifi-password
+replies: hear-password-on-card
+en: What's the Wi-Fi password?
+
+> phrase: room-problem
+en: The air conditioning in my room isn't working.
+note: Swap in whatever is broken.
+
+> phrase: luggage
+replies: hear-no-problem
+en: Can I leave my luggage here?
+note: Useful after check-out before a late flight.
+
+> phrase: help
+replies: hear-what-happened
+en: Help!
+note: Only for real emergencies. It literally means "save life".
+
+> phrase: call-police
+en: Please call the police!
+note: Shout it loudly, then call the local emergency number.
+
+> phrase: lost-passport
+replies: hear-what-happened
+en: I've lost my passport.
+note: Go to the police for a report, then your consulate.
+
+> phrase: need-doctor
+en: I need a doctor.
+note: "See a doctor" is literally "look at doctor".
+
+> phrase: nearest-pharmacy
+en: Where's the nearest pharmacy?
+
+> phrase: feel-sick
+en: I don't feel well.
+note: The all-purpose way to say you're unwell, in a hotel, a taxi or a shop.
+
+@ dialogue: hotel-check-in
+title: Hotel check-in
+blurb: Passport, Wi-Fi and the bags.
+- you: =check-in
+- them: =hear-passport-please
+- you: =wifi-password
+- them: =hear-password-on-card
+- you: =luggage
+- them: =hear-no-problem
+
+## topic: hear
+title: What you'll hear back
+blurb: The answers that come back at restaurants, shops, hotels and on the street, so a reply doesn't stop you cold.
+
+> phrase: hear-how-many
+who: them
+en: How many people?
+note: The first thing a restaurant host asks. Hold up fingers as you answer.
+
+> phrase: hear-anything-else
+who: them
+en: Anything else?
+
+> phrase: hear-cash-or-card
+who: them
+en: Cash or card?
+
+> phrase: hear-cash-only
+who: them
+en: Sorry, we only take cash.
+note: Common at small eateries and market stalls. Keep some small notes and coins.
+
+> phrase: hear-go-straight
+who: them
+en: Go straight, then turn right.
+
+> phrase: hear-ten-minutes
+who: them
+en: About a ten-minute walk.
+note: Listen for the number before "minutes".
+
+> phrase: hear-sold-out
+who: them
+en: Sorry, it's sold out.
+
+> phrase: hear-best-price
+who: them
+en: This price is already very cheap.
+note: The usual first answer to haggling. Smile and try once more, or say thanks and walk on.
+
+> phrase: hear-fitting-room
+who: them
+en: The fitting room is over there.
+note: Expect a pointing hand.
+
+> phrase: hear-passport-please
+who: them
+en: May I see your passport, please?
+note: Heard at hotel check-in and border counters.
+
+> phrase: hear-password-on-card
+who: them
+en: The password is on the card.
+note: Hotels often hand over a small card with the room number and Wi-Fi details together.
+
+> phrase: hear-what-happened
+who: them
+en: What happened?
+note: What police, staff or passers-by ask first. Answer with one short phrase like "I lost my passport".
+
+> phrase: hear-close-at-ten
+who: them
+en: We close at ten.
+note: Shops say closing time as "close the door".
+
+> phrase: hear-no-problem
+who: them
+en: Sure, no problem.
+
+@ dialogue: lost-passport
+title: A lost passport
+blurb: Short phrases work best when you are stressed.
+- you: =help
+- them: =hear-what-happened
+- you: =lost-passport
+- you: =call-police
+- them: =hear-no-problem

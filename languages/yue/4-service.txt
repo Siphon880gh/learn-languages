@@ -1,0 +1,156 @@
+# scenario: service
+
+## topic: opening
+blurb_yue: Use 先生 / 小姐 with customers.
+
+> phrase: how-can-help
+yue: 你好，呢度係客戶服務部，有乜嘢可以幫到你？ | nei5 hou2 ni1 dou6 hai6 haak3 wu6 fuk6 mou6 bou6 jau5 mat1 je5 ho2 ji5 bong1 dou2 nei5
+
+> phrase: welcome
+yue: 歡迎光臨！ | fun1 jing4 gwong1 lam4
+
+> phrase: may-i-have-name
+yue: 請問點稱呼你呀？ | cing2 man6 dim2 cing1 fu1 nei5 aa3
+note_yue: Then use 陳先生 (Mr Chan) style.
+
+> phrase: mr-chan
+yue: 陳先生，今日有乜嘢可以幫到你？ | can4 sin1 saang1 gam1 jat6 jau5 mat1 je5 ho2 ji5 bong1 dou2 nei5
+note_yue: 陳 is Chan in Hong Kong spelling. Ms: 小姐 (siu2 ze2).
+
+> phrase: please-hold
+yue: 唔該等一等。 | m4 goi1 dang2 jat1 dang2
+
+> phrase: thanks-waiting
+yue: 多謝你耐心等候。 | do1 ze6 nei5 noi6 sam1 dang2 hau6
+
+> phrase: need-help
+yue: 我想問吓我張單。 | ngo5 soeng2 man6 haa5 ngo5 zoeng1 daan1
+note_yue: 單 = bill.
+
+> phrase: order-not-arrived
+yue: 我嘅訂單仲未到。 | ngo5 ge3 deng6 daan1 zung6 mei6 dou3
+
+## topic: verify
+
+> phrase: order-number
+yue: 可唔可以話我知你嘅訂單號碼？ | ho2 m4 ho2 ji5 waa6 ngo5 zi1 nei5 ge3 deng6 daan1 hou6 maa5
+note_yue: 訂單號碼 is "order number".
+
+> phrase: phone-number
+yue: 你嘅電話號碼係幾多號？ | nei5 ge3 din6 waa2 hou6 maa5 hai6 gei2 do1 hou6
+note_yue: 幾多號 asks "what number".
+
+> phrase: spell-it
+yue: 可唔可以串一次畀我聽？ | ho2 m4 ho2 ji5 cyun3 jat1 ci3 bei2 ngo5 teng1
+note_yue: 串 means "spell".
+
+> phrase: let-me-repeat
+yue: 我讀返一次確認吓。 | ngo5 duk6 faan1 jat1 ci3 kok3 jing6 haa5
+note_yue: For example: 九一二三，四五六七.
+
+> phrase: is-that-right
+yue: 啱唔啱呀？ | ngaam1 m4 ngaam1 aa3
+note_yue: Expect 啱 (yes, right) or 唔啱 (no).
+
+> phrase: yes-correct
+yue: 啱，冇錯。 | ngaam1 mou5 co3
+
+> phrase: email-address
+yue: 你嘅電郵地址係乜嘢？ | nei5 ge3 din6 jau4 dei6 zi2 hai6 mat1 je5
+note_yue: Hong Kong says 電郵.
+
+> phrase: date-of-birth-cs
+yue: 為咗保安，可唔可以確認你嘅出生日期？ | wai6 zo2 bou2 on1 ho2 m4 ho2 ji5 kok3 jing6 nei5 ge3 ceot1 sang1 jat6 kei4
+
+> phrase: last-four
+yue: 你張卡最後四個數字係乜嘢？ | nei5 zoeng1 kaat1 zeoi3 hau6 sei3 go3 sou3 zi6 hai6 mat1 je5
+
+## topic: solve
+
+> phrase: understand
+yue: 我明白你嘅感受。 | ngo5 ming4 baak6 nei5 ge3 gam2 sau6
+
+> phrase: sorry-inconvenience
+yue: 唔好意思，為你帶嚟不便。 | m4 hou2 ji3 si1 wai6 nei5 daai3 lei4 bat1 bin6
+note_yue: 不便 = inconvenience; 唔好意思 softens it.
+
+> phrase: let-me-check
+yue: 我而家幫你查吓。 | ngo5 ji4 gaa1 bong1 nei5 caa4 haa5
+
+> phrase: two-minutes
+yue: 大約要兩分鐘。 | daai6 joek3 jiu3 loeng5 fan1 zung1
+note_yue: Use 兩 (not 二) before a measure word.
+
+> phrase: shipped
+yue: 你嘅訂單已經寄出，大約三日內會到。 | nei5 ge3 deng6 daan1 ji5 ging1 gei3 ceot1 daai6 joek3 saam1 jat6 noi6 wui5 dou3
+note_yue: Days are counted with 日 (jat6).
+
+> phrase: refund
+yue: 退款會喺五至七個工作天內退返你個戶口。 | teoi3 fun2 wui5 hai2 ng5 zi3 cat1 go3 gung1 zok3 tin1 noi6 teoi3 faan1 nei5 go3 wu6 hau2
+
+> phrase: transfer
+yue: 我幫你轉駁去相關部門。 | ngo5 bong1 nei5 zyun2 bok3 heoi3 soeng1 gwaan1 bou6 mun4
+
+> phrase: call-back
+yue: 我今日之內會覆你電話。 | ngo5 gam1 jat6 zi1 noi6 wui5 fuk1 nei5 din6 waa2
+note_yue: 覆電話 means "return a call".
+
+> phrase: not-possible
+yue: 唔好意思，我哋做唔到，不過我可以咁樣幫你。 | m4 hou2 ji3 si1 ngo5 dei6 zou6 m4 dou2 bat1 gwo3 ngo5 ho2 ji5 gam2 joeng2 bong1 nei5
+
+> phrase: want-refund
+yue: 我想退錢。 | ngo5 soeng2 teoi3 cin2
+note_yue: Colloquially 退錢 ("return money"); the formal word is 退款.
+
+> phrase: speak-manager
+yue: 我要搵你哋經理。 | ngo5 jiu3 wan2 nei5 dei6 ging1 lei5
+
+## topic: clarify
+
+> phrase: line-bad
+yue: 唔好意思，條線唔係好清楚。 | m4 hou2 ji3 si1 tiu4 sin3 m4 hai6 hou2 cing1 co2
+
+> phrase: speak-up
+yue: 可唔可以講大聲少少？ | ho2 m4 ho2 ji5 gong2 daai6 seng1 siu2 siu2
+note_yue: 少少 ("a little") comes after the adjective.
+
+> phrase: cs-slowly
+yue: 麻煩你講慢少少。 | maa4 faan4 nei5 gong2 maan6 siu2 siu2
+note_yue: 麻煩你 means "may I trouble you".
+
+> phrase: one-moment
+yue: 等一等，我寫低先。 | dang2 jat1 dang2 ngo5 se2 dai1 sin1
+
+> phrase: in-english
+yue: 你想唔想用英文講？ | nei5 soeng2 m4 soeng2 jung6 jing1 man2 gong2
+
+> phrase: get-colleague
+yue: 我搵個識講廣東話嘅同事幫你。 | ngo5 wan2 go3 sik1 gong2 gwong2 dung1 waa2 ge3 tung4 si6 bong1 nei5
+
+## topic: closing
+
+> phrase: anything-else
+yue: 仲有冇其他嘢可以幫到你？ | zung6 jau5 mou5 kei4 taa1 je5 ho2 ji5 bong1 dou2 nei5
+
+> phrase: nothing-else
+yue: 冇喇，唔該晒。 | mou5 laa3 m4 goi1 saai3
+
+> phrase: case-number
+yue: 你嘅參考編號係三八二五。 | nei5 ge3 caam1 haau2 pin1 hou6 hai6 saam1 baat3 ji6 ng5
+note_yue: Use 二 (ji6) for digits in codes, 兩 for counting.
+
+> phrase: thanks-calling
+yue: 多謝你嘅來電。 | do1 ze6 nei5 ge3 loi4 din6
+
+> phrase: have-nice-day
+yue: 祝你有愉快嘅一日！ | zuk1 nei5 jau5 jyu4 faai3 ge3 jat1 jat6
+note_yue: 祝你有愉快嘅一日 is a word-for-word "have a nice day".
+
+> phrase: see-you-again
+yue: 多謝，歡迎再嚟！ | do1 ze6 fun1 jing4 zoi3 lei4
+
+> phrase: receipt-email
+yue: 收據已經寄咗去你嘅電郵。 | sau1 geoi3 ji5 ging1 gei3 zo2 heoi3 nei5 ge3 din6 jau4
+
+> phrase: sorry-again
+yue: 再次講聲唔好意思，多謝你嘅體諒。 | zoi3 ci3 gong2 seng1 m4 hou2 ji3 si1 do1 ze6 nei5 ge3 tai2 loeng6

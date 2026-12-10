@@ -66,6 +66,8 @@
     var k = key || 'note', st = normalize(study) || [], out = [];
     // The shared phrase note is about the Chinese lines; a shared blurb is about the setting, so it shows for everyone.
     if (p[k] && (k !== 'note' || st.some(function (id) { return byId(id).family === 'zh'; }))) out.push({ lang: null, text: p[k] });
+    // blurb_zh: detail for anyone studying Cantonese or Mandarin (Chinese customs the neutral blurb leaves out)
+    if (p[k + '_zh'] && st.some(function (id) { return byId(id).family === 'zh'; })) out.push({ lang: 'zh', text: p[k + '_zh'] });
     LANGS.forEach(function (l) { if (st.indexOf(l.id) >= 0 && p[k + '_' + l.id]) out.push({ lang: l.id, text: p[k + '_' + l.id] }); });
     if (p[k + '_both'] && st.indexOf('yue') >= 0 && st.indexOf('cmn') >= 0) out.push({ lang: 'both', text: p[k + '_both'] });
     return out;

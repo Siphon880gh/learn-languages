@@ -1,0 +1,261 @@
+# scenario: travel
+blurb_yue: Hong Kong, Macau and Guangzhou speak Cantonese.
+
+## topic: basics
+
+> phrase: excuse-me
+yue: 唔該，請問… | m4 goi1 cing2 man6
+note_yue: In Hong Kong 唔該 opens almost any request.
+
+> phrase: thank-you-service
+yue: 唔該晒！ | m4 goi1 saai3
+note_yue: There are two thank-yous: 唔該 for service (a waiter, a door held), 多謝 for gifts and compliments.
+
+> phrase: dont-understand
+yue: 唔好意思，我唔明。 | m4 hou2 ji3 si1 ngo5 m4 ming4
+note_yue: 唔明 means "don't understand".
+
+> phrase: speak-english
+yue: 你識唔識講英文呀？ | nei5 sik1 m4 sik1 gong2 jing1 man2 aa3
+note_yue: This asks "know / not know" (識唔識) instead of adding a question particle.
+
+> phrase: how-much
+yue: 幾多錢呀？ | gei2 do1 cin2 aa3
+note_yue: Prices in Hong Kong are said in dollars: 蚊 (man1).
+
+> phrase: where-toilet
+yue: 請問洗手間喺邊度？ | cing2 man6 sai2 sau2 gaan1 hai2 bin1 dou6
+note_yue: 洗手間 is the polite word. Signs also say 廁所 (ci3 so2).
+
+> phrase: this-one
+yue: 呢個，唔該。 | ni1 go3 m4 goi1
+
+> phrase: no-thanks
+yue: 唔使喇，唔該。 | m4 sai2 laa3 m4 goi1
+
+> phrase: write-it-down
+yue: 可唔可以寫低畀我？ | ho2 m4 ho2 ji5 se2 dai1 bei2 ngo5
+
+> phrase: i-am-tourist
+yue: 我係遊客，第一次嚟。 | ngo5 hai6 jau4 haak3 dai6 jat1 ci3 lei4
+
+## topic: food
+
+> phrase: table-for-two
+yue: 兩位，唔該。 | loeng5 wai2 m4 goi1
+note_yue: Number + 位. Staff will ask 幾位呀？ ("how many?").
+
+> phrase: menu-please
+yue: 唔該，畀個餐牌我睇吓。 | m4 goi1 bei2 go3 caan1 paai2 ngo5 tai2 haa5
+note_yue: 掃碼 (sou3 maa5) means "scan the code".
+
+> phrase: recommend
+yue: 有乜嘢推介呀？ | jau5 mat1 je5 teoi1 gaai3 aa3
+note_yue: Hong Kong says 推介 for "recommend".
+
+> phrase: not-spicy
+yue: 唔要辣，唔該。 | m4 jiu3 laat6 m4 goi1
+note_yue: For mild, ask for 少少辣 ("a little spicy").
+
+> phrase: allergy-peanut
+yue: 我對花生敏感。 | ngo5 deoi3 faa1 sang1 man5 gam2
+note_yue: 敏感 is the word for allergies.
+
+> phrase: vegetarian
+yue: 我食齋。 | ngo5 sik6 zaai1
+note_yue: 有冇肉㗎？ ("is there meat in it?")
+
+> phrase: pot-of-tea
+yue: 唔該，一壺普洱。 | m4 goi1 jat1 wu4 pou2 nei2
+note_yue: At dim sum the first question is always which tea. Others: 鐵觀音, 香片 (jasmine), 菊花.
+
+> phrase: har-gow
+yue: 唔該，一籠蝦餃。 | m4 goi1 jat1 lung4 haa1 gaau2
+note_yue: 籠 is the bamboo steamer basket. 燒賣 (siu1 maai2) and 叉燒包 (caa1 siu1 baau1) are the other classics.
+
+> phrase: more-water
+yue: 唔該，畀多啲水。 | m4 goi1 bei2 do1 di1 seoi2
+note_yue: Ask for 凍水 (dung3 seoi2) if you want it cold.
+
+> phrase: bill-please
+yue: 唔該，埋單。 | m4 goi1 maai4 daan1
+note_yue: 埋單 = settle the bill. In Hong Kong you can also make a "writing" gesture in the air.
+
+> phrase: pay-card
+yue: 可唔可以碌卡呀？ | ho2 m4 ho2 ji5 luk1 kaat1 aa3
+note_yue: 碌卡 means "swipe a card".
+
+## topic: getting-around
+blurb_yue: In Hong Kong the subway is the MTR (港鐵).
+
+> phrase: how-get-to
+yue: 請問港鐵站點去呀？ | cing2 man6 gong2 tit3 zaam6 dim2 heoi3 aa3
+note_yue: Hong Kong calls its subway 港鐵 (MTR).
+
+> phrase: is-it-far
+yue: 離呢度遠唔遠呀？ | lei4 ni1 dou6 jyun5 m4 jyun5 aa3
+note_yue: Answers: 好近 (very close), 行路十分鐘 (ten minutes' walk).
+
+> phrase: go-to-address
+yue: 唔該，去呢個地址。 | m4 goi1 heoi3 ni1 go3 dei6 zi2
+note_yue: 唔該 makes it polite.
+
+> phrase: stop-here
+yue: 唔該，呢度落車。 | m4 goi1 ni1 dou6 lok6 ce1
+note_yue: On Hong Kong minibuses you shout 有落！ (jau5 lok6, "getting off!") to the driver.
+
+> phrase: turn-left
+yue: 唔該，前面轉左。 | m4 goi1 cin4 min6 zyun3 zo2
+note_yue: Right is 右 (jau6); straight ahead is 直去 (zik6 heoi3).
+
+> phrase: which-exit
+yue: 我應該行邊個出口？ | ngo5 jing1 goi1 haang4 bin1 go3 ceot1 hau2
+
+> phrase: which-bus
+yue: 搭邊架巴士去機場呀？ | daap3 bin1 gaa3 baa1 si2 heoi3 gei1 coeng4 aa3
+note_yue: 巴士 is borrowed from English "bus".
+
+> phrase: how-long
+yue: 要幾耐呀？ | jiu3 gei2 noi6 aa3
+note_yue: Minutes: 分鐘 (fan1 zung1).
+
+> phrase: one-ticket
+yue: 一張去深圳嘅飛，唔該。 | jat1 zoeng1 heoi3 sam1 zan3 ge3 fei1 m4 goi1
+note_yue: Hong Kong calls a ticket 飛 (from English "fare").
+
+> phrase: lost
+yue: 我蕩失路，你可唔可以幫吓我？ | ngo5 dong6 sat1 lou6 nei5 ho2 m4 ho2 ji5 bong1 haa5 ngo5
+note_yue: 蕩失路 is the everyday word for "lost my way".
+
+## topic: shopping
+
+> phrase: just-looking
+yue: 我睇吓先，唔該。 | ngo5 tai2 haa5 sin1 m4 goi1
+
+> phrase: too-expensive
+yue: 太貴喇，平啲得唔得呀？ | taai3 gwai3 laa3 peng4 di1 dak1 m4 dak1 aa3
+note_yue: In Hong Kong, the Ladies' Market in Mong Kok is the classic place to bargain.
+
+> phrase: try-on
+yue: 可唔可以試吓呀？ | ho2 m4 ho2 ji5 si3 haa5 aa3
+note_yue: The fitting room is 試身室 (si3 san1 sat1).
+
+> phrase: bigger-size
+yue: 有冇大啲嘅碼呀？ | jau5 mou5 daai6 di1 ge3 maa5 aa3
+note_yue: Smaller: 細啲 (sai3 di1).
+
+> phrase: other-colour
+yue: 有冇第二隻顏色呀？ | jau5 mou5 dai6 ji6 zek3 ngaan4 sik1 aa3
+note_yue: 隻 is the measure word for colours.
+
+> phrase: ill-take-it
+yue: 我要呢個。 | ngo5 jiu3 ni1 go3
+note_yue: Add 唔該 to sound friendly.
+
+> phrase: need-bag
+yue: 我要個膠袋，唔該。 | ngo5 jiu3 go3 gaau1 doi2 m4 goi1
+note_yue: In Hong Kong ask for 膠袋 (gaau1 doi2).
+
+> phrase: receipt
+yue: 可唔可以畀張收據我？ | ho2 m4 ho2 ji5 bei2 zoeng1 sau1 geoi3 ngo5
+note_yue: 收據 is a receipt.
+
+> phrase: discount
+yue: 有冇折呀？ | jau5 mou5 zit3 aa3
+note_yue: 八折 (baat3 zit3) means 20% off.
+
+> phrase: open-hours
+yue: 你哋幾點閂門呀？ | nei5 dei6 gei2 dim2 saan1 mun4 aa3
+note_yue: 閂門 is colloquial for "close the door / close for the day".
+
+## topic: help
+
+> phrase: check-in
+yue: 你好，我想登記入住，我有訂房。 | nei5 hou2 ngo5 soeng2 dang1 gei3 jap6 zyu6 ngo5 jau5 deng6 fong2
+note_yue: Passport: 護照 (wu6 ziu3).
+
+> phrase: wifi-password
+yue: Wi-Fi密碼係乜嘢呀？ | mat6 maa5 hai6 mat1 je5 aa3
+note_yue: 係乜嘢 asks "what is it".
+
+> phrase: room-problem
+yue: 我間房嘅冷氣壞咗。 | ngo5 gaan1 fong2 ge3 laang5 hei3 waai6 zo2
+note_yue: Hot water: 熱水 (jit6 seoi2). Light: 燈 (dang1).
+
+> phrase: luggage
+yue: 可唔可以寄存行李呀？ | ho2 m4 ho2 ji5 gei3 cyun4 hang4 lei5 aa3
+
+> phrase: help
+yue: 救命呀！ | gau3 meng6 aa3
+
+> phrase: call-police
+yue: 唔該幫我報警！ | m4 goi1 bong1 ngo5 bou3 ging2
+note_yue: Emergency number in Hong Kong and Macau: 999.
+
+> phrase: lost-passport
+yue: 我唔見咗本護照。 | ngo5 m4 gin3 zo2 bun2 wu6 ziu3
+
+> phrase: need-doctor
+yue: 我要睇醫生。 | ngo5 jiu3 tai2 ji1 sang1
+note_yue: 睇醫生 means "see a doctor".
+
+> phrase: nearest-pharmacy
+yue: 最近嘅藥房喺邊度呀？ | zeoi3 kan5 ge3 joek6 fong4 hai2 bin1 dou6 aa3
+note_yue: 近 is kan5 ("near"); the gan6 reading appears in 最近 meaning "lately".
+
+> phrase: feel-sick
+yue: 我覺得唔舒服。 | ngo5 gok3 dak1 m4 syu1 fuk6
+
+## topic: hear
+
+> phrase: hear-how-many
+yue: 幾多位呀？ | gei2 do1 wai2 aa3
+note_yue: Two people: 兩位 (loeng5 wai2).
+
+> phrase: hear-anything-else
+yue: 仲要唔要其他嘢呀？ | zung6 jiu3 m4 jiu3 kei4 taa1 je5 aa3
+note_yue: Answer 唔使喇 (m4 sai2 laa3, "no need").
+
+> phrase: hear-cash-or-card
+yue: 現金定碌卡呀？ | jin6 gam1 ding6 luk1 kaat1 aa3
+note_yue: 碌卡 means "swipe a card".
+
+> phrase: hear-cash-only
+yue: 唔好意思，我哋淨係收現金。 | m4 hou2 ji3 si1 ngo5 dei6 zing6 hai6 sau1 jin6 gam1
+
+> phrase: hear-go-straight
+yue: 一直行，然後轉右。 | jat1 zik6 haang4 jin4 hau6 zyun3 jau6
+note_yue: "Turn right" is 轉右, verb first. Left is 左 (zo2).
+
+> phrase: hear-ten-minutes
+yue: 行路大概十分鐘。 | haang4 lou6 daai6 koi3 sap6 fan1 zung1
+note_yue: 行路 means "on foot"; 分鐘 is minutes.
+
+> phrase: hear-sold-out
+yue: 唔好意思，賣晒喇。 | m4 hou2 ji3 si1 maai6 saai3 laa3
+note_yue: 晒 (saai3) means "all of it" and shows up everywhere: 唔該晒, 食晒, 賣晒.
+
+> phrase: hear-best-price
+yue: 呢個價錢已經好平喇。 | ni1 go3 gaa3 cin4 ji5 ging1 hou2 peng4 laa3
+
+> phrase: hear-fitting-room
+yue: 試身室喺嗰邊。 | si3 san1 sat1 hai2 go2 bin1
+note_yue: 嗰邊 means "over there".
+
+> phrase: hear-passport-please
+yue: 唔該畀你護照我睇吓。 | m4 goi1 bei2 nei5 wu6 ziu3 ngo5 tai2 haa5
+note_yue: 畀…我睇吓 is "let me take a look at …".
+
+> phrase: hear-password-on-card
+yue: 密碼喺張卡度。 | mat6 maa5 hai2 zoeng1 kaat1 dou6
+
+> phrase: hear-what-happened
+yue: 發生咩事呀？ | faat3 sang1 me1 si6 aa3
+
+> phrase: hear-close-at-ten
+yue: 我哋十點閂門。 | ngo5 dei6 sap6 dim2 saan1 mun4
+note_yue: 閂門 means "close the door".
+
+> phrase: hear-no-problem
+yue: 得，冇問題。 | dak1 mou5 man6 tai4
+note_yue: 得 (dak1) on its own is a quick "OK, can do".

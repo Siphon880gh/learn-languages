@@ -1,0 +1,244 @@
+# scenario: service
+title: Customer service
+blurb: Greet, verify, solve and close calls or counter visits, politely and clearly.
+order: 4
+
+## topic: opening
+title: Greeting and opening
+blurb: First impressions on the phone or at the counter.
+
+> phrase: how-can-help
+en: Hello, this is customer service. How can I help you?
+note: The standard opening line. Smile while you say it; people can hear it on the phone.
+
+> phrase: welcome
+en: Welcome! (to someone walking in)
+note: Shops and restaurants greet every customer this way.
+
+> phrase: may-i-have-name
+en: May I have your name, please?
+note: Asks "how should I address you?" politely.
+
+> phrase: mr-chan
+en: Mr Chan, how can I help you today?
+note: Use the family name with Mr or Ms once you know it.
+
+> phrase: please-hold
+en: Please hold for a moment.
+note: Always say it before putting a caller on hold.
+
+> phrase: thanks-waiting
+en: Thank you for waiting.
+note: Say this the moment you come back on the line.
+
+> phrase: need-help
+who: them
+en: I'd like to ask about my bill.
+note: Common opener from callers.
+
+> phrase: order-not-arrived
+who: them
+en: My order hasn't arrived yet.
+note: Respond with empathy first, then ask for the order number.
+replies: understand, order-number
+
+@ dialogue: call-opening
+title: Opening a call
+blurb: Greet, get the name, ask them to hold.
+- you: =how-can-help
+- them: =need-help
+- you: =may-i-have-name
+- you: =please-hold
+- you: =thanks-waiting
+
+## topic: verify
+title: Verifying details
+blurb: Numbers, names and spelling. Read everything back.
+
+> phrase: order-number
+en: Could you give me your order number?
+
+> phrase: phone-number
+en: What's your phone number?
+
+> phrase: spell-it
+en: Could you spell that for me?
+note: For English names and emails.
+
+> phrase: let-me-repeat
+en: Let me read that back to confirm.
+note: Read numbers back in small groups.
+
+> phrase: is-that-right
+en: Is that correct?
+replies: yes-correct
+
+> phrase: yes-correct
+who: them
+en: Yes, that's right.
+note: The customer confirms; move on.
+
+> phrase: email-address
+en: What's your email address?
+note: "@" is read "at".
+
+> phrase: date-of-birth-cs
+en: For security, could you confirm your date of birth?
+note: Explaining why you ask makes verification feel less intrusive.
+
+> phrase: last-four
+en: What are the last four digits of your card?
+note: Never ask for a full card number or PIN unless your process requires it.
+
+@ dialogue: confirm-details
+title: Confirming details
+blurb: Read it back before you act.
+- you: =order-number
+- you: =let-me-repeat
+- you: =is-that-right
+- them: =yes-correct
+- you: =phone-number
+- you: =last-four
+
+## topic: solve
+title: Solving the problem
+blurb: Empathy, checking, timelines, transfers and refunds.
+
+> phrase: understand
+en: I understand how you feel.
+note: Say this before any explanation; upset customers need to feel heard first.
+
+> phrase: sorry-inconvenience
+en: Sorry for the inconvenience.
+note: The standard service apology.
+
+> phrase: let-me-check
+en: Let me check that for you.
+note: Follow with a time estimate so silence on the line doesn't feel like neglect.
+
+> phrase: two-minutes
+en: It will take about two minutes.
+
+> phrase: shipped
+en: Your order has shipped and should arrive in three days.
+
+> phrase: refund
+en: The refund will reach your account in five to seven working days.
+note: Always give a range and say "working days" so expectations are clear.
+
+> phrase: transfer
+en: I'll transfer you to the right department.
+note: Tell them who they'll speak to and why before you transfer.
+
+> phrase: call-back
+en: I'll call you back within today.
+note: Only promise a time you can keep.
+
+> phrase: not-possible
+en: I'm sorry, we're not able to do that, but here's what I can do.
+note: Pair every "no" with an alternative.
+
+> phrase: want-refund
+who: them
+en: I want a refund.
+replies: understand, let-me-check
+
+> phrase: speak-manager
+who: them
+en: I want to speak to your manager.
+note: Stay calm, acknowledge, and follow your escalation process.
+replies: understand, transfer
+
+@ dialogue: late-order
+title: A late order
+blurb: Empathy first, then the facts.
+- them: =order-not-arrived
+- you: =understand
+- you: =let-me-check
+- you: =two-minutes
+- you: =shipped
+- them: =want-refund
+- you: =refund
+
+## topic: clarify
+title: When you can't understand
+blurb: Phone lines are hard. These keep you polite and in control.
+
+> phrase: line-bad
+en: Sorry, the line isn't very clear.
+note: Puts the blame on the line, not the customer's accent.
+
+> phrase: speak-up
+en: Could you speak a little louder?
+
+> phrase: cs-slowly
+en: Could you please speak a bit more slowly?
+note: Extra polite.
+
+> phrase: one-moment
+en: One moment, let me write that down.
+note: Buys time naturally.
+
+> phrase: in-english
+en: Would you prefer to continue in English?
+note: Offer the choice; never insist.
+
+> phrase: get-colleague
+en: I'll get a colleague who speaks Cantonese / Mandarin.
+note: The right move for complex or sensitive issues.
+
+@ dialogue: bad-line
+title: A bad line
+blurb: Ask for what you need, then hand over if needed.
+- you: =line-bad
+- you: =speak-up
+- you: =cs-slowly
+- you: =one-moment
+- you: =get-colleague
+
+## topic: closing
+title: Closing the conversation
+blurb: End every interaction warmly and with clear next steps.
+
+> phrase: anything-else
+en: Is there anything else I can help you with?
+note: Always ask before closing.
+replies: nothing-else
+
+> phrase: nothing-else
+who: them
+en: No, that's all. Thank you.
+note: Your cue to close.
+
+> phrase: case-number
+en: Your reference number is 3825.
+note: Read digits one by one.
+
+> phrase: thanks-calling
+en: Thank you for calling.
+note: Standard phone closing.
+
+> phrase: have-nice-day
+en: Have a nice day!
+note: A warm way to close.
+
+> phrase: see-you-again
+en: Thank you, please come again!
+note: At the counter as the customer leaves.
+
+> phrase: receipt-email
+en: The receipt has been sent to your email.
+note: Confirms the next step so they don't need to call back.
+
+> phrase: sorry-again
+en: Sorry again, and thank you for your understanding.
+note: Ends a complaint call on a respectful note.
+
+@ dialogue: wrap-up
+title: Wrapping up
+blurb: Close warmly and leave a reference.
+- you: =anything-else
+- them: =nothing-else
+- you: =case-number
+- you: =thanks-calling
+- you: =have-nice-day

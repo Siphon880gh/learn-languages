@@ -1,0 +1,247 @@
+# scenario: hospital
+title: Nursing & hospital
+blurb: Build rapport and handle basic care with patients and their families in their own language.
+notice: For low-risk, basic care only. Use a qualified medical interpreter for consent, diagnosis, medication changes, discharge teaching and anything where a misunderstanding could cause harm. Follow your facility's interpreter policy.
+order: 3
+
+## topic: first
+title: First words: language and interpreter
+blurb: Learn these before anything else. Find out which language the patient prefers, and offer an interpreter.
+
+> phrase: get-interpreter
+en: I'll get an interpreter for you.
+note: The most important phrase in this pack. Say it whenever the conversation goes beyond basic care.
+
+> phrase: cantonese-or-mandarin
+en: Do you speak Cantonese or Mandarin?
+note: Ask this before anything else.
+replies: speak-cantonese, speak-mandarin
+
+> phrase: speak-cantonese
+who: them
+en: I speak Cantonese.
+note: What you may hear back. Ask for an interpreter in that language specifically.
+
+> phrase: speak-mandarin
+who: them
+en: I speak Mandarin.
+note: What you may hear back.
+
+> phrase: phone-interpreter
+en: We'll use a phone interpreter now.
+note: Prepares the patient for a speakerphone or video interpreter.
+
+> phrase: im-your-nurse
+en: Hello, I'm your nurse.
+note: Introduce yourself before any care.
+
+> phrase: my-name-is
+en: My name is Weng.
+note: Say your name the way you like to be called; most patients will remember it.
+
+> phrase: your-name
+en: What is your name?
+note: Part of patient identification. Always confirm against the wristband.
+
+> phrase: date-of-birth
+en: What is your date of birth?
+note: Expect year, month, day in that order.
+
+> phrase: be-right-back
+en: I'll be right back.
+note: Reassures patients that you haven't forgotten them.
+
+@ dialogue: first-meeting
+title: Meeting a new patient
+blurb: Find the language, then get the interpreter.
+- you: =im-your-nurse
+- you: =my-name-is
+- you: =cantonese-or-mandarin
+- them: =speak-cantonese
+- you: =get-interpreter
+- you: =be-right-back
+
+## topic: pain
+title: Pain and how they feel
+blurb: Location, intensity and the 0–10 scale. Point and use gestures together with the words.
+
+> phrase: in-pain
+en: Are you in pain?
+replies: hurts-little, hurts-lot, no-pain
+
+> phrase: where-hurt
+en: Where does it hurt?
+note: Follow with "please point to it".
+
+> phrase: point-to-it
+en: Please point to where it hurts.
+note: Pointing avoids body-part vocabulary entirely.
+
+> phrase: hurt-here
+en: Does it hurt here?
+note: Touch gently or point while you ask.
+
+> phrase: pain-scale
+en: From zero to ten, ten being the worst pain, how bad is it?
+note: Show a printed 0–10 scale or faces scale at the same time if you have one.
+
+> phrase: hurts-little
+who: them
+en: It hurts a little.
+note: Patients often understate pain; ask for a number as well.
+
+> phrase: hurts-lot
+who: them
+en: It hurts a lot.
+note: Follow up with location and the 0–10 scale.
+
+> phrase: no-pain
+who: them
+en: It doesn't hurt.
+
+> phrase: feel-dizzy
+who: them
+en: I feel dizzy.
+note: A fall-risk cue. Help them sit or lie down and tell the team.
+
+> phrase: feel-nauseous
+who: them
+en: I feel like vomiting.
+note: Have an emesis bag ready.
+
+> phrase: hard-to-breathe
+who: them
+en: It's hard to breathe.
+note: Urgent. Escalate according to your unit's protocol.
+
+> phrase: want-pain-medicine
+en: Would you like pain medicine?
+note: Use an interpreter for medication teaching and changes.
+
+@ dialogue: pain-check
+title: A pain check
+blurb: Location, scale, then offer relief.
+- you: =in-pain
+- them: =hurts-little
+- you: =where-hurt
+- you: =point-to-it
+- you: =pain-scale
+- them: =hurts-lot
+- you: =want-pain-medicine
+
+## topic: instructions
+title: Simple instructions
+blurb: Short commands for routine care. Pair each with a gesture or demonstration.
+
+> phrase: sit-up
+en: Please sit up.
+note: Offer a hand or raise the head of the bed.
+
+> phrase: lie-down
+en: Please lie down.
+
+> phrase: turn-side
+en: Please turn onto your side.
+note: For repositioning, skin checks or injections.
+
+> phrase: deep-breath
+en: Take a deep breath.
+note: Breathe in with them to show what you mean.
+
+> phrase: open-mouth
+en: Please open your mouth.
+
+> phrase: dont-move
+en: Please don't move.
+note: Say it calmly before a needle or a scan.
+
+> phrase: take-blood
+en: I need to take a blood sample.
+note: Statement of intent before a procedure.
+
+> phrase: check-bp
+en: I'm going to check your blood pressure.
+note: Swap in "temperature" to take a temperature.
+
+> phrase: call-button
+en: If you need anything, press this button.
+note: Put the call bell in their hand and let them try it while you watch.
+
+> phrase: dont-get-up
+en: Please don't get out of bed by yourself.
+note: Fall prevention. Follow with the call-button phrase.
+
+> phrase: nothing-to-eat
+en: Nothing to eat or drink after midnight.
+note: Before procedures. Confirm understanding with an interpreter; NPO mistakes can cancel surgery.
+
+@ dialogue: blood-draw
+title: Blood pressure and a blood draw
+blurb: Clear, calm, one step at a time.
+- you: =check-bp
+- you: =sit-up
+- you: =dont-move
+- you: =take-blood
+- you: =deep-breath
+- you: =doing-well
+
+## topic: comfort
+title: Comfort and everyday needs
+blurb: Check on comfort, food, the bathroom and family, and reassure.
+
+> phrase: hungry
+en: Are you hungry?
+
+> phrase: thirsty
+en: Are you thirsty? Would you like some water?
+note: Many older patients prefer warm water to cold.
+
+> phrase: cold
+en: Are you cold? Do you want a blanket?
+
+> phrase: toilet
+en: Do you need to use the toilet?
+note: Offer help walking or a bedpan/urinal if they're not allowed up.
+
+> phrase: need-toilet
+who: them
+en: I need to go to the toilet.
+note: Respond quickly; delays are a common cause of falls.
+
+> phrase: call-family
+en: Would you like me to call your family?
+note: Family often handles communication for elders; still speak to the patient directly.
+
+> phrase: family-coming
+who: them
+en: My son is coming this afternoon.
+
+> phrase: doing-well
+en: You're doing very well.
+note: Encouragement after walking, exercises or a hard procedure.
+
+> phrase: dont-worry
+en: Don't worry, the doctor will come soon.
+note: Only promise what's true; "soon" is safer than a specific time.
+
+> phrase: rest-well
+en: Get some good rest.
+note: A warm way to end a visit to the bedside.
+
+> phrase: feel-better
+en: Are you feeling better today?
+note: A natural opener on morning rounds.
+
+> phrase: glasses-hearing
+en: Do you wear glasses or a hearing aid?
+note: Communication works much better once these are on.
+
+@ dialogue: evening-round
+title: The evening round
+blurb: Comfort checks before the night.
+- you: =feel-better
+- them: =no-pain
+- you: =thirsty
+- them: =need-toilet
+- you: =dont-get-up
+- you: =call-button

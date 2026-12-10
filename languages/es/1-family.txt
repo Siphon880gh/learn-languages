@@ -1,0 +1,262 @@
+# scenario: family
+
+## topic: survival
+
+> phrase: speak-slowly
+es: ¿Podría hablar un poco más despacio?
+note_es: Podría (usted) is the polite way to ask an elder. With a cousin: ¿Puedes hablar más despacio?
+
+> phrase: say-again
+es: Perdón, ¿me lo puede repetir?
+note_es: Me lo puede repetir = can you repeat it for me. With a cousin: ¿me lo repites?
+
+> phrase: what-mean
+es: ¿Qué significa eso?
+note_es: Point at the word, or say it back first: «¿Orgullosa? ¿Qué significa eso?»
+
+> phrase: how-say
+es: ¿Cómo se dice “proud” en español?
+note_es: Se dice works for any word: ¿Cómo se dice “cousin”? (primo / prima).
+
+> phrase: still-learning
+es: Todavía estoy aprendiendo; gracias por tenerme paciencia.
+note_es: Tenerme paciencia = to be patient with me. Elders love hearing this.
+
+> phrase: understand-little
+es: Entiendo un poco, pero todavía no hablo mucho.
+note_es: Honest and warm. Relatives will usually slow down after this.
+
+> phrase: please-keep-speaking
+es: Por favor, siga hablándome en español.
+note_es: Siga (usted) = keep on. With a cousin: sigue hablándome en español.
+
+> phrase: sorry-not-good
+es: Perdón, mi español no es muy bueno.
+note_es: Sounds humble and natural. Expect «¡No, hablas muy bien!» back.
+
+> phrase: reply-speaks-well
+es: ¡Hablas muy bien el español!
+note_es: What you'll hear back. Relatives use tú with younger family.
+
+> phrase: not-at-all
+es: ¡Para nada! Todavía me falta mucho por aprender.
+note_es: Me falta mucho = I still have a long way to go. A modest, natural reply.
+
+## topic: greet
+blurb_es: Greet elders with usted and a title (señora, don, tía), and cousins with tú. A kiss on the cheek is the usual hello in many families.
+
+> phrase: hi-grandma-dad
+es: ¡Hola, abuela!
+en_es: Hi Grandma!
+note_es: Spanish uses abuela for both grandmothers. Many families say abuelita, which sounds affectionate, not childish.
+
+> phrase: hi-grandpa-dad
+es: ¡Hola, abuelo!
+en_es: Hi Grandpa!
+note_es: Abuelo for both grandfathers; abuelito is the affectionate form.
+
+> phrase: hi-grandma-mom
+es: ¡Hola, abuela!
+en_es: Hi Grandma!
+note_es: Same word for both sides. To tell them apart, families add the name: abuela Carmen, or say mi abuela materna (mom's side).
+
+> phrase: hi-grandpa-mom
+es: ¡Hola, abuelo!
+en_es: Hi Grandpa!
+note_es: To tell them apart: abuelo José, or mi abuelo materno (mom's side) / paterno (dad's side).
+
+> phrase: hi-uncle-older
+es: ¡Hola, tío!
+en_es: Hello, Uncle!
+note_es: Tío covers every uncle, older or younger, on either side. Tío is also used for close family friends.
+
+> phrase: hi-auntie-mom
+es: ¡Hola, tía!
+en_es: Hello, Auntie!
+note_es: Tía covers every aunt. Greet each relative with a hug or a kiss on the cheek as you arrive.
+
+> phrase: long-time
+es: ¡Cuánto tiempo!
+note_es: Short for ¡Cuánto tiempo sin verte! (tú) or sin verlo / verla (usted).
+
+> phrase: how-been
+es: ¿Cómo has estado?
+note_es: Relatives use tú with younger family. To an elder: ¿Cómo ha estado?
+
+> phrase: pretty-good
+es: Bastante bien, ¿y usted?
+note_es: ¿Y usted? turns the question back to an elder. With a cousin: ¿y tú?
+
+> phrase: look-healthy
+es: ¡Te ves muy bien, con mucha energía!
+note_es: What Grandma says to you. To an elder: ¡Se ve muy bien!
+
+## topic: holidays
+
+> phrase: happy-new-year
+es: ¡Feliz Año Nuevo!
+note_es: Also ¡Próspero Año Nuevo!
+
+> phrase: gung-hei
+es: ¡Le deseo mucha prosperidad!
+en_es: I wish you lots of prosperity!
+note_es: Le deseo = I wish you (usted). A warm wish for the New Year or any celebration.
+
+> phrase: good-health
+es: ¡Le deseo mucha salud!
+note_es: The best wish for grandparents. ¡Mucha salud! on its own also works.
+
+> phrase: all-goes-well
+es: ¡Que todo le salga bien!
+note_es: Que + subjunctive is how Spanish makes wishes: que todo le salga bien = may everything go well for you.
+
+> phrase: thanks-red-packet
+es: ¡Muchas gracias por el regalo!
+en_es: Thank you so much for the gift!
+note_es: Regalo = gift, and it covers money in a card or an envelope too.
+
+> phrase: study-progress
+es: ¡Que te vaya muy bien en la escuela!
+en_es: I hope school goes really well for you!
+note_es: Tú with a younger cousin. For a university student: en la universidad.
+
+> phrase: mid-autumn
+es: ¡Feliz Navidad!
+en_es: Merry Christmas!
+note_es: The big family holiday; ¡Felices fiestas! covers the whole season.
+
+> phrase: happy-birthday
+es: ¡Feliz cumpleaños!
+note_es: Then the family sings Las mañanitas in Mexico, or Cumpleaños feliz elsewhere.
+
+> phrase: long-life
+es: ¡Que cumpla muchos años más!
+en_es: Many more happy years to you!
+note_es: Que cumpla (usted) muchos años más = may you have many more birthdays. The classic birthday wish for an elder.
+
+> phrase: merry-christmas
+es: ¡Feliz Navidad!
+note_es: Families celebrate on Nochebuena (Christmas Eve) with a big dinner.
+
+## topic: table
+
+> phrase: have-you-eaten
+es: ¿Ya comiste?
+note_es: What you'll hear. Relatives ask it as care, and often will feed you either way.
+
+> phrase: ate-already
+es: Ya comí, gracias.
+note_es: Ya = already. Expect «¿Seguro? Come un poquito más» anyway.
+
+> phrase: not-yet-eaten
+es: ¡Todavía no!
+note_es: Also ¡Aún no! Say it if you want to be fed.
+
+> phrase: lets-eat
+es: ¡Todos a comer!
+note_es: A comer = let's eat. Hosts also say ¡Siéntense, ya está la comida!
+
+> phrase: so-delicious
+es: ¡Qué rico está esto!
+note_es: Rico = delicious for food. ¡Está buenísimo! also works. Rico can mean rich, but not with food.
+
+> phrase: who-cooked
+es: ¡Abuela, cocinó muchísimo!
+note_es: Cocinó (usted). Many families use tú with grandparents: cocinaste. Follow your family.
+
+> phrase: eat-more
+es: ¡Come más! ¡Sírvete otro poco!
+note_es: What you'll hear all night. Sírvete = help yourself.
+
+> phrase: im-full
+es: Ya estoy muy lleno.
+note_es: Llena if you are a woman. Estoy satisfecho / satisfecha sounds more polite.
+
+> phrase: just-a-little
+es: Solo un poquito, gracias.
+note_es: Poquito = a little bit. The -ito ending softens it.
+
+> phrase: pour-tea
+es: Le sirvo un poco de té.
+note_es: Le sirvo (to usted) = I'll serve you. Le sirvo café works the same way.
+
+## topic: questions
+
+> phrase: what-work
+es: ¿Y en qué trabajas ahora?
+note_es: What you'll hear. Trabajar en = to work in or as. Relatives use tú with younger family.
+
+> phrase: work-hospital
+es: Trabajo en un hospital.
+note_es: Swap the place: en una oficina, en una escuela, en una tienda.
+
+> phrase: work-busy
+es: Hay mucho trabajo, pero me va bien.
+note_es: Me va bien = it's going well for me.
+
+> phrase: dating
+es: ¿Estás saliendo con alguien?
+note_es: A favourite aunt question. Salir con alguien = to date someone.
+
+> phrase: not-yet
+es: Todavía no.
+note_es: A smile and todavía no works fine. Add jaja for good measure.
+
+> phrase: when-marry
+es: ¿Y cuándo te casas?
+note_es: Casarse = to get married. Expect it after a wedding or a new baby in the family.
+
+> phrase: will-tell-you
+es: No se preocupe; cuando haya noticias, usted va a ser la primera en saberlo.
+note_es: To a grandfather or uncle: el primero. Cuando haya (subjunctive) = whenever there is.
+
+> phrase: lost-weight
+es: ¡Bajaste de peso!
+note_es: Body comments are normal small talk for many elders. Also ¡Estás más delgado! (delgada for a woman).
+
+> phrase: how-school
+es: ¿Cómo te va en la escuela?
+note_es: Asked to younger cousins. Easy reply: Bien, gracias.
+
+> phrase: where-live
+es: ¿Dónde estás viviendo ahora?
+note_es: Easy reply: Vivo en … (the city).
+
+## topic: goodbye
+
+> phrase: go-first
+es: Ya me tengo que ir.
+note_es: The natural way to excuse yourself. Ya me voy is shorter.
+
+> phrase: take-care
+es: Cuídese mucho.
+note_es: Cuídese (usted). With a cousin: cuídate mucho.
+
+> phrase: visit-again
+es: Pronto vuelvo a visitarlos.
+note_es: Visitarlos = visit you all. To one person: visitarlo (a man) or visitarla (a woman).
+
+> phrase: call-you
+es: Yo la llamo.
+note_es: La llamo = I'll call you (usted, a woman); lo llamo for a man. In Mexico also: le hablo. In Spain: le llamo.
+
+> phrase: walk-slowly
+es: ¡Que te vaya bien! ¡Cuídate!
+en_es: Have a good trip home! Take care!
+note_es: What hosts say as you leave: the usual warm send-off.
+
+> phrase: bye
+es: ¡Adiós!
+note_es: Casual: ¡Nos vemos! or ¡Chao! Adiós is fine with anyone.
+
+> phrase: thanks-hosting
+es: Gracias por recibirme.
+note_es: Recibirme = having me. Or gracias por todo, and a hug.
+
+> phrase: say-hi-uncle
+es: Por favor, salúdeme a mi tío.
+note_es: Salúdeme (usted) = say hi for me. With a cousin: salúdame a tu papá.
+
+> phrase: video-call
+es: Cuando regrese a casa, hacemos una videollamada.
+note_es: Videollamada = video call. Many grandparents use WhatsApp.

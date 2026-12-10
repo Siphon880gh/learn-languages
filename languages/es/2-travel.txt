@@ -1,0 +1,279 @@
+# scenario: travel
+
+## topic: basics
+
+> phrase: excuse-me
+es: Disculpe…
+note_es: Disculpe (usted) gets a stranger's attention politely. Perdón also works, and opens almost any request.
+
+> phrase: thank-you-service
+es: ¡Muchas gracias!
+note_es: Gracias works for service and gifts alike. Expect De nada or, in Mexico, ¡Con gusto! back.
+
+> phrase: dont-understand
+es: Perdón, no entiendo.
+note_es: Add ¿Puede repetirlo más despacio? to keep going.
+
+> phrase: speak-english
+es: ¿Habla inglés?
+note_es: Habla (usted) is polite with strangers. Many people answer Un poco (a little).
+
+> phrase: how-much
+es: ¿Cuánto cuesta?
+note_es: Point at the item while you ask. For several things: ¿Cuánto es todo?
+
+> phrase: where-toilet
+es: ¿Dónde está el baño?
+note_es: Baño is the everyday word. Signs may say Servicios or Sanitarios; in Spain also aseo.
+
+> phrase: this-one
+es: Este, por favor.
+note_es: Point as you say it. Esta for a feminine noun (esta camisa). If you don't know the word: esto.
+
+> phrase: no-thanks
+es: No, gracias.
+note_es: Friendly and enough for street sellers. Add Muy amable (very kind) to soften it.
+
+> phrase: write-it-down
+es: ¿Me lo puede escribir?
+note_es: Me lo puede escribir = can you write it for me. Useful for prices, addresses and names.
+
+> phrase: i-am-tourist
+es: Soy turista. Es mi primera vez aquí.
+note_es: Turista is the same for men and women. Primera vez = first time.
+
+## topic: food
+
+> phrase: table-for-two
+es: Una mesa para dos, por favor.
+note_es: Just say the number: para dos, para cuatro. Staff will ask ¿Cuántos son?
+
+> phrase: menu-please
+es: ¿Me trae la carta, por favor?
+note_es: La carta or el menú both work. El menú del día is a fixed-price lunch.
+
+> phrase: recommend
+es: ¿Qué me recomienda?
+note_es: Recomienda (usted). Expect La especialidad de la casa (the house speciality).
+
+> phrase: not-spicy
+es: Sin picante, por favor.
+note_es: In Mexico salsas are served on the side: ask ¿Pica mucho? (is it very hot?).
+
+> phrase: allergy-peanut
+es: Soy alérgico al cacahuate.
+note_es: Alérgica if you are a woman. Cacahuate in Mexico; maní in much of South America; cacahuete in Spain. Show it written down if it is serious.
+
+> phrase: vegetarian
+es: Soy vegetariano.
+note_es: Vegetariana if you are a woman. Ask ¿Lleva carne? (does it have meat?) since stock and lard are common.
+
+> phrase: pot-of-tea
+es: Un café de olla, por favor.
+en_es: A café de olla, please.
+note_es: Café de olla is Mexican coffee brewed with cinnamon and piloncillo (raw cane sugar). For tea: un té.
+
+> phrase: har-gow
+es: Una orden de tacos al pastor, por favor.
+en_es: One order of tacos al pastor, please.
+note_es: Una orden = one serving (in Spain: una ración). Al pastor is spit-roasted marinated pork.
+
+> phrase: more-water
+es: ¿Nos trae más agua, por favor?
+note_es: Agua sin gas = still; con gas = sparkling. Natural can mean room temperature (Spain) or plain, unflavoured (Mexico).
+
+> phrase: bill-please
+es: La cuenta, por favor.
+note_es: Short and clear. Catch the waiter's eye and mime signing a receipt in the air.
+
+> phrase: pay-card
+es: ¿Puedo pagar con tarjeta?
+note_es: Tarjeta = card. Small shops may say Solo efectivo (cash only).
+
+@ dialogue: dim-sum
+title_es: Lunch at a restaurant
+
+## topic: getting-around
+
+> phrase: how-get-to
+es: ¿Cómo llego a la estación del metro?
+en_es: How do I get to the metro station?
+note_es: Llego = I get to. Big Latin American cities call it el metro (Buenos Aires: el subte).
+
+> phrase: is-it-far
+es: ¿Está lejos de aquí?
+note_es: Answers to listen for: Está cerca (it's close), a diez minutos (ten minutes away).
+
+> phrase: go-to-address
+es: Lléveme a esta dirección, por favor.
+note_es: Lléveme (usted) = take me. Show the address on your phone too.
+
+> phrase: stop-here
+es: Aquí está bien, gracias.
+note_es: Aquí está bien = here is fine, the natural way to stop a taxi. Or Pare aquí, por favor.
+
+> phrase: turn-left
+es: En la esquina, a la izquierda, por favor.
+note_es: A la izquierda = to the left; a la derecha = to the right; derecho or recto = straight ahead.
+
+> phrase: which-exit
+es: ¿Qué salida tomo?
+note_es: Salida = exit, also the word on station signs.
+
+> phrase: which-bus
+es: ¿Qué autobús va al aeropuerto?
+note_es: Autobús is understood everywhere. Locally: camión (Mexico), colectivo (Argentina), guagua (Caribbean).
+
+> phrase: how-long
+es: ¿Cuánto tiempo se tarda?
+note_es: Se tarda = it takes. Listen for a number and minutos or horas.
+
+> phrase: one-ticket
+es: Un boleto a Shenzhen, por favor.
+note_es: Boleto in Latin America; billete in Spain. Ida y vuelta = round trip.
+
+> phrase: lost
+es: Me perdí. ¿Me puede ayudar?
+note_es: Me perdí = I got lost. In Spain: Me he perdido.
+
+## topic: shopping
+
+> phrase: just-looking
+es: Solo estoy mirando, gracias.
+note_es: Mirando = looking. In Mexico you will also hear Nada más estoy viendo.
+
+> phrase: too-expensive
+es: Está muy caro. ¿Me lo deja más barato?
+note_es: Bargain at markets, not in shops. ¿Me lo deja en …? names your price.
+
+> phrase: try-on
+es: ¿Me lo puedo probar?
+note_es: Probarse = to try on. Me la puedo probar for a feminine noun (la camisa).
+
+> phrase: bigger-size
+es: ¿Tiene una talla más grande?
+note_es: Talla = clothing size. Smaller: más pequeña or más chica.
+
+> phrase: other-colour
+es: ¿Lo tiene en otro color?
+note_es: Lo tiene (usted). Name the colour: ¿en negro?, ¿en azul?
+
+> phrase: ill-take-it
+es: Me lo llevo.
+note_es: Me lo llevo = I'll take it, the standard phrase. Me la llevo for a feminine noun.
+
+> phrase: need-bag
+es: ¿Me da una bolsa, por favor?
+note_es: Bolsa = bag. Many shops charge for one.
+
+> phrase: receipt
+es: ¿Me da el recibo, por favor?
+note_es: Recibo or ticket. For a tax invoice in Mexico: factura.
+
+> phrase: discount
+es: ¿Tiene algún descuento?
+note_es: Descuento = discount. Ofertas means special offers.
+
+> phrase: open-hours
+es: ¿A qué hora cierran?
+note_es: Cierran (ustedes) = you close. Many shops close for a long lunch.
+
+## topic: help
+
+> phrase: check-in
+es: Hola, tengo una reservación. Quiero registrarme.
+note_es: Reservación in Latin America; reserva in Spain. Hotels also say hacer el check-in.
+
+> phrase: wifi-password
+es: ¿Cuál es la contraseña del wifi?
+note_es: Contraseña = password. Wifi is said like English "wifi" in Latin America, "wee-fee" in Spain.
+
+> phrase: room-problem
+es: El aire acondicionado de mi cuarto no funciona.
+note_es: No funciona = doesn't work. Cuarto or habitación = room.
+
+> phrase: luggage
+es: ¿Puedo dejar mi equipaje aquí?
+note_es: Equipaje = luggage. Las maletas (the suitcases) also works.
+
+> phrase: help
+es: ¡Ayuda!
+note_es: Shout it loudly. ¡Auxilio! is the other emergency word.
+
+> phrase: call-police
+es: ¡Llame a la policía, por favor!
+note_es: Llame (usted). The emergency number is 911 in Mexico and the US, 112 in Spain.
+
+> phrase: lost-passport
+es: Perdí mi pasaporte.
+note_es: In Spain: He perdido mi pasaporte. Then contact your embassy (la embajada).
+
+> phrase: need-doctor
+es: Necesito un médico.
+note_es: Médico or doctor. For an emergency: ¡Necesito una ambulancia!
+
+> phrase: nearest-pharmacy
+es: ¿Dónde está la farmacia más cercana?
+note_es: Más cercana = nearest. Pharmacists often give advice for small problems.
+
+> phrase: feel-sick
+es: No me siento bien.
+note_es: Me siento mal is stronger. Point to where it hurts: Me duele aquí.
+
+## topic: hear
+
+> phrase: hear-how-many
+es: ¿Cuántos son?
+note_es: The first thing a restaurant host asks. Hold up fingers as you answer: Somos dos.
+
+> phrase: hear-anything-else
+es: ¿Algo más?
+note_es: Answer Nada más, gracias (nothing else) or Eso es todo.
+
+> phrase: hear-cash-or-card
+es: ¿Efectivo o tarjeta?
+note_es: Efectivo = cash. Answer Con tarjeta or En efectivo.
+
+> phrase: hear-cash-only
+es: Lo siento, solo aceptamos efectivo.
+note_es: Ask ¿Hay un cajero cerca? (is there an ATM nearby?).
+
+> phrase: hear-go-straight
+es: Siga derecho y luego dé vuelta a la derecha.
+note_es: Siga derecho = go straight. In Spain: siga recto y gire a la derecha.
+
+> phrase: hear-ten-minutes
+es: Está como a diez minutos caminando.
+note_es: Caminando = walking, on foot. Como a = about.
+
+> phrase: hear-sold-out
+es: Lo siento, ya se acabó.
+note_es: Se acabó = it ran out. Also Está agotado (sold out).
+
+> phrase: hear-best-price
+es: Ya se lo estoy dejando muy barato.
+note_es: The seller's answer to bargaining: I'm already giving it to you very cheap. Smile and try once more, or say Está bien.
+
+> phrase: hear-fitting-room
+es: El probador está por allá.
+note_es: Probador = fitting room. Por allá comes with a pointing hand.
+
+> phrase: hear-passport-please
+es: ¿Me permite su pasaporte, por favor?
+note_es: Heard at hotel check-in and border counters. ¿Me permite…? is a polite "may I have…?"
+
+> phrase: hear-password-on-card
+es: La contraseña está en la tarjeta.
+note_es: Tarjeta here is the room card or a printed card.
+
+> phrase: hear-what-happened
+es: ¿Qué pasó?
+note_es: In Spain: ¿Qué ha pasado? Answer with one short sentence.
+
+> phrase: hear-close-at-ten
+es: Cerramos a las diez.
+note_es: A las diez = at ten. Times use a las: a la una, a las dos.
+
+> phrase: hear-no-problem
+es: Claro, no hay problema.
+note_es: Claro = sure. In Mexico you will also hear ¡Sale! or ¡Con gusto!

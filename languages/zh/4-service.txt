@@ -1,0 +1,7 @@
+# scenario: service
+zh: 客戶服務
+
+## topic: opening
+
+> phrase: mr-chan
+note_both: The same family name is spelled differently in Hong Kong (Chan) and in the mainland (Chén).

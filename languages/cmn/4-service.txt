@@ -1,0 +1,156 @@
+# scenario: service
+
+## topic: opening
+blurb_cmn: Use 您 with customers.
+
+> phrase: how-can-help
+cmn: 您好，这里是客服中心，请问有什么可以帮您？ / 您好，這裡是客服中心，請問有什麼可以幫您？ | nin2 hao3 zhe4 li3 shi4 ke4 fu2 zhong1 xin1 qing3 wen4 you3 shen2 me5 ke3 yi3 bang1 nin2
+
+> phrase: welcome
+cmn: 欢迎光临！ / 歡迎光臨！ | huan1 ying2 guang1 lin2
+
+> phrase: may-i-have-name
+cmn: 请问您贵姓？ / 請問您貴姓？ | qing3 wen4 nin2 gui4 xing4
+note_cmn: Then use 陈先生 (Mr Chen) style. 贵姓 asks for the family name.
+
+> phrase: mr-chan
+cmn: 陈先生，今天有什么可以帮您？ / 陳先生，今天有什麼可以幫您？ | chen2 xian1 sheng5 jin1 tian1 you3 shen2 me5 ke3 yi3 bang1 nin2
+note_cmn: 陈 is Chén in pinyin. Ms: 小姐 (xiǎojiě) or 女士 (nǚshì).
+
+> phrase: please-hold
+cmn: 请稍等。 / 請稍等。 | qing3 shao1 deng3
+
+> phrase: thanks-waiting
+cmn: 谢谢您的耐心等待。 / 謝謝您的耐心等待。 | xie4 xie5 nin2 de5 nai4 xin1 deng3 dai4
+
+> phrase: need-help
+cmn: 我想问一下我的账单。 / 我想問一下我的帳單。 | wo3 xiang3 wen4 yi2 xia4 wo3 de5 zhang4 dan1
+note_cmn: 账单 = bill.
+
+> phrase: order-not-arrived
+cmn: 我的订单还没到。 / 我的訂單還沒到。 | wo3 de5 ding4 dan1 hai2 mei2 dao4
+
+## topic: verify
+
+> phrase: order-number
+cmn: 请您提供一下订单号。 / 請您提供一下訂單號。 | qing3 nin2 ti2 gong1 yi2 xia4 ding4 dan1 hao4
+note_cmn: 订单号 ("order number") is the usual short form; 订单号码 is also fine.
+
+> phrase: phone-number
+cmn: 您的电话号码是多少？ / 您的電話號碼是多少？ | nin2 de5 dian4 hua4 hao4 ma3 shi4 duo1 shao5
+note_cmn: In phone numbers, 1 is often read 幺 (yāo) to avoid confusion with 七 (qī).
+
+> phrase: spell-it
+cmn: 可以拼一下吗？ / 可以拼一下嗎？ | ke3 yi3 pin1 yi2 xia4 ma5
+note_cmn: 拼 means "spell".
+
+> phrase: let-me-repeat
+cmn: 我跟您确认一下。 / 我跟您確認一下。 | wo3 gen1 nin2 que4 ren4 yi2 xia4
+note_cmn: For example: 九一二三，四五六七.
+
+> phrase: is-that-right
+cmn: 对吗？ / 對嗎？ | dui4 ma5
+note_cmn: Expect 对 (yes, right) or 不对 (no).
+
+> phrase: yes-correct
+cmn: 对，没错。 / 對，沒錯。 | dui4 mei2 cuo4
+
+> phrase: email-address
+cmn: 您的邮箱地址是什么？ / 您的郵箱地址是什麼？ | nin2 de5 you2 xiang1 di4 zhi3 shi4 shen2 me5
+note_cmn: The mainland says 邮箱 or 电子邮件.
+
+> phrase: date-of-birth-cs
+cmn: 为了安全，请确认一下您的出生日期。 / 為了安全，請確認一下您的出生日期。 | wei4 le5 an1 quan2 qing3 que4 ren4 yi2 xia4 nin2 de5 chu1 sheng1 ri4 qi1
+
+> phrase: last-four
+cmn: 您卡号的最后四位是多少？ / 您卡號的最後四位是多少？ | nin2 ka3 hao4 de5 zui4 hou4 si4 wei4 shi4 duo1 shao5
+
+## topic: solve
+
+> phrase: understand
+cmn: 我理解您的心情。 / 我理解您的心情。 | wo3 li3 jie3 nin2 de5 xin1 qing2
+
+> phrase: sorry-inconvenience
+cmn: 给您带来不便，非常抱歉。 / 給您帶來不便，非常抱歉。 | gei3 nin2 dai4 lai2 bu2 bian4 fei1 chang2 bao4 qian4
+note_cmn: 给您带来不便 = bringing you inconvenience; 非常抱歉 = very sorry.
+
+> phrase: let-me-check
+cmn: 我现在帮您查一下。 / 我現在幫您查一下。 | wo3 xian4 zai4 bang1 nin2 cha2 yi2 xia4
+
+> phrase: two-minutes
+cmn: 大概需要两分钟。 / 大概需要兩分鐘。 | da4 gai4 xu1 yao4 liang3 fen1 zhong1
+note_cmn: Use 两 (not 二) before a measure word.
+
+> phrase: shipped
+cmn: 您的订单已经发货了，大约三天内到。 / 您的訂單已經發貨了，大約三天內到。 | nin2 de5 ding4 dan1 yi3 jing1 fa1 huo4 le5 da4 yue1 san1 tian1 nei4 dao4
+note_cmn: Days are counted with 天.
+
+> phrase: refund
+cmn: 退款会在五到七个工作日内退回您的账户。 / 退款會在五到七個工作日內退回您的帳戶。 | tui4 kuan3 hui4 zai4 wu3 dao4 qi1 ge4 gong1 zuo4 ri4 nei4 tui4 hui2 nin2 de5 zhang4 hu4
+
+> phrase: transfer
+cmn: 我帮您转接到相关部门。 / 我幫您轉接到相關部門。 | wo3 bang1 nin2 zhuan3 jie1 dao4 xiang1 guan1 bu4 men2
+
+> phrase: call-back
+cmn: 我今天之内给您回电话。 / 我今天之內給您回電話。 | wo3 jin1 tian1 zhi1 nei4 gei3 nin2 hui2 dian4 hua4
+note_cmn: 回电话 means "return a call".
+
+> phrase: not-possible
+cmn: 很抱歉，这个我们做不到，不过我可以这样帮您。 / 很抱歉，這個我們做不到，不過我可以這樣幫您。 | hen3 bao4 qian4 zhe4 ge5 wo3 men5 zuo4 bu2 dao4 bu2 guo4 wo3 ke3 yi3 zhe4 yang4 bang1 nin2
+
+> phrase: want-refund
+cmn: 我想退款。 | wo3 xiang3 tui4 kuan3
+note_cmn: 退款 is the standard word for a refund.
+
+> phrase: speak-manager
+cmn: 我要找你们经理。 / 我要找你們經理。 | wo3 yao4 zhao3 ni3 men5 jing1 li3
+
+## topic: clarify
+
+> phrase: line-bad
+cmn: 不好意思，信号不太好。 / 不好意思，訊號不太好。 | bu4 hao3 yi4 si5 xin4 hao4 bu2 tai4 hao3
+
+> phrase: speak-up
+cmn: 您可以大声一点吗？ / 您可以大聲一點嗎？ | nin2 ke3 yi3 da4 sheng1 yi4 dian3 ma5
+note_cmn: 一点 ("a little") comes after the adjective.
+
+> phrase: cs-slowly
+cmn: 麻烦您说慢一点。 / 麻煩您說慢一點。 | ma2 fan5 nin2 shuo1 man4 yi4 dian3
+note_cmn: 麻烦您 means "may I trouble you".
+
+> phrase: one-moment
+cmn: 稍等，我记一下。 / 稍等，我記一下。 | shao1 deng3 wo3 ji4 yi2 xia4
+
+> phrase: in-english
+cmn: 您想用英语沟通吗？ / 您想用英語溝通嗎？ | nin2 xiang3 yong4 ying1 yu3 gou1 tong1 ma5
+
+> phrase: get-colleague
+cmn: 我找一位会说普通话的同事帮您。 / 我找一位會說普通話的同事幫您。 | wo3 zhao3 yi2 wei4 hui4 shuo1 pu3 tong1 hua4 de5 tong2 shi4 bang1 nin2
+
+## topic: closing
+
+> phrase: anything-else
+cmn: 还有什么可以帮您的吗？ / 還有什麼可以幫您的嗎？ | hai2 you3 shen2 me5 ke3 yi3 bang1 nin2 de5 ma5
+
+> phrase: nothing-else
+cmn: 没有了，谢谢。 / 沒有了，謝謝。 | mei2 you3 le5 xie4 xie5
+
+> phrase: case-number
+cmn: 您的参考编号是三八二五。 / 您的參考編號是三八二五。 | nin2 de5 can1 kao3 bian1 hao4 shi4 san1 ba1 er4 wu3
+note_cmn: Use 二 (èr) for digits in codes, 两 for counting.
+
+> phrase: thanks-calling
+cmn: 感谢您的来电。 / 感謝您的來電。 | gan3 xie4 nin2 de5 lai2 dian4
+
+> phrase: have-nice-day
+cmn: 祝您生活愉快！ | zhu4 nin2 sheng1 huo2 yu2 kuai4
+note_cmn: Service staff usually wish 生活愉快 ("a happy life") rather than "a nice day".
+
+> phrase: see-you-again
+cmn: 谢谢，欢迎再来！ / 謝謝，歡迎再來！ | xie4 xie5 huan1 ying2 zai4 lai2
+
+> phrase: receipt-email
+cmn: 收据已经发到您的邮箱了。 / 收據已經發到您的郵箱了。 | shou1 ju4 yi3 jing1 fa1 dao4 nin2 de5 you2 xiang1 le5
+
+> phrase: sorry-again
+cmn: 再次抱歉，感谢您的理解。 / 再次抱歉，感謝您的理解。 | zai4 ci4 bao4 qian4 gan3 xie4 nin2 de5 li3 jie3

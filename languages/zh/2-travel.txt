@@ -1,0 +1,7 @@
+# scenario: travel
+zh: 旅行
+
+## topic: hear
+
+> phrase: hear-go-straight
+note_both: Word order differs: Cantonese says "turn right" (轉右), Mandarin says "right turn" (右转).

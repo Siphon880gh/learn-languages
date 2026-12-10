@@ -1,0 +1,180 @@
+# scenario: service
+
+## topic: opening
+
+> phrase: how-can-help
+es: Servicio al cliente, buenos días. ¿En qué le puedo ayudar?
+note_es: Buenos días until noon, buenas tardes after, buenas noches after dark.
+
+> phrase: welcome
+es: ¡Bienvenido!
+note_es: Bienvenida to a woman, bienvenidos to a group. Shops in Mexico also say ¡Pásele!
+
+> phrase: may-i-have-name
+es: ¿Me podría dar su nombre, por favor?
+note_es: Polite and standard on the phone. Also ¿A nombre de quién? (under whose name?).
+
+> phrase: mr-chan
+es: Señor Chan, ¿en qué le puedo ayudar hoy?
+note_es: Señor or señora + family name. Many Latin Americans have two family names; use the first: señora García (from García López).
+
+> phrase: please-hold
+es: Un momento, por favor.
+note_es: Also Permítame un momento (allow me a moment), very common in Mexico.
+
+> phrase: thanks-waiting
+es: Gracias por esperar.
+note_es: Gracias por su paciencia (thank you for your patience) is a little warmer.
+
+> phrase: need-help
+es: Quisiera preguntar sobre mi factura.
+note_es: Common opener from callers. Factura or cuenta = bill; recibo for utilities in Mexico.
+
+> phrase: order-not-arrived
+es: Mi pedido todavía no ha llegado.
+note_es: Pedido = order. In some countries also orden.
+
+## topic: verify
+
+> phrase: order-number
+es: ¿Me podría dar su número de pedido?
+note_es: Número de pedido = order number. Número de orden in some countries.
+
+> phrase: phone-number
+es: ¿Cuál es su número de teléfono?
+note_es: Many callers read numbers in pairs: cincuenta y cinco, treinta y dos… Write them down as you hear them.
+
+> phrase: spell-it
+es: ¿Me lo podría deletrear?
+note_es: Deletrear = spell. Callers may spell with names: B de Bogotá, V de Venezuela, since b and v sound the same.
+
+> phrase: let-me-repeat
+es: Se lo repito para confirmar.
+note_es: Se lo repito (to usted) = let me repeat it to you. Read numbers back in small groups.
+
+> phrase: is-that-right
+es: ¿Es correcto?
+note_es: Expect Sí, correcto or Sí, así es (yes, that's right).
+
+> phrase: yes-correct
+es: Sí, así es.
+note_es: Así es = that's right. Also Correcto or Exacto.
+
+> phrase: email-address
+es: ¿Cuál es su correo electrónico?
+note_es: Correo or correo electrónico = email. "@" is arroba, "." is punto, "_" is guion bajo.
+
+> phrase: date-of-birth-cs
+es: Por seguridad, ¿me podría confirmar su fecha de nacimiento?
+note_es: Por seguridad = for security. Dates are day, month, year.
+
+> phrase: last-four
+es: ¿Cuáles son los últimos cuatro dígitos de su tarjeta?
+note_es: Dígitos = digits. Listen for each number on its own.
+
+## topic: solve
+
+> phrase: understand
+es: Entiendo cómo se siente.
+note_es: Se siente (usted). Also Lo entiendo perfectamente (I completely understand).
+
+> phrase: sorry-inconvenience
+es: Disculpe las molestias.
+note_es: Molestias = inconvenience. Lamentamos las molestias is more formal.
+
+> phrase: let-me-check
+es: Permítame revisarlo.
+note_es: Permítame (usted) = allow me. Revisar = check.
+
+> phrase: two-minutes
+es: Esto va a tardar unos dos minutos.
+note_es: Unos = about. Tardar = to take (time).
+
+> phrase: shipped
+es: Su pedido ya fue enviado y debería llegar en tres días.
+note_es: Fue enviado = has shipped. Días hábiles = working days.
+
+> phrase: refund
+es: El reembolso llegará a su cuenta en un plazo de cinco a siete días hábiles.
+note_es: Reembolso = refund. Días hábiles = working days. En un plazo de = within.
+
+> phrase: transfer
+es: Lo voy a transferir al departamento correspondiente.
+note_es: La voy a transferir to a woman. Also Le comunico con el área de facturación (billing).
+
+> phrase: call-back
+es: Le devuelvo la llamada hoy mismo.
+note_es: Devolver la llamada = call back. Hoy mismo = today, for sure. Only promise a time you can keep.
+
+> phrase: not-possible
+es: Lo siento, eso no lo podemos hacer, pero esto es lo que sí puedo hacer.
+note_es: Sí puedo stresses what you can do. Then say the offer clearly.
+
+> phrase: want-refund
+es: Quiero un reembolso.
+note_es: What you may hear. Also Quiero que me devuelvan el dinero.
+
+> phrase: speak-manager
+es: Quiero hablar con su gerente.
+note_es: Gerente or supervisor. Stay calm: Con gusto le comunico.
+
+## topic: clarify
+
+> phrase: line-bad
+es: Disculpe, no se escucha bien.
+note_es: No se escucha bien = I can't hear well. Also La llamada se está cortando (the call is breaking up).
+
+> phrase: speak-up
+es: ¿Podría hablar un poco más fuerte?
+note_es: Más fuerte = louder. Also Más alto.
+
+> phrase: cs-slowly
+es: ¿Podría hablar un poco más despacio, por favor?
+note_es: Más despacio = more slowly. Asking politely keeps the caller patient.
+
+> phrase: one-moment
+es: Un momento, lo voy a anotar.
+note_es: Anotar = write down. Lo apunto also works.
+
+> phrase: in-english
+es: ¿Prefiere continuar en inglés?
+note_es: Prefiere (usted). Offer it kindly; many callers will say yes, gracias.
+
+> phrase: get-colleague
+es: Voy a buscar a un compañero que hable español.
+note_es: Compañero, or compañera for a woman colleague. Hable (subjunctive) because the colleague isn't known yet.
+en_es: I'll get a colleague who speaks Spanish.
+
+## topic: closing
+
+> phrase: anything-else
+es: ¿Hay algo más en que le pueda ayudar?
+note_es: Le pueda ayudar (usted). The standard closing question.
+
+> phrase: nothing-else
+es: No, eso es todo. Gracias.
+note_es: Eso es todo = that's all. Also Nada más, gracias.
+
+> phrase: case-number
+es: Su número de referencia es tres, ocho, dos, cinco.
+note_es: Read digits one by one. Also número de folio or de caso.
+
+> phrase: thanks-calling
+es: Gracias por llamar.
+note_es: Gracias por comunicarse con nosotros is more formal.
+
+> phrase: have-nice-day
+es: ¡Que tenga un buen día!
+note_es: Que tenga (usted). After noon: ¡Que tenga buena tarde!
+
+> phrase: see-you-again
+es: ¡Gracias, vuelva pronto!
+note_es: Vuelva pronto = come back soon. Shops in Mexico also say ¡Que le vaya bien!
+
+> phrase: receipt-email
+es: Ya le enviamos el recibo a su correo.
+note_es: Correo = email. Revise su bandeja de entrada (check your inbox).
+
+> phrase: sorry-again
+es: Disculpe de nuevo, y gracias por su comprensión.
+note_es: Comprensión = understanding. A warm way to close a hard call.

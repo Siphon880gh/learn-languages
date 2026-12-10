@@ -1,0 +1,26 @@
+# scenario: family
+zh: 家人 · 節日
+
+## topic: greet
+blurb_zh: Chinese kinship words say exactly which side and which generation someone is.
+
+## topic: survival
+
+> phrase: say-again
+note_both: Both use 再 (again) before the verb. Cantonese adds 多 after it (再講多次, "say more once"); Mandarin counts a full pass with 一遍 (再说一遍).
+
+## topic: holidays
+blurb_zh: Learn the four-character New Year wishes and how to thank people for red packets.
+
+> phrase: happy-birthday
+note_both: Same characters in both languages, very different sounds. Compare them side by side.
+
+## topic: table
+
+> phrase: eat-more
+note_both: Cantonese puts 多 after the verb; Mandarin puts it before.
+
+## topic: goodbye
+
+> phrase: call-you
+note_both: Cantonese puts "to you" (畀你) at the end; Mandarin puts 给您 before the verb.

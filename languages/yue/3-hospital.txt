@@ -1,0 +1,160 @@
+# scenario: hospital
+
+## topic: first
+
+> phrase: get-interpreter
+yue: 我去幫你搵傳譯員。 | ngo5 heoi3 bong1 nei5 wan2 cyun4 jik6 jyun4
+
+> phrase: cantonese-or-mandarin
+yue: 你講廣東話定普通話呀？ | nei5 gong2 gwong2 dung1 waa2 ding6 pou2 tung1 waa2 aa3
+note_yue: Many older patients from Guangdong or Hong Kong prefer Cantonese; others speak Taishanese or another variety.
+
+> phrase: speak-cantonese
+yue: 我講廣東話。 | ngo5 gong2 gwong2 dung1 waa2
+note_yue: A Mandarin interpreter may not be understood by a Cantonese speaker.
+
+> phrase: speak-mandarin
+yue: 我講普通話。 | ngo5 gong2 pou2 tung1 waa2
+note_yue: 普通話 is the word for Mandarin.
+
+> phrase: phone-interpreter
+yue: 我哋而家用電話傳譯。 | ngo5 dei6 ji4 gaa1 jung6 din6 waa2 cyun4 jik6
+
+> phrase: im-your-nurse
+yue: 你好，我係你嘅護士。 | nei5 hou2 ngo5 hai6 nei5 ge3 wu6 si6
+
+> phrase: my-name-is
+yue: 我叫 Weng。 | ngo5 giu3
+
+> phrase: your-name
+yue: 你叫乜嘢名呀？ | nei5 giu3 mat1 je5 meng2 aa3
+
+> phrase: date-of-birth
+yue: 你幾時出世㗎？ | nei5 gei2 si4 ceot1 sai3 gaa3
+note_yue: This asks "when were you born?"
+
+> phrase: be-right-back
+yue: 我好快返嚟。 | ngo5 hou2 faai3 faan1 lei4
+
+## topic: pain
+
+> phrase: in-pain
+yue: 你有冇痛呀？ | nei5 jau5 mou5 tung3 aa3
+note_yue: 痛 is "pain"; 有冇 asks "is there or not".
+
+> phrase: where-hurt
+yue: 邊度痛呀？ | bin1 dou6 tung3 aa3
+
+> phrase: point-to-it
+yue: 唔該指畀我睇邊度痛。 | m4 goi1 zi2 bei2 ngo5 tai2 bin1 dou6 tung3
+
+> phrase: hurt-here
+yue: 呢度痛唔痛呀？ | ni1 dou6 tung3 m4 tung3 aa3
+
+> phrase: pain-scale
+yue: 由零到十，十係最痛，你有幾痛？ | jau4 ling4 dou3 sap6 sap6 hai6 zeoi3 tung3 nei5 jau5 gei2 tung3
+
+> phrase: hurts-little
+yue: 有少少痛。 | jau5 siu2 siu2 tung3
+
+> phrase: hurts-lot
+yue: 好痛呀。 | hou2 tung3 aa3
+
+> phrase: no-pain
+yue: 唔痛。 | m4 tung3
+note_yue: 唔 simply negates the verb.
+
+> phrase: feel-dizzy
+yue: 我覺得頭暈。 | ngo5 gok3 dak1 tau4 wan4
+
+> phrase: feel-nauseous
+yue: 我想嘔。 | ngo5 soeng2 au2
+
+> phrase: hard-to-breathe
+yue: 我好難唞氣。 | ngo5 hou2 naan4 tau2 hei3
+
+> phrase: want-pain-medicine
+yue: 你想唔想食止痛藥？ | nei5 soeng2 m4 soeng2 sik6 zi2 tung3 joek6
+note_yue: You 食 ("eat") medicine.
+
+## topic: instructions
+
+> phrase: sit-up
+yue: 唔該坐起身。 | m4 goi1 co5 hei2 san1
+
+> phrase: lie-down
+yue: 唔該瞓低。 | m4 goi1 fan3 dai1
+note_yue: 瞓 is the everyday verb for lying down or sleeping.
+
+> phrase: turn-side
+yue: 唔該轉側身。 | m4 goi1 zyun3 zak1 san1
+
+> phrase: deep-breath
+yue: 深呼吸。 | sam1 fu1 kap1
+note_yue: sam1 fu1 kap1: the last syllable is short and clipped.
+
+> phrase: open-mouth
+yue: 唔該擘大個口。 | m4 goi1 maak3 daai6 go3 hau2
+note_yue: 擘大 is colloquial for "open wide".
+
+> phrase: dont-move
+yue: 唔好郁。 | m4 hou2 juk1
+note_yue: Add 一陣就得 (jat1 zan6 zau6 dak1, "it'll be quick").
+
+> phrase: take-blood
+yue: 我要同你抽血。 | ngo5 jiu3 tung4 nei5 cau1 hyut3
+
+> phrase: check-bp
+yue: 我同你量吓血壓。 | ngo5 tung4 nei5 loeng4 haa5 hyut3 aat3
+note_yue: Temperature: 體溫 (tai2 wan1).
+
+> phrase: call-button
+yue: 有乜嘢需要就撳呢個掣。 | jau5 mat1 je5 seoi1 jiu3 zau6 gam6 ni1 go3 zai3
+
+> phrase: dont-get-up
+yue: 唔好自己落床。 | m4 hou2 zi6 gei2 lok6 cong4
+
+> phrase: nothing-to-eat
+yue: 半夜十二點之後唔好食嘢飲嘢。 | bun3 je6 sap6 ji6 dim2 zi1 hau6 m4 hou2 sik6 je5 jam2 je5
+
+## topic: comfort
+
+> phrase: hungry
+yue: 你肚唔肚餓呀？ | nei5 tou5 m4 tou5 ngo6 aa3
+note_yue: This asks "is your stomach hungry" (肚餓).
+
+> phrase: thirsty
+yue: 你口唔口渴呀？要唔要飲水？ | nei5 hau2 m4 hau2 hot3 aa3 jiu3 m4 jiu3 jam2 seoi2
+note_yue: Warm water: 暖水 (nyun5 seoi2).
+
+> phrase: cold
+yue: 你凍唔凍呀？要唔要張被？ | nei5 dung3 m4 dung3 aa3 jiu3 m4 jiu3 zoeng1 pei5
+note_yue: 凍 = cold (to the touch and weather).
+
+> phrase: toilet
+yue: 你使唔使去廁所呀？ | nei5 sai2 m4 sai2 heoi3 ci3 so2 aa3
+
+> phrase: need-toilet
+yue: 我想去廁所。 | ngo5 soeng2 heoi3 ci3 so2
+
+> phrase: call-family
+yue: 使唔使我幫你打電話畀你屋企人？ | sai2 m4 sai2 ngo5 bong1 nei5 daa2 din6 waa2 bei2 nei5 uk1 kei2 jan4
+
+> phrase: family-coming
+yue: 我個仔今日晏晝嚟。 | ngo5 go3 zai2 gam1 jat6 aan3 zau3 lei4
+note_yue: Daughter: 個女 (go3 neoi2).
+
+> phrase: doing-well
+yue: 你做得好好。 | nei5 zou6 dak1 hou2 hou2
+
+> phrase: dont-worry
+yue: 唔使擔心，醫生好快嚟。 | m4 sai2 daam1 sam1 ji1 sang1 hou2 faai3 lei4
+
+> phrase: rest-well
+yue: 好好休息吓。 | hou2 hou2 jau1 sik1 haa5
+
+> phrase: feel-better
+yue: 你今日好啲未呀？ | nei5 gam1 jat6 hou2 di1 mei6 aa3
+
+> phrase: glasses-hearing
+yue: 你有冇戴眼鏡或者助聽器？ | nei5 jau5 mou5 daai3 ngaan5 geng2 waak6 ze2 zo6 ting3 hei3

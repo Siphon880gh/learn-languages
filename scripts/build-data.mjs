@@ -1,4 +1,4 @@
-// Compiles content/*.txt into data/phrases.json and data/chars.json.
+// Compiles context/*.txt plus languages/<id>/*.txt into data/phrases.json and data/chars.json.
 // Cross-checks every reading against to-jyutping (Cantonese) and pinyin-pro (Mandarin) and prints the differences
 // so a human-authored reading that disagrees with both dictionaries gets a second look.
 // Usage: node scripts/build-data.mjs [--check]   (--check exits 1 on structural errors without writing)
@@ -19,14 +19,10 @@ const checkOnly = process.argv.includes('--check');
 const toSimp = OpenCC.Converter({ from: 'hk', to: 'cn' });
 const toTrad = OpenCC.Converter({ from: 'cn', to: 'tw' });
 
-const files = fs.readdirSync(path.join(root, 'content')).filter((f) => f.endsWith('.txt')).sort();
-let scenarios = [];
-let errors = [];
-for (const f of files) {
-  const r = C.parse(fs.readFileSync(path.join(root, 'content', f), 'utf8'), f);
-  scenarios = scenarios.concat(r.scenarios);
-  errors = errors.concat(r.errors);
-}
+// context/*.txt (scenarios, topics, phrases, conversations) with every languages/<id>/*.txt laid over it.
+const loaded = C.load(root, fs, path);
+const scenarios = loaded.scenarios;
+let errors = loaded.errors;
 errors = errors.concat(C.validate(scenarios, R));
 
 // ---- Both scripts for every line. yue is authored Traditional; cmn is authored Simplified.
@@ -70,7 +66,7 @@ function crossCheck(where, lang, line) {
 }
 
 // Language-split notes and blurbs: copy only the keys that are present.
-const SPLIT = ['yue', 'cmn', 'es', 'both'];
+const SPLIT = ['zh', 'yue', 'cmn', 'es', 'both'];
 function withSplit(o, src, key) {
   for (const l of SPLIT) if (src[key + '_' + l]) o[key + '_' + l] = src[key + '_' + l];
   return o;

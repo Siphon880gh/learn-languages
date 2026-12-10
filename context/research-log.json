@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "updated": "2026-12-09",
+  "sources": [
+    {
+      "id": "src-weng-brief",
+      "type": "primary",
+      "title": "Weng's brief: four real situations (family gatherings and holidays, travel, nursing and hospital care, customer service)",
+      "url": null,
+      "checked": "2026-11-28",
+      "revisit_after": null,
+      "found": [
+        "family dinners and festivals with older relatives",
+        "travel in Hong Kong and mainland China",
+        "basic bedside care with an interpreter for anything clinical",
+        "phone and counter customer service"
+      ],
+      "notes": "The original scope of the app; every current scenario comes from it."
+    },
+    {
+      "id": "src-es-teacher-review-1",
+      "type": "review",
+      "title": "Spanish teacher critic, round 1 (fresh subagent) over all 211 Spanish lines",
+      "url": null,
+      "checked": "2026-12-09",
+      "revisit_after": null,
+      "found": [
+        "register in family talk",
+        "Latin American object pronouns",
+        "clearer hospital safety lines",
+        "standard service openings"
+      ],
+      "notes": "25 flags, all applied."
+    },
+    {
+      "id": "src-es-teacher-review-2",
+      "type": "review",
+      "title": "Spanish teacher critic, round 2, and the L4 UI critic rounds 1–4",
+      "url": null,
+      "checked": "2026-12-09",
+      "revisit_after": null,
+      "found": [
+        "Chinese-only settings (dim sum, pu'er, Mid-Autumn, MTR) need Latin American counterparts for Spanish-only learners"
+      ],
+      "notes": "Led to en_es / title_es adaptations."
+    }
+  ],
+  "queries": [],
+  "candidates": [
+    {
+      "kind": "scenario",
+      "id": "family",
+      "scenario": null,
+      "title": "Family & holidays",
+      "why": "Heritage learners talking with older relatives at gatherings.",
+      "sources": [
+        "src-weng-brief"
+      ],
+      "status": "added",
+      "decided": "2026-11-28",
+      "reason": "In the original brief.",
+      "ids": [
+        "family"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "id": "travel",
+      "scenario": null,
+      "title": "Travel",
+      "why": "Getting around, eating and shopping.",
+      "sources": [
+        "src-weng-brief"
+      ],
+      "status": "added",
+      "decided": "2026-11-28",
+      "reason": "In the original brief.",
+      "ids": [
+        "travel"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "id": "hospital",
+      "scenario": null,
+      "title": "Nursing & hospital",
+      "why": "Rapport and basic care with patients; interpreter first.",
+      "sources": [
+        "src-weng-brief"
+      ],
+      "status": "added",
+      "decided": "2026-11-28",
+      "reason": "In the original brief.",
+      "ids": [
+        "hospital"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "id": "service",
+      "scenario": null,
+      "title": "Customer service",
+      "why": "Opening, verifying, solving and closing a service call.",
+      "sources": [
+        "src-weng-brief"
+      ],
+      "status": "added",
+      "decided": "2026-11-28",
+      "reason": "In the original brief.",
+      "ids": [
+        "service"
+      ]
+    }
+  ]
+}

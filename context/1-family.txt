@@ -1,0 +1,338 @@
+# scenario: family
+title: Family & holidays
+blurb: Talk with grandparents, aunties and uncles at New Year dinners, birthdays and meetups, instead of smiling and nodding.
+order: 1
+
+## topic: survival
+title: Keep the conversation going
+blurb: Learn these first. They keep the conversation going in the language you're learning when you get stuck, instead of switching to English.
+
+> phrase: speak-slowly
+en: Could you say that a little more slowly?
+note: Polite with anyone. Older relatives usually love being asked; it shows you're really trying.
+
+> phrase: say-again
+en: Sorry, could you say that again?
+
+> phrase: what-mean
+en: What does that mean?
+note: Point at a word or repeat it before asking.
+
+> phrase: how-say
+en: How do you say "proud" in Cantonese / Mandarin?
+note: Swap in any English word. This one question builds your adult vocabulary faster than any list.
+
+> phrase: still-learning
+en: I'm still learning, thank you for being patient with me.
+note: Disarms teasing before it starts.
+
+> phrase: understand-little
+en: I understand a little, but I can't say much yet.
+note: Very common for heritage speakers. Saying it out loud lowers the pressure for everyone.
+
+> phrase: please-keep-speaking
+en: Please keep talking to me in Cantonese / Mandarin.
+note: Relatives often switch to English to be kind. This asks them not to.
+
+> phrase: sorry-not-good
+en: Sorry, my Cantonese / Mandarin isn't very good.
+note: Sounds humble and natural. Expect "No, it's good!" back.
+
+> phrase: reply-speaks-well
+who: them
+en: Your Cantonese / Mandarin is really good!
+note: What you'll hear back.
+replies: not-at-all
+
+> phrase: not-at-all
+en: Not at all, I still have a lot to learn.
+note: Accepting a compliment directly can sound boastful to older relatives; deflecting is the polite move.
+
+@ dialogue: fast-talk
+title: When Grandpa talks fast
+blurb: Slow things down without losing the conversation.
+- them: =have-you-eaten
+- you: =speak-slowly
+- them: =have-you-eaten
+- you: =ate-already
+- them: =reply-speaks-well
+- you: =not-at-all
+
+## topic: greet
+title: Greeting and addressing relatives
+blurb: Greeting each relative by the right title matters more than "hi".
+
+> phrase: hi-grandma-dad
+en: Hi Grandma! (your dad's mother)
+note: Children traditionally greet every elder by title when they arrive.
+
+> phrase: hi-grandpa-dad
+en: Hi Grandpa! (your dad's father)
+
+> phrase: hi-grandma-mom
+en: Hi Grandma! (your mom's mother)
+note: Your mom's mother has her own title, different from your dad's mother.
+
+> phrase: hi-grandpa-mom
+en: Hi Grandpa! (your mom's father)
+
+> phrase: hi-uncle-older
+en: Hello, Uncle! (your dad's older brother)
+note: Each uncle's title says whose brother he is and whether he is older or younger.
+
+> phrase: hi-auntie-mom
+en: Hello, Auntie! (your mom's sister)
+note: Aunties' titles also say which side of the family they are on.
+
+> phrase: long-time
+en: Long time no see!
+note: The classic opener at reunions and holidays.
+
+> phrase: how-been
+en: How have you been lately?
+note: Easy follow-up after the title.
+replies: pretty-good
+
+> phrase: pretty-good
+who: them
+en: Pretty good, and you?
+note: Turning the question back keeps the conversation going.
+
+> phrase: look-healthy
+en: You look so healthy and energetic!
+note: The compliment elders like most. Avoid commenting on weight, even though relatives may comment on yours.
+
+@ dialogue: arriving
+title: Arriving at Grandma's
+blurb: The first minute at the door.
+- you: =hi-grandma-dad
+- them: =long-time
+- them: =how-been
+- you: =pretty-good
+- them: =look-healthy
+
+## topic: holidays
+title: New Year and festival wishes
+blurb: Wish people well on birthdays and holidays, and thank them properly for gifts.
+
+> phrase: happy-new-year
+en: Happy New Year!
+note: Works for Lunar New Year and January 1st.
+
+> phrase: gung-hei
+en: Wishing you prosperity! (the classic Lunar New Year greeting)
+note: Say it to everyone you meet over the New Year.
+
+> phrase: good-health
+en: Wishing you good health!
+note: The best wish for grandparents.
+
+> phrase: all-goes-well
+en: May everything go the way you wish!
+note: A safe four-character wish for anyone, any age.
+
+> phrase: thanks-red-packet
+en: Thank you for the red packet!
+note: Take it with both hands, say a wish back, and don't open it in front of the giver.
+
+> phrase: study-progress
+en: Do well in your studies! (wish for a younger cousin)
+note: What adults wish kids and students.
+
+> phrase: mid-autumn
+en: Happy Mid-Autumn Festival!
+note: Mooncakes, lanterns and family dinner on the 15th day of the 8th lunar month.
+
+> phrase: happy-birthday
+en: Happy birthday!
+note: Say it with a smile; then everyone sings.
+
+> phrase: long-life
+en: Wishing you a long, long life! (for an elder's birthday)
+note: Literally "long life, a hundred years". Perfect for a grandparent's 80th.
+
+> phrase: merry-christmas
+en: Merry Christmas!
+note: Many overseas families celebrate both calendars.
+
+@ dialogue: new-year-visit
+title: A New Year visit
+blurb: Greetings go both ways, then the gifts.
+- you: =happy-new-year
+- them: =all-goes-well
+- you: =gung-hei
+- them: =study-progress
+- you: =thanks-red-packet
+
+## topic: table
+title: At the dinner table
+blurb: Food is how families show love. These keep you part of the meal, from "let's eat" to "I'm stuffed".
+
+> phrase: have-you-eaten
+who: them
+en: Have you eaten yet?
+note: More a greeting than a question, like "how are you?" Reply with one of the answers below.
+replies: ate-already, not-yet-eaten
+
+> phrase: ate-already
+en: I've eaten already, thanks.
+note: "Have you eaten?" is really a greeting; this is the usual answer.
+
+> phrase: not-yet-eaten
+en: Not yet!
+note: Saying this to an auntie usually means food will appear in seconds.
+
+> phrase: lets-eat
+en: Everyone, let's eat!
+note: Younger people traditionally invite each elder to eat by title first.
+
+> phrase: so-delicious
+en: This is so delicious!
+note: The fastest way to make the cook happy.
+
+> phrase: who-cooked
+en: Grandma, you cooked so much food!
+note: Half compliment, half thank-you. Expect "eat more!" in reply.
+replies: eat-more
+
+> phrase: eat-more
+who: them
+en: Eat more! Have some more!
+note: You will hear this all night.
+replies: im-full, just-a-little
+
+> phrase: im-full
+en: I'm really full.
+note: Leaving a little food on your plate also signals you've had enough.
+
+> phrase: just-a-little
+en: Just a little, thanks.
+note: A soft yes when you can't refuse another helping.
+
+> phrase: pour-tea
+en: Let me pour you some tea.
+note: Pour for elders before yourself.
+
+@ dialogue: big-table
+title: Dinner at the big table
+blurb: From "let's eat" to "I'm full".
+- them: =lets-eat
+- you: =so-delicious
+- you: =who-cooked
+- them: =eat-more
+- you: =just-a-little
+- you: =im-full
+
+## topic: questions
+title: Questions relatives ask (and your answers)
+blurb: The same handful of questions come up at every gathering. Have an answer ready.
+
+> phrase: what-work
+who: them
+en: What kind of work are you doing now?
+note: Asked at every reunion. Keep your answer short and concrete.
+replies: work-hospital, work-busy
+
+> phrase: work-hospital
+en: I work at a hospital.
+note: Swap the place to talk about any workplace or school.
+
+> phrase: work-busy
+en: Work is busy, but it's going well.
+note: The all-purpose answer that reassures parents.
+
+> phrase: dating
+who: them
+en: Are you seeing anyone?
+note: A favourite question from aunties. A smile and "not yet" works fine.
+replies: not-yet, will-tell-you
+
+> phrase: not-yet
+en: Not yet.
+note: Short, friendly and closes the topic. Smile and change the subject.
+
+> phrase: when-marry
+who: them
+en: When are you getting married?
+note: Usually affectionate, not nosy. A light answer is enough.
+replies: will-tell-you
+
+> phrase: will-tell-you
+en: Don't worry, when there's news I'll tell you first.
+note: Warm and polite, and it ends the question gracefully.
+
+> phrase: lost-weight
+who: them
+en: You've lost weight! / You've gotten thinner!
+note: Body comments are normal small talk for many elders.
+
+> phrase: how-school
+who: them
+en: How's school going?
+note: Asked to younger cousins.
+replies: pretty-good
+
+> phrase: where-live
+who: them
+en: Where are you living now?
+note: Answer with the city's English name if you don't know how to say it; that's fine.
+
+@ dialogue: usual-questions
+title: The usual questions
+blurb: Work, dating and the wedding question, answered kindly.
+- them: =what-work
+- you: =work-hospital
+- you: =work-busy
+- them: =dating
+- you: =not-yet
+- them: =when-marry
+- you: =will-tell-you
+
+## topic: goodbye
+title: Leaving and keeping in touch
+blurb: End the visit warmly. Leaving without saying goodbye to each elder is a classic family faux pas.
+
+> phrase: go-first
+en: I have to head off now.
+note: The natural way to excuse yourself.
+
+> phrase: take-care
+en: Take good care of yourself.
+note: Said to elders when leaving or at the end of a call.
+
+> phrase: visit-again
+en: I'll come and see you again soon.
+
+> phrase: call-you
+en: I'll give you a call.
+
+> phrase: walk-slowly
+who: them
+en: Take care going home! (literally "walk slowly")
+note: What hosts say as you leave.
+replies: bye
+
+> phrase: bye
+en: Bye-bye!
+
+> phrase: thanks-hosting
+en: Thank you for having me.
+note: Thank the hosts as you leave.
+
+> phrase: say-hi-uncle
+en: Please say hi to Uncle for me.
+note: Swap in any relative's title.
+
+> phrase: video-call
+en: Let's video call when I'm back home.
+note: Many grandparents video call on WeChat or WhatsApp.
+
+@ dialogue: heading-home
+title: Heading home
+blurb: Leaving politely takes a few rounds.
+- you: =go-first
+- them: =walk-slowly
+- you: =thanks-hosting
+- you: =take-care
+- you: =visit-again
+- them: =bye

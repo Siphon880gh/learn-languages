@@ -1,0 +1,259 @@
+# scenario: travel
+blurb_cmn: Mainland China and Taiwan speak Mandarin.
+
+## topic: basics
+
+> phrase: excuse-me
+cmn: 你好，请问… / 你好，請問… | ni3 hao3 qing3 wen4
+note_cmn: 你好 + 请问 is the polite way to start a question.
+
+> phrase: thank-you-service
+cmn: 谢谢！ / 謝謝！ | xie4 xie5
+note_cmn: 谢谢 works for both service and gifts.
+
+> phrase: dont-understand
+cmn: 不好意思，我听不懂。 / 不好意思，我聽不懂。 | bu4 hao3 yi4 si5 wo3 ting1 bu4 dong3
+note_cmn: 听不懂 is specifically "I can't understand what I hear".
+
+> phrase: speak-english
+cmn: 你会说英语吗？ / 你會說英語嗎？ | ni3 hui4 shuo1 ying1 yu3 ma5
+note_cmn: 会 means "can" for a learned skill like a language; 吗 makes it a question.
+
+> phrase: how-much
+cmn: 多少钱？ / 多少錢？ | duo1 shao3 qian2
+note_cmn: Prices in the mainland are said in yuan: 块 (kuài).
+
+> phrase: where-toilet
+cmn: 请问洗手间在哪里？ / 請問洗手間在哪裡？ | qing3 wen4 xi3 shou3 jian1 zai4 na3 li3
+note_cmn: 洗手间 is the polite word everywhere.
+
+> phrase: this-one
+cmn: 这个，谢谢。 / 這個，謝謝。 | zhe4 ge5 xie4 xie5
+
+> phrase: no-thanks
+cmn: 不用了，谢谢。 / 不用了，謝謝。 | bu2 yong4 le5 xie4 xie5
+
+> phrase: write-it-down
+cmn: 可以写下来给我吗？ / 可以寫下來給我嗎？ | ke3 yi3 xie3 xia4 lai2 gei3 wo3 ma5
+
+> phrase: i-am-tourist
+cmn: 我是游客，第一次来。 / 我是遊客，第一次來。 | wo3 shi4 you2 ke4 di4 yi1 ci4 lai2
+
+## topic: food
+
+> phrase: table-for-two
+cmn: 两位，谢谢。 / 兩位，謝謝。 | liang3 wei4 xie4 xie5
+note_cmn: Number + 位. Staff will ask 几位？ ("how many?").
+
+> phrase: menu-please
+cmn: 请给我看一下菜单。 / 請給我看一下菜單。 | qing3 gei3 wo3 kan4 yi2 xia4 cai4 dan1
+note_cmn: 扫码 (sǎo mǎ) means "scan the code".
+
+> phrase: recommend
+cmn: 有什么推荐的？ / 有什麼推薦的？ | you3 shen2 me5 tui1 jian4 de5
+note_cmn: The mainland says 推荐 for "recommend".
+
+> phrase: not-spicy
+cmn: 不要辣，谢谢。 / 不要辣，謝謝。 | bu2 yao4 la4 xie4 xie5
+note_cmn: In Sichuan or Hunan restaurants you may want 微辣 (wēi là, mildly spicy) instead.
+
+> phrase: allergy-peanut
+cmn: 我对花生过敏。 / 我對花生過敏。 | wo3 dui4 hua1 sheng1 guo4 min3
+note_cmn: 过敏 is the word for allergies.
+
+> phrase: vegetarian
+cmn: 我吃素。 | wo3 chi1 su4
+note_cmn: 有肉吗？ ("is there meat in it?")
+
+> phrase: pot-of-tea
+cmn: 请来一壶普洱茶。 / 請來一壺普洱茶。 | qing3 lai2 yi4 hu2 pu3 er3 cha2
+note_cmn: Other teas: 铁观音, 茉莉花茶 (jasmine), 菊花茶.
+
+> phrase: har-gow
+cmn: 请来一笼虾饺。 / 請來一籠蝦餃。 | qing3 lai2 yi4 long2 xia1 jiao3
+note_cmn: 笼 is the bamboo steamer basket. 烧卖 (shāomài) and 叉烧包 (chāshāobāo) are the other classics.
+
+> phrase: more-water
+cmn: 请再给我们一点水。 / 請再給我們一點水。 | qing3 zai4 gei3 wo3 men5 yi4 dian3 shui3
+note_cmn: Ask for 冰水 (bīng shuǐ) if you want it cold.
+
+> phrase: bill-please
+cmn: 服务员，买单。 / 服務員，買單。 | fu2 wu4 yuan2 mai3 dan1
+note_cmn: 买单 = pay the bill; 服务员 gets the waiter's attention.
+
+> phrase: pay-card
+cmn: 可以刷卡吗？ / 可以刷卡嗎？ | ke3 yi3 shua1 ka3 ma5
+note_cmn: 刷卡 means "swipe a card". Many shops prefer mobile pay (扫码支付).
+
+## topic: getting-around
+
+> phrase: how-get-to
+cmn: 请问地铁站怎么走？ / 請問地鐵站怎麼走？ | qing3 wen4 di4 tie3 zhan4 zen3 me5 zou3
+note_cmn: Mainland cities say 地铁 for the subway.
+
+> phrase: is-it-far
+cmn: 离这里远吗？ / 離這裡遠嗎？ | li2 zhe4 li3 yuan3 ma5
+note_cmn: Answers: 很近 (very close), 走路十分钟 (ten minutes' walk).
+
+> phrase: go-to-address
+cmn: 师傅，请去这个地址。 / 師傅，請去這個地址。 | shi1 fu5 qing3 qu4 zhe4 ge5 di4 zhi3
+note_cmn: Taxi drivers are politely called 师傅 (shīfu).
+
+> phrase: stop-here
+cmn: 师傅，这里停车。 / 師傅，這裡停車。 | shi1 fu5 zhe4 li3 ting2 che1
+note_cmn: 师傅 is the polite way to address the driver.
+
+> phrase: turn-left
+cmn: 前面左转。 / 前面左轉。 | qian2 mian4 zuo3 zhuan3
+note_cmn: Right is 右 (yòu); straight ahead is 一直走 (yìzhí zǒu).
+
+> phrase: which-exit
+cmn: 我应该走哪个出口？ / 我應該走哪個出口？ | wo3 ying1 gai1 zou3 na3 ge5 chu1 kou3
+
+> phrase: which-bus
+cmn: 坐几路车去机场？ / 坐幾路車去機場？ | zuo4 ji3 lu4 che1 qu4 ji1 chang3
+note_cmn: This asks "which number route" (几路).
+
+> phrase: how-long
+cmn: 要多长时间？ / 要多長時間？ | yao4 duo1 chang2 shi2 jian1
+note_cmn: Minutes: 分钟 (fēnzhōng).
+
+> phrase: one-ticket
+cmn: 一张去深圳的票，谢谢。 / 一張去深圳的票，謝謝。 | yi4 zhang1 qu4 shen1 zhen4 de5 piao4 xie4 xie5
+note_cmn: 票 is a ticket.
+
+> phrase: lost
+cmn: 我迷路了，你能帮我一下吗？ / 我迷路了，你能幫我一下嗎？ | wo3 mi2 lu4 le5 ni3 neng2 bang1 wo3 yi2 xia4 ma5
+note_cmn: 迷路 means "lose the way".
+
+## topic: shopping
+
+> phrase: just-looking
+cmn: 我随便看看，谢谢。 / 我隨便看看，謝謝。 | wo3 sui2 bian4 kan4 kan5 xie4 xie5
+
+> phrase: too-expensive
+cmn: 太贵了，便宜一点可以吗？ / 太貴了，便宜一點可以嗎？ | tai4 gui4 le5 pian2 yi5 yi4 dian3 ke3 yi3 ma5
+
+> phrase: try-on
+cmn: 可以试一下吗？ / 可以試一下嗎？ | ke3 yi3 shi4 yi2 xia4 ma5
+note_cmn: The fitting room is 试衣间 (shìyījiān).
+
+> phrase: bigger-size
+cmn: 有大一点的吗？ / 有大一點的嗎？ | you3 da4 yi4 dian3 de5 ma5
+note_cmn: Smaller: 小一点 (xiǎo yìdiǎn).
+
+> phrase: other-colour
+cmn: 有别的颜色吗？ / 有別的顏色嗎？ | you3 bie2 de5 yan2 se4 ma5
+note_cmn: 别的 means "other".
+
+> phrase: ill-take-it
+cmn: 我要这个。 / 我要這個。 | wo3 yao4 zhe4 ge5
+note_cmn: Add 谢谢 to sound friendly.
+
+> phrase: need-bag
+cmn: 我要一个袋子，谢谢。 / 我要一個袋子，謝謝。 | wo3 yao4 yi2 ge4 dai4 zi5 xie4 xie5
+note_cmn: In mainland shops ask for 袋子 or 塑料袋.
+
+> phrase: receipt
+cmn: 可以给我收据吗？ / 可以給我收據嗎？ | ke3 yi3 gei3 wo3 shou1 ju4 ma5
+note_cmn: Business receipts for expenses are called 发票 (fāpiào).
+
+> phrase: discount
+cmn: 有折扣吗？ / 有折扣嗎？ | you3 zhe2 kou4 ma5
+note_cmn: 八折 (bā zhé) means 20% off.
+
+> phrase: open-hours
+cmn: 你们几点关门？ / 你們幾點關門？ | ni3 men5 ji3 dian3 guan1 men2
+note_cmn: 关门 means "close the door / close for the day".
+
+## topic: help
+
+> phrase: check-in
+cmn: 你好，我想办理入住，我有预订。 / 你好，我想辦理入住，我有預訂。 | ni3 hao3 wo3 xiang3 ban4 li3 ru4 zhu4 wo3 you3 yu4 ding4
+note_cmn: Passport: 护照 (hùzhào).
+
+> phrase: wifi-password
+cmn: Wi-Fi密码是多少？ / Wi-Fi密碼是多少？ | mi4 ma3 shi4 duo1 shao5
+note_cmn: 多少 ("how much") asks for any number, including passwords and phone numbers.
+
+> phrase: room-problem
+cmn: 我房间的空调坏了。 / 我房間的空調壞了。 | wo3 fang2 jian1 de5 kong1 tiao2 huai4 le5
+note_cmn: Hot water: 热水 (rè shuǐ). Light: 灯 (dēng).
+
+> phrase: luggage
+cmn: 可以寄存行李吗？ / 可以寄存行李嗎？ | ke3 yi3 ji4 cun2 xing2 li5 ma5
+
+> phrase: help
+cmn: 救命啊！ | jiu4 ming4 a5
+
+> phrase: call-police
+cmn: 请帮我报警！ / 請幫我報警！ | qing3 bang1 wo3 bao4 jing3
+note_cmn: Mainland China: 110 police, 120 ambulance. Taiwan: 110 police, 119 ambulance.
+
+> phrase: lost-passport
+cmn: 我的护照丢了。 / 我的護照丟了。 | wo3 de5 hu4 zhao4 diu1 le5
+
+> phrase: need-doctor
+cmn: 我需要看医生。 / 我需要看醫生。 | wo3 xu1 yao4 kan4 yi1 sheng1
+note_cmn: 看医生 means "see a doctor".
+
+> phrase: nearest-pharmacy
+cmn: 最近的药店在哪里？ / 最近的藥店在哪裡？ | zui4 jin4 de5 yao4 dian4 zai4 na3 li3
+note_cmn: 药店 is a pharmacy; 最近 here means "nearest".
+
+> phrase: feel-sick
+cmn: 我觉得不舒服。 / 我覺得不舒服。 | wo3 jue2 de5 bu4 shu1 fu5
+
+## topic: hear
+
+> phrase: hear-how-many
+cmn: 几位？ / 幾位？ | ji3 wei4
+note_cmn: Two people: 两位 (liǎng wèi).
+
+> phrase: hear-anything-else
+cmn: 还要别的吗？ / 還要別的嗎？ | hai2 yao4 bie2 de5 ma5
+note_cmn: Answer 不用了 (bú yòng le, "no need").
+
+> phrase: hear-cash-or-card
+cmn: 现金还是刷卡？ / 現金還是刷卡？ | xian4 jin1 hai2 shi4 shua1 ka3
+note_cmn: 刷卡 means "swipe a card". You will often be asked about phone payment instead.
+
+> phrase: hear-cash-only
+cmn: 不好意思，我们只收现金。 / 不好意思，我們只收現金。 | bu4 hao3 yi4 si5 wo3 men5 zhi3 shou1 xian4 jin1
+
+> phrase: hear-go-straight
+cmn: 一直走，然后右转。 / 一直走，然後右轉。 | yi4 zhi2 zou3 ran2 hou4 you4 zhuan3
+note_cmn: "Turn right" is 右转, direction first. Left is 左 (zuǒ).
+
+> phrase: hear-ten-minutes
+cmn: 走路大概十分钟。 / 走路大概十分鐘。 | zou3 lu4 da4 gai4 shi2 fen1 zhong1
+note_cmn: 走路 means "on foot"; 分钟 is minutes.
+
+> phrase: hear-sold-out
+cmn: 不好意思，卖完了。 / 不好意思，賣完了。 | bu4 hao3 yi4 si5 mai4 wan2 le5
+note_cmn: 完 after a verb means "used up": 卖完了, "sold out".
+
+> phrase: hear-best-price
+cmn: 这个价钱已经很便宜了。 / 這個價錢已經很便宜了。 | zhe4 ge5 jia4 qian2 yi3 jing1 hen3 pian2 yi2 le5
+
+> phrase: hear-fitting-room
+cmn: 试衣间在那边。 / 試衣間在那邊。 | shi4 yi1 jian1 zai4 na4 bian1
+note_cmn: 那边 means "over there".
+
+> phrase: hear-passport-please
+cmn: 请出示您的护照。 / 請出示您的護照。 | qing3 chu1 shi4 nin2 de5 hu4 zhao4
+note_cmn: This is formal and official-sounding.
+
+> phrase: hear-password-on-card
+cmn: 密码在卡上。 / 密碼在卡上。 | mi4 ma3 zai4 ka3 shang4
+
+> phrase: hear-what-happened
+cmn: 发生什么事了？ / 發生什麼事了？ | fa1 sheng1 shen2 me5 shi4 le5
+
+> phrase: hear-close-at-ten
+cmn: 我们十点关门。 / 我們十點關門。 | wo3 men5 shi2 dian3 guan1 men2
+note_cmn: 关门 means "close the door".
+
+> phrase: hear-no-problem
+cmn: 可以，没问题。 / 可以，沒問題。 | ke3 yi3 mei2 wen4 ti2
+note_cmn: 可以 on its own is a quick "OK, can do".

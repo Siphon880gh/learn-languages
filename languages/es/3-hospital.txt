@@ -1,0 +1,192 @@
+# scenario: hospital
+
+## topic: first
+
+> phrase: get-interpreter
+es: Voy a buscarle un intérprete.
+note_es: Buscarle (for usted) = get for you. Patients have a right to a qualified medical interpreter; family members, especially children, should not interpret.
+
+> phrase: cantonese-or-mandarin
+es: ¿Habla español o inglés?
+note_es: Ask this first. Some patients from Mexico or Guatemala speak an Indigenous language first: ask ¿Habla otro idioma?
+en_es: Do you speak Spanish or English?
+
+> phrase: speak-cantonese
+es: Hablo español.
+note_es: What you may hear back. Ask for a Spanish interpreter (intérprete de español).
+en_es: I speak Spanish.
+
+> phrase: speak-mandarin
+es: Hablo un poco de inglés.
+note_es: What you may hear back. A little English is not enough for care: still offer the interpreter.
+en_es: I speak a little English.
+
+> phrase: phone-interpreter
+es: Ahora vamos a usar un intérprete por teléfono.
+note_es: Por teléfono = by phone. Por video for a video interpreter.
+
+> phrase: im-your-nurse
+es: Hola, soy su enfermero.
+note_es: Enfermera if you are a woman. Su (usted) is the polite "your" with patients and families.
+
+> phrase: my-name-is
+es: Me llamo Weng.
+note_es: Me llamo = my name is. Mi nombre es Weng is more formal.
+
+> phrase: your-name
+es: ¿Cómo se llama?
+note_es: Se llama (usted). For ID checks also ask for the full name: ¿Su nombre completo?
+
+> phrase: date-of-birth
+es: ¿Cuál es su fecha de nacimiento?
+note_es: Expect day, month, year in that order: el quince de marzo de mil novecientos cincuenta.
+
+> phrase: be-right-back
+es: Regreso en un momento.
+note_es: Clear and calm. Ahorita regreso is common in Mexico but vague: ahorita can mean much later.
+
+## topic: pain
+
+> phrase: in-pain
+es: ¿Tiene dolor?
+note_es: Tiene dolor = do you have pain. Also ¿Le duele algo? (does anything hurt?).
+
+> phrase: where-hurt
+es: ¿Dónde le duele?
+note_es: Doler works like gustar: le duele = it hurts you. Me duele aquí = it hurts here.
+
+> phrase: point-to-it
+es: Por favor, señáleme dónde le duele.
+note_es: Señáleme (usted) = point for me. Pointing avoids body-part vocabulary mistakes.
+
+> phrase: hurt-here
+es: ¿Le duele aquí?
+note_es: Touch gently as you ask. Expect Sí, ahí (yes, there) or No.
+
+> phrase: pain-scale
+es: Del cero al diez, donde cero es sin dolor y diez es el peor dolor, ¿cuánto le duele?
+note_es: Show a printed pain scale too. Listen for a number.
+
+> phrase: hurts-little
+es: Me duele un poco.
+note_es: Un poco = a little. Also Poquito.
+
+> phrase: hurts-lot
+es: Me duele mucho.
+note_es: Mucho = a lot. Also Me duele muchísimo.
+
+> phrase: no-pain
+es: No me duele.
+note_es: No me duele = it doesn't hurt. Ya no me duele = it doesn't hurt anymore.
+
+> phrase: feel-dizzy
+es: Estoy mareado.
+note_es: Mareada if a woman says it. Mareado can also mean seasick or nauseous, so check.
+
+> phrase: feel-nauseous
+es: Tengo ganas de vomitar.
+note_es: Also Tengo náuseas. Have a basin ready.
+
+> phrase: hard-to-breathe
+es: Me cuesta respirar.
+note_es: Me cuesta = it is hard for me. Also No puedo respirar bien. Escalate as for any patient.
+
+> phrase: want-pain-medicine
+es: ¿Quiere algo para el dolor?
+note_es: Algo para el dolor = something for the pain, the natural way to offer pain medicine. Use an interpreter for medication teaching and changes.
+
+## topic: instructions
+
+> phrase: sit-up
+es: Por favor, siéntese en la cama.
+note_es: Siéntese en la cama (usted) = sit up in bed. Help with a hand: Le ayudo.
+
+> phrase: lie-down
+es: Por favor, acuéstese.
+note_es: Acuéstese (usted) = lie down. Boca arriba = on your back.
+
+> phrase: turn-side
+es: Por favor, póngase de lado.
+note_es: De lado = on your side. Name the side: del lado izquierdo / derecho.
+
+> phrase: deep-breath
+es: Respire hondo.
+note_es: Respire (usted) hondo = breathe deeply. Then: Suelte el aire (breathe out).
+
+> phrase: open-mouth
+es: Por favor, abra la boca.
+note_es: Abra (usted) = open. Saque la lengua = stick out your tongue.
+
+> phrase: dont-move
+es: Por favor, no se mueva.
+note_es: No se mueva (usted) = don't move. Say it calmly before a needle or a scan, and add Ya casi (almost done).
+
+> phrase: take-blood
+es: Le voy a sacar sangre.
+note_es: Sacar sangre = take blood. Statement of intent before a procedure.
+
+> phrase: check-bp
+es: Le voy a tomar la presión.
+note_es: La presión = blood pressure. Swap in la temperatura to take a temperature.
+
+> phrase: call-button
+es: Si necesita algo, oprima este botón.
+note_es: Oprima (usted) = press. Also apriete. Show the button as you say it.
+
+> phrase: dont-get-up
+es: Por favor, no se levante de la cama sin ayuda.
+note_es: Sin ayuda = without help. Add Llámeme y le ayudo (call me and I'll help you).
+
+> phrase: nothing-to-eat
+es: No coma ni tome nada, ni siquiera agua, después de la medianoche.
+note_es: Ni siquiera agua = not even water; patients often assume water is fine. Tomar is the everyday verb for drinking in Mexico. Confirm with an interpreter before procedures.
+
+## topic: comfort
+
+> phrase: hungry
+es: ¿Tiene hambre?
+note_es: Tener hambre = to be hungry (literally "have hunger").
+
+> phrase: thirsty
+es: ¿Tiene sed? ¿Quiere un poco de agua?
+note_es: Tener sed = to be thirsty. Some older patients prefer agua tibia (warm) to cold.
+
+> phrase: cold
+es: ¿Tiene frío? ¿Quiere una cobija?
+note_es: Cobija in Mexico; manta in Spain and elsewhere. Frío = cold.
+
+> phrase: toilet
+es: ¿Necesita ir al baño?
+note_es: Ir al baño = go to the toilet. Offer el cómodo (bedpan) if needed.
+
+> phrase: need-toilet
+es: Necesito ir al baño.
+note_es: What you may hear. Help them up, or bring el cómodo.
+
+> phrase: call-family
+es: ¿Quiere que llame a su familia?
+note_es: Quiere que + subjunctive: do you want me to call. Su familia = your family.
+
+> phrase: family-coming
+es: Mi hijo viene esta tarde.
+note_es: Daughter: mi hija. Esta tarde = this afternoon.
+
+> phrase: doing-well
+es: Lo está haciendo muy bien.
+note_es: Encouragement during care. Lo está haciendo (usted) = you're doing it.
+
+> phrase: dont-worry
+es: No se preocupe; el doctor viene pronto.
+note_es: No se preocupe (usted). La doctora for a woman doctor.
+
+> phrase: rest-well
+es: Descanse bien.
+note_es: Descanse (usted). A warm way to leave the room.
+
+> phrase: feel-better
+es: ¿Se siente mejor hoy?
+note_es: Se siente (usted) = do you feel. Expect Sí, un poco mejor.
+
+> phrase: glasses-hearing
+es: ¿Usa lentes o aparato auditivo?
+note_es: Lentes in Latin America; gafas in Spain. Aparato auditivo = hearing aid; audífono also means hearing aid but can mean earphones. Communication works much better once these are on.

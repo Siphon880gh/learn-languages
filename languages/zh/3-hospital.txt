@@ -1,0 +1,7 @@
+# scenario: hospital
+zh: 護理 · 醫院
+
+## topic: instructions
+
+> phrase: deep-breath
+note_both: Same characters, very different sounds. Good pair to compare side by side.

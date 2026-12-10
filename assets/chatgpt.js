@@ -19,7 +19,66 @@
     return BASE + '?' + p + '=' + encodeURIComponent(String(prompt || ''));
   }
 
-  var LANG_NAME = { yue: 'Cantonese', cmn: 'Mandarin' };
+  var LANG_NAME = { yue: 'Cantonese', cmn: 'Mandarin', es: 'Spanish' };
+
+  /* ---------- Spanish ---------- */
+  function esVariety(v) {
+    return v === 'spain'
+      ? 'Spanish from Spain (distinción: z and c before e/i are θ, as in "think")'
+      : 'Latin American Spanish (seseo: z and c before e/i sound like s)';
+  }
+  var ES_SOUNDS = 'stress on the right syllable, pure vowels (a e i o u never glide like English vowels), a tapped r and a trilled rr, b and v as the same sound (soft between vowels), the soft d between vowels (like "th" in "this"), and linking words together';
+  function esScript() {
+    return 'Write in Spanish with all accents and ¿ ¡ marks. When you show pronunciation, write syllables with the stressed one in capitals (po·DRÍ·a) and add IPA in slashes.';
+  }
+  function esPhrasePrompt(opts) {
+    var lines = [];
+    lines.push('Help me practice saying this Spanish phrase' + (opts.scenario ? ' (' + opts.scenario + ')' : '') + ':');
+    lines.push(opts.text);
+    if (opts.readings && opts.readings.length) lines.push(readingLine(opts.readings));
+    if (opts.en) lines.push('Meaning: "' + opts.en + '"');
+    if (opts.note) lines.push('Usage note: ' + opts.note);
+    lines.push('I want ' + esVariety(opts.variety) + '.');
+    lines.push('');
+    lines.push('Run a pronunciation practice with me:');
+    lines.push('1. Say the phrase for me at normal speed, then slowly, word by word, with the stressed syllable of each word in capitals.');
+    lines.push('2. Point out what English speakers get wrong here: ' + ES_SOUNDS + '.');
+    lines.push('3. Have me say it out loud. Score me from 1 to 10 overall and per word, and tell me exactly which sounds to fix and how.');
+    lines.push('4. Then role-play a short, realistic exchange where I use this phrase, and give me the two most common replies I might hear, with English.');
+    lines.push('Keep each turn short and wait for me to answer before moving on. ' + esScript());
+    return lines.join('\n');
+  }
+  function esWordPrompt(opts) {
+    var lines = [];
+    lines.push('Help me practice the Spanish pronunciation of one word: ' + opts.char + '.');
+    if (opts.readings && opts.readings.length) lines.push(readingLine(opts.readings));
+    if (opts.phrase && opts.phrase.text) lines.push('I met it in the phrase ' + opts.phrase.text + (opts.phrase.en ? ' ("' + opts.phrase.en + '")' : '') + '.');
+    lines.push('I want ' + esVariety(opts.variety) + '.');
+    lines.push('');
+    lines.push('Run a pronunciation practice with me:');
+    lines.push('1. Say the word normally, then slowly, syllable by syllable, and tell me which is the stressed syllable and the rule that puts the stress there (written accent, ends in a vowel / n / s, or another consonant).');
+    lines.push('2. Have me say it out loud. Score me from 1 to 10 on the stressed syllable, the vowels and the consonants, and tell me exactly what to fix.');
+    lines.push('3. Give me two common words that follow the same stress rule, and have me say those too, scoring me again.');
+    lines.push('Keep each turn short. ' + esScript());
+    return lines.join('\n');
+  }
+  function esGrammarPrompt(opts) {
+    var lines = [];
+    lines.push('Analyze and explain the grammar of this Spanish sentence' + (opts.scenario ? ' (' + opts.scenario + ')' : '') + '. I am an English speaker learning Spanish; explain like a patient tutor, in plain English, without jargon you do not define.');
+    lines.push(opts.text);
+    if (opts.en) lines.push('Meaning: "' + opts.en + '"');
+    if (opts.note) lines.push('Usage note: ' + opts.note);
+    lines.push('');
+    lines.push('1. Sentence level: say what kind of sentence it is (statement, yes/no question, question-word question, request, exclamation, wish) and give its overall structure as a formula, for example (Subject) + Verb + Object. Point out a dropped subject if there is one. If it has more than one clause, show how the clauses connect.');
+    lines.push('2. Phrase level: break it into its phrases (noun phrases, verb phrases, prepositional phrases, pronouns). Show them as a table with the Spanish, a literal word-by-word gloss and the grammatical role of each.');
+    lines.push('3. Explain each grammar point it uses: gender and agreement of nouns and adjectives, how each verb is conjugated (tense, mood, person, and the infinitive), ser vs estar if either appears, object pronouns (me, te, lo, la, le, se) and where they go, the subjunctive if it appears and why, and anything else that matters.');
+    lines.push('4. Compare the word order with the English meaning, and point out anything that does not translate word for word.');
+    lines.push('5. Say how politeness or register shows in the grammar: usted vs tú, and the softer forms (podría, quisiera)' + (opts.compare && opts.compare.length ? ', and briefly how ' + opts.compare.join(' and ') + ' would phrase the same idea differently' : '') + '.');
+    lines.push('6. Turn it into a reusable pattern with slots, and give three new sentences built on that pattern (Spanish and English).');
+    lines.push('7. End with one short question that checks I understood the main grammar point, and wait for my answer.');
+    lines.push(esScript());
+    return lines.join('\n');
+  }
 
   function readingLine(readings) {
     var out = [];
@@ -31,6 +90,7 @@
 
   /* opts: {lang, char, other (the other script form or ''), readings:[{name,value}], phrase:{text,en}, gloss, otherLang:{name,char,reading}} */
   function charPrompt(opts) {
+    if (opts.lang === 'es') return esWordPrompt(opts);
     var lang = LANG_NAME[opts.lang] || 'Chinese';
     var lines = [];
     lines.push('Help me practice the ' + lang + ' pronunciation of one character: ' + opts.char + (opts.other ? ' (' + opts.other + ')' : '') + '.');
@@ -52,6 +112,7 @@
 
   /* opts: {lang, text, other, readings:[{name,value}], en, note, scenario} */
   function phrasePrompt(opts) {
+    if (opts.lang === 'es') return esPhrasePrompt(opts);
     var lang = LANG_NAME[opts.lang] || 'Chinese';
     var lines = [];
     lines.push('Help me practice saying this ' + lang + ' phrase' + (opts.scenario ? ' (' + opts.scenario + ')' : '') + ':');
@@ -74,14 +135,17 @@
   function grammarUrl(prompt) { return chatgptUrl(prompt, GRAMMAR_PARAM); }
 
   function scriptNote(lang) {
+    if (lang === 'es') return esScript();
     return 'Write ' + (lang === 'yue' ? 'Traditional characters and Jyutping' : 'Simplified characters and Pinyin with tone marks') + ' unless I ask otherwise.';
   }
 
   /* Analyze one phrase at the phrase level and the sentence level.
    * opts: {lang, text, other, readings:[{name,value}], en, note, scenario} */
   function grammarPrompt(opts) {
+    if (opts.lang === 'es') return esGrammarPrompt(opts);
     var lang = LANG_NAME[opts.lang] || 'Chinese';
-    var other = opts.lang === 'yue' ? 'Mandarin' : opts.lang === 'cmn' ? 'Cantonese' : 'the other variety';
+    // Compare only with the other languages the learner studies (opts.compare: names); none: no comparison.
+    var compare = opts.compare && opts.compare.length ? opts.compare.join(' and ') : '';
     var lines = [];
     lines.push('Analyze and explain the grammar of this ' + lang + ' sentence' + (opts.scenario ? ' (' + opts.scenario + ')' : '') + '. I am an English speaker learning ' + lang + '; explain like a patient tutor, in plain English, without jargon you do not define.');
     lines.push(opts.text + (opts.other && opts.other !== opts.text ? '  (' + opts.other + ')' : ''));
@@ -93,7 +157,7 @@
     lines.push('2. Phrase level: break it into its phrases (noun phrases, verb phrases, adverbials, complements, particles). Show them as a table with the characters, romanization, a literal word-by-word gloss and the grammatical role of each.');
     lines.push('3. Explain each grammar point it uses (for example A-not-A questions, aspect markers, measure words, resultative or degree complements, sentence-final particles), and what changes in meaning or tone if I drop or swap it.');
     lines.push('4. Compare the word order with the English meaning, and point out anything that does not translate word for word.');
-    lines.push('5. Say how politeness or register shows in the grammar, and briefly how ' + other + ' would phrase the same idea differently.');
+    lines.push('5. Say how politeness or register shows in the grammar' + (compare ? ', and briefly how ' + compare + ' would phrase the same idea differently' : '') + '.');
     lines.push('6. Turn it into a reusable pattern with slots, and give three new sentences built on that pattern (characters, romanization, English).');
     lines.push('7. End with one short question that checks I understood the main grammar point, and wait for my answer.');
     lines.push(scriptNote(opts.lang));
@@ -110,10 +174,15 @@
       lines.push((i + 1) + '. ' + (l.who === 'you' ? 'Me' : 'Them') + ': ' + l.text + (l.en ? '  ("' + l.en + '")' : ''));
     });
     lines.push('');
+    var es = opts.lang === 'es';
     lines.push('For each line:');
-    lines.push('- Sentence level: the sentence type and its structure as a formula (for example Subject + Verb + Object + Particle).');
-    lines.push('- Phrase level: split it into its phrases with romanization, a literal gloss and the role of each, and name the grammar points it uses.');
-    lines.push('Then, across the whole conversation: how the replies connect to the questions (ellipsis, dropped subjects, particles that soften or ask), the two or three most useful patterns with one new example each, and anything whose word order differs from English.');
+    lines.push('- Sentence level: the sentence type and its structure as a formula (for example Subject + Verb + Object' + (es ? '' : ' + Particle') + ').');
+    lines.push(es
+      ? '- Phrase level: split it into its phrases with a literal gloss and the role of each, and name the grammar points it uses (agreement, conjugation, ser/estar, object pronouns, subjunctive, usted or tú).'
+      : '- Phrase level: split it into its phrases with romanization, a literal gloss and the role of each, and name the grammar points it uses.');
+    lines.push(es
+      ? 'Then, across the whole conversation: how the replies connect to the questions (dropped subjects, short answers, usted vs tú), the two or three most useful patterns with one new example each, and anything whose word order differs from English.'
+      : 'Then, across the whole conversation: how the replies connect to the questions (ellipsis, dropped subjects, particles that soften or ask), the two or three most useful patterns with one new example each, and anything whose word order differs from English.');
     lines.push('End with one short question that checks I understood, and wait for my answer.');
     lines.push(scriptNote(opts.lang));
     return lines.join('\n');

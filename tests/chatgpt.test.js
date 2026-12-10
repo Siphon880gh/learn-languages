@@ -68,7 +68,7 @@ test('grammar links always prefill through ?m=', () => {
 });
 
 test('grammar prompt asks for sentence-level and phrase-level analysis of the phrase', () => {
-  const p = G.grammarPrompt({ lang: 'yue', text: '可唔可以講慢少少呀？', other: '可唔可以讲慢少少呀？', readings: [{ name: 'Jyutping', value: 'ho2 m4 ho2 ji5 gong2 maan6 siu2 siu2 aa3' }], en: 'Could you say that a little more slowly?', scenario: 'Family & holidays' });
+  const p = G.grammarPrompt({ lang: 'yue', compare: ['Mandarin'], text: '可唔可以講慢少少呀？', other: '可唔可以讲慢少少呀？', readings: [{ name: 'Jyutping', value: 'ho2 m4 ho2 ji5 gong2 maan6 siu2 siu2 aa3' }], en: 'Could you say that a little more slowly?', scenario: 'Family & holidays' });
   assert.match(p, /^Analyze and explain the grammar of this Cantonese sentence \(Family & holidays\)/);
   assert.match(p, /可唔可以講慢少少呀？  \(可唔可以讲慢少少呀？\)/);
   assert.match(p, /Jyutping: ho2 m4/);
@@ -76,7 +76,7 @@ test('grammar prompt asks for sentence-level and phrase-level analysis of the ph
   assert.match(p, /Phrase level:/);
   assert.match(p, /how Mandarin would phrase/);
   assert.match(p, /Traditional characters and Jyutping/);
-  const m = G.grammarPrompt({ lang: 'cmn', text: '可以说慢一点吗？' });
+  const m = G.grammarPrompt({ lang: 'cmn', compare: ['Cantonese'], text: '可以说慢一点吗？' });
   assert.match(m, /Mandarin sentence/);
   assert.match(m, /how Cantonese would phrase/);
   assert.match(m, /Pinyin with tone marks/);
@@ -89,4 +89,47 @@ test('dialogue grammar prompt lists every line with speaker and meaning', () => 
   assert.match(p, /2\. Me: 我想问一下。/);
   assert.match(p, /Sentence level:/);
   assert.match(p, /Phrase level:/);
+});
+
+test('prompts compare only with the languages the learner studies', () => {
+  const solo = G.grammarPrompt({ lang: 'yue', text: '你好', compare: [] });
+  assert.doesNotMatch(solo, /Mandarin|Spanish/);
+  assert.match(solo, /politeness or register/);
+  const two = G.grammarPrompt({ lang: 'cmn', text: '你好', compare: ['Cantonese', 'Spanish'] });
+  assert.match(two, /how Cantonese and Spanish would phrase/);
+  const ch = G.charPrompt({ lang: 'cmn', char: '好', readings: [{ name: 'Pinyin', value: 'hǎo' }] });
+  assert.doesNotMatch(ch, /Cantonese/);
+});
+
+test('Spanish phrase practice covers stress, pure vowels, r/rr, b/v, d and linking, with a 1-10 score', () => {
+  const p = G.phrasePrompt({ lang: 'es', variety: 'latam', text: '¿Podría hablar un poco más despacio?', readings: [{ name: 'Stress', value: '¿po·DRÍ·a ha·BLAR un PO·co más des·PA·cio?' }, { name: 'IPA', value: 'poˈðɾi.a aˈβlaɾ um ˈpo.ko mas ðesˈpa.sjo' }], en: 'Could you say that a little more slowly?', scenario: 'Family & holidays' });
+  assert.match(p, /^Help me practice saying this Spanish phrase \(Family & holidays\):/);
+  assert.match(p, /Latin American Spanish/);
+  assert.match(p, /Stress: ¿po·DRÍ·a/);
+  assert.match(p, /IPA: poˈðɾi\.a/);
+  for (const re of [/stress/i, /pure vowels/i, /\br\b.*\brr\b/, /b and v/i, /soft d/i, /link/i, /1 to 10/]) assert.match(p, re);
+  assert.doesNotMatch(p, /tone|character/i);
+  const sp = G.phrasePrompt({ lang: 'es', variety: 'spain', text: 'Gracias.' });
+  assert.match(sp, /Spanish from Spain/);
+  assert.match(sp, /θ/);
+});
+
+test('Spanish word practice prompt works like the character prompt', () => {
+  const p = G.charPrompt({ lang: 'es', variety: 'latam', char: 'despacio', readings: [{ name: 'Syllables', value: 'des·PA·cio' }, { name: 'IPA', value: 'desˈpa.sjo' }], phrase: { text: '¿Podría hablar un poco más despacio?', en: 'Could you say that a little more slowly?' } });
+  assert.match(p, /Help me practice the Spanish pronunciation of one word: despacio\./);
+  assert.match(p, /Syllables: des·PA·cio \| IPA: desˈpa\.sjo/);
+  assert.match(p, /stressed syllable/);
+  assert.doesNotMatch(p, /tone|Traditional|Pinyin/);
+});
+
+test('Spanish grammar prompt covers gender and agreement, conjugation, ser/estar, object pronouns, subjunctive and usted', () => {
+  const p = G.grammarPrompt({ lang: 'es', text: '¿Me lo puede repetir?', en: 'Could you repeat it?', scenario: 'Family & holidays', compare: [] });
+  assert.match(p, /^Analyze and explain the grammar of this Spanish sentence \(Family & holidays\)/);
+  assert.match(p, /Sentence level:/);
+  assert.match(p, /Phrase level:/);
+  for (const re of [/gender and agreement/, /conjugat/, /ser.*estar/, /object pronouns/, /subjunctive/, /usted/]) assert.match(p, re);
+  assert.doesNotMatch(p, /characters|romanization|Pinyin|Jyutping|Mandarin|Cantonese/);
+  const d = G.dialogueGrammarPrompt({ lang: 'es', title: 'Arriving', lines: [{ who: 'you', text: '¡Hola, abuela!', en: 'Hi Grandma!' }, { who: 'them', text: '¡Cuánto tiempo!', en: 'Long time no see!' }] });
+  assert.match(d, /Spanish conversation, "Arriving"/);
+  assert.doesNotMatch(d, /romanization|characters/);
 });

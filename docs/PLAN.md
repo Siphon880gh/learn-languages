@@ -140,7 +140,7 @@ Graph and loops: `docs/prompts/LOOP-Graph-expansion.md` (master graph), `LOOP-Mi
   and data (`data/phrases.json`) carry Spanish with engine-generated syllables and stress.
 - Each scenario reviewed by a fresh Spanish-teacher critic; content tests require `es` everywhere.
 
-### L4: Spanish in the UI
+### L4: Spanish in the UI ⚠️ (Dec 9, 2026: built; critic round 4 found two content items, fixed after the last round, not re-reviewed)
 - Spanish card on phrase pages (words with syllables and a stress mark that is not colour alone, IPA row, Listen and
   Slow with an es-MX or es-ES voice), Spanish word sheet, scenario rows, conversations (Play), home sample.
 - Quiz and review for Spanish: meaning, which syllable is stressed, and the missing written accent.
@@ -161,7 +161,7 @@ Graph and loops: `docs/prompts/LOOP-Graph-expansion.md` (master graph), `LOOP-Mi
 - Units per language; existing Chinese units unchanged; Spanish units new. Welcome popover, diary, badges and the
   learning-dashboard snapshot show progress for the languages being studied.
 
-### L7: Final polish
+### L7: Final polish ✅ (Dec 9, 2026)
 - README rewritten for Learn Languages with fresh screenshots of each study mode; final critic on every page; PLAN
   and gauntlet updated.
 

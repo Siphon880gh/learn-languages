@@ -253,7 +253,7 @@
       {
         "id": "L4",
         "title": "Spanish in the UI",
-        "status": "building",
+        "status": "stopped",
         "rounds": [
           {
             "round": 1,
@@ -298,6 +298,17 @@
               "Hiatus reason for días/país",
               "Lowercase twin",
               "Quiz English names only the asked language"
+            ]
+          },
+          {
+            "round": 4,
+            "verdict": "LOSE",
+            "date": "2026-12-09",
+            "note": "Critic round 4 (last allowed): two blocking content items (MTR wording, walk-slowly literal gloss) plus nits. Both blocking items and the kinship/slot nits were fixed afterwards and pass tests and smoke, but no fifth critic round was run.",
+            "evidence": "critic7: out.json, quiz.log, mix-pottea.png",
+            "fixes": [
+              "en_es for MTR, walk-slowly, kinship and wish lines; Spanish-only travel blurb",
+              "Slot lines get a Spanish en_es automatically"
             ]
           }
         ]

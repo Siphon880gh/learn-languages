@@ -107,7 +107,7 @@ test('Spanish stress question: pick the stressed syllable of a word, answer is i
   assert.deepStrictEqual(q.syl, ['Po', 'drí', 'a']);
   assert.deepStrictEqual(q.options, ['0', '1', '2']);
   assert.strictEqual(q.answer, '1');
-  assert.strictEqual(q.reason, 'accent');
+  assert.strictEqual(q.reason, 'hiatus'); // Podría: the accent splits í from a
   const d = Q.fromId('stress:family.speak-slowly:es:5', envEs(2));
   assert.strictEqual(d.answer, '1'); // des·PA·cio
   assert.strictEqual(d.reason, 'vowel-n-s');

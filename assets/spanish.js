@@ -99,7 +99,12 @@
       var lo = syl[i].toLowerCase();
       for (var j = 0; j < lo.length; j++) if (ACUTE.indexOf(lo[j]) >= 0) {
         var diac = syl.length === 1 || DIACRITIC[String(word).toLowerCase()] === 1;
-        return { index: i, reason: diac ? 'diacritic' : 'accent' };
+        // í or ú beside another vowel: the accent breaks what would be a diphthong (dí·as, pa·ís, Po·drí·a)
+        // (letter units, so the silent u of qu/gu does not count and a silent h does not separate: a·quí, bú·ho)
+        var us = units(String(word)).filter(function (u) { return u.k !== 'h'; }), at = -1;
+        us.forEach(function (u, x) { if (at < 0 && (u.k === 'í' || u.k === 'ú')) at = x; });
+        var hiatus = at >= 0 && ((us[at - 1] && us[at - 1].v) || (us[at + 1] && us[at + 1].v));
+        return { index: i, reason: diac ? 'diacritic' : hiatus ? 'hiatus' : 'accent' };
       }
     }
     if (syl.length <= 1) return { index: 0, reason: 'single' };

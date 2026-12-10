@@ -69,8 +69,8 @@ const STRESS = [
   ['reembolso', 2, 'vowel-n-s'], ['aeropuerto', 3, 'vowel-n-s'], ['correo', 1, 'vowel-n-s'], ['gracias', 0, 'vowel-n-s'],
   ['ciudad', 1, 'consonant'], ['feliz', 1, 'consonant'], ['hablar', 1, 'consonant'], ['usted', 1, 'consonant'],
   ['estoy', 1, 'consonant'], ['uruguay', 2, 'consonant'], ['español', 2, 'consonant'],
-  ['día', 0, 'accent'], ['país', 1, 'accent'], ['canción', 1, 'accent'], ['árbol', 0, 'accent'], ['teléfono', 1, 'accent'],
-  ['médico', 0, 'accent'], ['dígamelo', 0, 'accent'], ['inglés', 1, 'accent'], ['podría', 1, 'accent'], ['continúa', 2, 'accent'],
+  ['día', 0, 'hiatus'], ['país', 1, 'hiatus'], ['canción', 1, 'accent'], ['árbol', 0, 'accent'], ['teléfono', 1, 'accent'],
+  ['médico', 0, 'accent'], ['dígamelo', 0, 'accent'], ['inglés', 1, 'accent'], ['podría', 1, 'hiatus'], ['continúa', 2, 'hiatus'],
   ['muy', 0, 'single'], ['tren', 0, 'single'], ['más', 0, 'diacritic'], ['qué', 0, 'diacritic'], ['cómo', 0, 'diacritic'], ['Shenzhen', 1, 'loan'], ['y', 0, 'single']
 ];
 test('stress: position and reason', () => {
@@ -131,7 +131,7 @@ test('tokens split words from punctuation and carry syllables and stress', () =>
   const w = t[1];
   assert.deepStrictEqual(w.syl, ['Po', 'drí', 'a']);
   assert.strictEqual(w.stress, 1);
-  assert.strictEqual(w.reason, 'accent');
+  assert.strictEqual(w.reason, 'hiatus'); // Po·drí·a: the accent splits í from a
   assert.ok(t[0].p && t[2].p && !t[3].p);
   assert.deepStrictEqual(S.tokens('Mi número es 555-0101.').filter((x) => !x.p).map((x) => x.t), ['Mi', 'número', 'es']);
 });
@@ -148,8 +148,13 @@ test('wifi is /ˈwi.fi/ in Spain and /ˈwai.fai/ in Latin America; loanwords kee
 });
 
 test('accents on a final vowel mark stress (está, aquí); only one-syllable and question words are diacritic', () => {
-  for (const w of ['está', 'aquí', 'comí', 'pasó', 'llegará', 'ahí', 'búho', 'prohíbe']) assert.strictEqual(S.stress(w).reason, 'accent', w);
+  for (const w of ['está', 'aquí', 'comí', 'pasó', 'llegará']) assert.strictEqual(S.stress(w).reason, 'accent', w);
   for (const w of ['qué', 'cómo', 'más', 'sí', 'cuándo']) assert.strictEqual(S.stress(w).reason, 'diacritic', w);
   assert.strictEqual(S.ipa('excelente'), 'ek.seˈlen.te');
   assert.strictEqual(S.ipa('excelente', 'spain'), 'eks.θeˈlen.te');
+});
+
+test('an accent on í or ú beside a vowel splits the pair (hiatus): días, país, búho; aquí and está just mark stress', () => {
+  for (const w of ['días', 'país', 'río', 'búho', 'Podría', 'reúne']) assert.strictEqual(S.stress(w).reason, 'hiatus', w);
+  for (const w of ['aquí', 'está', 'teléfono']) assert.strictEqual(S.stress(w).reason, 'accent', w);
 });

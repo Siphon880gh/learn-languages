@@ -206,6 +206,52 @@ note_yue: 近 is kan5 ("near"); the gan6 reading appears in 最近 meaning "late
 > phrase: feel-sick
 yue: 我覺得唔舒服。 | ngo5 gok3 dak1 m4 syu1 fuk6
 
+## topic: pharmacy
+
+> phrase: have-something-for
+yue: 有冇醫傷風嘅藥呀？ | jau5 mou5 ji1 soeng1 fung1 ge3 joek6 aa3
+note_yue: 傷風 is a cold (感冒 is also heard); a pharmacy is 藥房. 醫 here is a verb, "to treat". Swap in 頭痛, 咳 or 肚痛.
+
+> phrase: headache
+yue: 我頭痛。 | ngo5 tau4 tung3
+note_yue: Body part + 痛 works for any pain: 牙痛 toothache, 腳痛 sore foot.
+
+> phrase: sore-throat-cough
+yue: 我喉嚨痛，仲有啲咳。 | ngo5 hau4 lung4 tung3 zung6 jau5 di1 kat1
+note_yue: 仲有 means "and also"; 啲 softens it: "a bit of". 咳 is kat1 in Cantonese.
+
+> phrase: upset-stomach
+yue: 我肚痛。 | ngo5 tou5 tung3
+note_yue: 肚 is tou5 here. For diarrhoea say 我肚屙 (tou5 o1).
+
+> phrase: hear-how-long
+yue: 你咁樣幾耐喇？ | nei5 gam3 joeng2 gei2 noi6 laa3
+note_yue: Literally "you like-this how-long already?" 幾耐 = how long.
+
+> phrase: since-yesterday
+yue: 由琴日開始。 | jau4 kam4 jat6 hoi1 ci2
+note_yue: 琴日 (also written 尋日) is yesterday. Swap in 今朝 (gam1 ziu1, this morning) or 前兩日 (cin4 loeng5 jat6, two days ago).
+
+> phrase: hear-allergies
+yue: 你有冇藥物敏感呀？ | nei5 jau5 mou5 joek6 mat6 man5 gam2 aa3
+note_yue: 敏感 is the everyday Hong Kong word for an allergy.
+
+> phrase: no-allergies
+yue: 冇，我冇藥物敏感。 | mou5 ngo5 mou5 joek6 mat6 man5 gam2
+note_yue: Answer 冇 (no) first, then repeat the verb: the usual Cantonese way to answer a yes/no question.
+
+> phrase: how-take
+yue: 呢隻藥點食呀？ | ni1 zek3 joek6 dim2 sik6 aa3
+note_yue: Cantonese "eats" medicine: 食藥. 隻 is the everyday measure word for a kind of medicine.
+
+> phrase: hear-twice-a-day
+yue: 一日兩次，飯後食。 | jat1 jat6 loeng5 ci3 faan6 hau6 sik6
+note_yue: 飯後 after meals, 飯前 before meals. 兩 (not 二) before a measure word.
+
+> phrase: hear-see-doctor
+yue: 如果冇好轉，就要睇醫生喇。 | jyu4 gwo2 mou5 hou2 zyun2 zau6 jiu3 tai2 ji1 sang1 laa3
+note_yue: 好轉 = get better. 睇醫生 = see a doctor.
+
 ## topic: hear
 
 > phrase: hear-how-many

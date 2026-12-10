@@ -204,6 +204,52 @@ note_cmn: 药店 is a pharmacy; 最近 here means "nearest".
 > phrase: feel-sick
 cmn: 我觉得不舒服。 / 我覺得不舒服。 | wo3 jue2 de5 bu4 shu1 fu5
 
+## topic: pharmacy
+
+> phrase: have-something-for
+cmn: 有治感冒的药吗？ / 有治感冒的藥嗎？ | you3 zhi4 gan3 mao4 de5 yao4 ma5
+note_cmn: 治 = to treat. Swap in 头疼, 咳嗽 or 肚子疼 for 感冒. A pharmacy is 药店 (藥局 in Taiwan).
+
+> phrase: headache
+cmn: 我头疼。 / 我頭疼。 | wo3 tou2 teng2
+note_cmn: 疼 and 痛 both mean "hurt"; 疼 is more colloquial in the north.
+
+> phrase: sore-throat-cough
+cmn: 我嗓子疼，还咳嗽。 / 我嗓子疼，還咳嗽。 | wo3 sang3 zi5 teng2 hai2 ke2 sou5
+note_cmn: 嗓子 is the everyday word for throat (喉咙 also works). 还 = and also.
+
+> phrase: upset-stomach
+cmn: 我肚子疼。 / 我肚子疼。 | wo3 du4 zi5 teng2
+note_cmn: For diarrhoea say 我拉肚子 (wo3 la1 du4 zi5).
+
+> phrase: hear-how-long
+cmn: 您这种情况多久了？ / 您這種情況多久了？ | nin2 zhe4 zhong3 qing2 kuang4 duo1 jiu3 le5
+note_cmn: 了 at the end means "up to now". 多久 = how long.
+
+> phrase: since-yesterday
+cmn: 从昨天开始的。 / 從昨天開始的。 | cong2 zuo2 tian1 kai1 shi3 de5
+note_cmn: 从…开始 = starting from. Swap in 今天早上 (this morning) or 两天前 (two days ago).
+
+> phrase: hear-allergies
+cmn: 您有没有药物过敏？ / 您有沒有藥物過敏？ | nin2 you3 mei2 you3 yao4 wu4 guo4 min3
+note_cmn: 过敏 = allergic. 有没有 makes a yes/no question without 吗.
+
+> phrase: no-allergies
+cmn: 没有，我没有药物过敏。 / 沒有，我沒有藥物過敏。 | mei2 you3 wo3 mei2 you3 yao4 wu4 guo4 min3
+note_cmn: Answer with the verb, 没有, rather than a bare "no".
+
+> phrase: how-take
+cmn: 这个药怎么吃？ / 這個藥怎麼吃？ | zhe4 ge5 yao4 zen3 me5 chi1
+note_cmn: Mandarin "eats" medicine too: 吃药. 怎么 + verb asks "how to".
+
+> phrase: hear-twice-a-day
+cmn: 一天两次，饭后吃。 / 一天兩次，飯後吃。 | yi4 tian1 liang3 ci4 fan4 hou4 chi1
+note_cmn: 一 changes to yi4 before a first-tone word. 饭后 after meals, 饭前 before meals.
+
+> phrase: hear-see-doctor
+cmn: 如果不见好，就去看医生吧。 / 如果不見好，就去看醫生吧。 | ru2 guo3 bu2 jian4 hao3 jiu4 qu4 kan4 yi1 sheng1 ba5
+note_cmn: 不见好 = "isn't getting better". 吧 softens the advice.
+
 ## topic: hear
 
 > phrase: hear-how-many

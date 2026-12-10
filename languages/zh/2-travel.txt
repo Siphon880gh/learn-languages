@@ -1,6 +1,17 @@
 # scenario: travel
 zh: 旅行
 
+## topic: pharmacy
+
+> phrase: have-something-for
+note_both: A cold is 傷風 in Cantonese and 感冒 in Mandarin; a pharmacy is 藥房 in Cantonese and 药店 in Mandarin.
+
+> phrase: how-take
+note_both: Both "eat" medicine: Cantonese 食藥, Mandarin 吃药.
+
+> phrase: hear-allergies
+note_both: Cantonese says 敏感, Mandarin 过敏.
+
 ## topic: hear
 
 > phrase: hear-go-straight

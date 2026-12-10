@@ -283,6 +283,78 @@ blurb: Passport, Wi-Fi and the bags.
 - you: =luggage
 - them: =hear-no-problem
 
+## topic: pharmacy
+title: At the pharmacy
+blurb: Ask for something for a cold, a headache or an upset stomach, and understand how to take it.
+
+> phrase: have-something-for
+replies: hear-how-long
+en: Do you have something for a cold?
+note: Swap in what you need it for: a headache, a cough, an upset stomach. Pharmacists often suggest something for small problems.
+
+> phrase: headache
+replies: hear-how-long
+en: I have a headache.
+note: Point to where it hurts as you say it.
+
+> phrase: sore-throat-cough
+replies: hear-how-long
+en: I have a sore throat and a cough.
+note: Two symptoms in one line; say each on its own if that's easier.
+
+> phrase: upset-stomach
+replies: hear-how-long
+en: My stomach hurts.
+note: Common after new food and water while travelling.
+
+> phrase: hear-how-long
+who: them
+replies: since-yesterday
+en: How long have you felt like this?
+note: Pharmacists ask this to decide whether something over the counter is enough.
+
+> phrase: since-yesterday
+replies: hear-allergies
+en: Since yesterday.
+note: Or swap in "two days" or "this morning".
+
+> phrase: hear-allergies
+who: them
+replies: no-allergies
+en: Are you allergic to any medicine?
+note: Asked before they hand anything over.
+
+> phrase: no-allergies
+en: No, I'm not allergic to anything.
+note: If you are allergic to a medicine, show its name written down instead.
+
+> phrase: how-take
+replies: hear-twice-a-day, hear-see-doctor
+en: How do I take it?
+note: Ask them to write the dose on the box as well.
+
+> phrase: hear-twice-a-day
+who: them
+en: Twice a day, after meals.
+note: Listen for how many times a day, and whether it's before or after meals.
+
+> phrase: hear-see-doctor
+who: them
+en: If it doesn't get better, see a doctor.
+note: The usual advice for small problems; it's a cue, not an alarm.
+
+@ dialogue: something-for-a-cold
+title: Something for a cold
+blurb: Say what's wrong, answer two questions, and check how to take it.
+- you: =have-something-for
+- them: =hear-how-long
+- you: =since-yesterday
+- them: =hear-allergies
+- you: =no-allergies
+- you: =how-take
+- them: =hear-twice-a-day
+- them: =hear-see-doctor
+
 ## topic: hear
 title: What you'll hear back
 blurb: The answers that come back at restaurants, shops, hotels and on the street, so a reply doesn't stop you cold.

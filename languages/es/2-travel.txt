@@ -220,6 +220,52 @@ note_es: Más cercana = nearest. Pharmacists often give advice for small problem
 es: No me siento bien.
 note_es: Me siento mal is stronger. Point to where it hurts: Me duele aquí.
 
+## topic: pharmacy
+
+> phrase: have-something-for
+es: ¿Tiene algo para el resfriado?
+note_es: Tiene (usted) is polite. Mexico and Colombia often say la gripa; resfriado or resfrío elsewhere. Swap in el dolor de cabeza, la tos.
+
+> phrase: headache
+es: Me duele la cabeza.
+note_es: "My head hurts me": doler works like gustar, so it's me duele with the body part as the subject. Two parts: me duelen los pies.
+
+> phrase: sore-throat-cough
+es: Me duele la garganta y tengo tos.
+note_es: Tos (cough) goes with tener: tengo tos, tengo fiebre.
+
+> phrase: upset-stomach
+es: Me duele el estómago.
+note_es: For diarrhoea: tengo diarrea. Estómago has its stress mark on the ó.
+
+> phrase: hear-how-long
+es: ¿Desde cuándo se siente así?
+note_es: Desde cuándo = since when. Se siente (usted) = you feel.
+
+> phrase: since-yesterday
+es: Desde ayer.
+note_es: Swap in desde esta mañana (this morning) or desde hace dos días (for two days).
+
+> phrase: hear-allergies
+es: ¿Es alérgico a algún medicamento?
+note_es: Alérgica if they're asking a woman. Medicamento and medicina both mean medicine.
+
+> phrase: no-allergies
+es: No, no soy alérgico a nada.
+note_es: Women say alérgica. The double negative (no… nada) is correct Spanish.
+
+> phrase: how-take
+es: ¿Cómo lo tomo?
+note_es: Medicine is "taken" (tomar), not eaten. Lo = it (el medicamento); la if it's la pastilla.
+
+> phrase: hear-twice-a-day
+es: Dos veces al día, después de comer.
+note_es: Antes de comer = before meals. Con comida = with food.
+
+> phrase: hear-see-doctor
+es: Si no mejora, vaya al médico.
+note_es: Vaya is the polite command of ir. Al = a + el.
+
 ## topic: hear
 
 > phrase: hear-how-many

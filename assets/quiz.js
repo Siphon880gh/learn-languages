@@ -141,7 +141,9 @@
         if (!p.es || !S) return;
         out.push('meaning:' + p.id + ':es');
         esWords(p, S).forEach(function (w, i) {
-          if (w.syl.length > 1) out.push('stress:' + p.id + ':es:' + i);
+          if (w.loan) return; // loanwords do not follow Spanish rules
+          // a written accent would give the stressed syllable away, so those words get the accent question instead
+          if (w.syl.length > 1 && !hasAccent(w.t)) out.push('stress:' + p.id + ':es:' + i);
           if (hasAccent(w.t)) out.push('accent:' + p.id + ':es:' + i);
         });
         return;

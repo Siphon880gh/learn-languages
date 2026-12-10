@@ -127,7 +127,9 @@ test('idsFor and build cover Spanish with its own question types', () => {
   const p = byId['family.speak-slowly'];
   const ids = Q.idsFor(p, ['es'], S);
   assert.ok(ids.includes('meaning:family.speak-slowly:es'));
-  assert.ok(ids.includes('stress:family.speak-slowly:es:0'));
+  // Podría has a written accent, so it gets an accent question, not a give-away stress question; hablar (1) gets stress.
+  assert.ok(!ids.includes('stress:family.speak-slowly:es:0'));
+  assert.ok(ids.includes('stress:family.speak-slowly:es:1'));
   assert.ok(ids.includes('accent:family.speak-slowly:es:0'));
   assert.ok(!ids.some((id) => /^(rom|tone):/.test(id)));
   const qs = Q.build(pool, {}, 9, envEs(4));

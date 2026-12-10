@@ -97,6 +97,7 @@ for (const sc of scenarios.sort((x, y) => x.order - y.order)) {
     }
     for (const d of t.dialogues) {
       const dd = { id: sc.id + '.' + d.id, title: d.title || d.id, blurb: d.blurb || '', lines: [] };
+      if (d.title_es) dd.title_es = d.title_es;
       d.lines.forEach((l, k) => {
         let src = l;
         if (l.ref) {

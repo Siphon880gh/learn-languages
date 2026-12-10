@@ -84,7 +84,7 @@ function lc_conversation_menu(array $data)
                     continue;
                 }
                 $href = 'index.php?view=scenario&id=' . rawurlencode($sc['id']) . '#dl-' . $d['id'];
-                $links .= '<a href="' . h($href) . '" title="' . h($d['title']) . '"><span class="nav-talk" aria-hidden="true">' . $talk . '</span><span class="nav-item-label">' . h($d['title']) . '</span></a>';
+                $links .= '<a href="' . h($href) . '" title="' . h($d['title']) . '"><span class="nav-talk" aria-hidden="true">' . $talk . '</span><span class="nav-item-label"' . (!empty($d['title_es']) ? ' data-title="' . h($d['title']) . '" data-title-es="' . h($d['title_es']) . '"' : '') . '>' . h($d['title']) . '</span></a>';
             }
         }
         if ($links === '') {

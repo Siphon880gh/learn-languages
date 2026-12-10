@@ -177,8 +177,9 @@ note_cmn: 有肉吗？ ("is there meat in it?")
 en: A pot of pu'er tea, please.
 yue: 唔該，一壺普洱。 | m4 goi1 jat1 wu4 pou2 nei2
 cmn: 请来一壶普洱茶。 / 請來一壺普洱茶。 | qing3 lai2 yi4 hu2 pu3 er3 cha2
-es: Una tetera de té pu-erh, por favor.
-note_es: Tetera = teapot. Tea is less common than coffee; un té is a cup.
+es: Un café de olla, por favor.
+en_es: A café de olla, please.
+note_es: Café de olla is Mexican coffee brewed with cinnamon and piloncillo (raw cane sugar). For tea: un té.
 note_yue: At dim sum the first question is always which tea. Others: 鐵觀音, 香片 (jasmine), 菊花.
 note_cmn: Other teas: 铁观音, 茉莉花茶 (jasmine), 菊花茶.
 
@@ -187,8 +188,9 @@ replies: hear-anything-else
 en: One basket of shrimp dumplings, please.
 yue: 唔該，一籠蝦餃。 | m4 goi1 jat1 lung4 haa1 gaau2
 cmn: 请来一笼虾饺。 / 請來一籠蝦餃。 | qing3 lai2 yi4 long2 xia1 jiao3
-es: Una orden de dumplings de camarón, por favor.
-note_es: Una orden = one serving (in Spain: una ración). Dim sum dishes keep their names; camarón is gamba in Spain.
+es: Una orden de tacos al pastor, por favor.
+en_es: One order of tacos al pastor, please.
+note_es: Una orden = one serving (in Spain: una ración). Al pastor is spit-roasted marinated pork.
 note: The classic dim sum order.
 note_yue: 籠 is the bamboo steamer basket. 燒賣 (siu1 maai2) and 叉燒包 (caa1 siu1 baau1) are the other classics.
 note_cmn: 笼 is the bamboo steamer basket. 烧卖 (shāomài) and 叉烧包 (chāshāobāo) are the other classics.
@@ -227,6 +229,7 @@ note_cmn: 刷卡 means "swipe a card". Many shops prefer mobile pay (扫码支�
 
 @ dialogue: dim-sum
 title: Dim sum lunch
+title_es: Lunch at a restaurant
 blurb: Seated, served and paid.
 - them: =hear-how-many
 - you: =table-for-two

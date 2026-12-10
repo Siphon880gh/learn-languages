@@ -230,7 +230,7 @@ en: Happy New Year!
 yue: 新年快樂！ | san1 nin4 faai3 lok6
 cmn: 新年快乐！ / 新年快樂！ | xin1 nian2 kuai4 le4
 es: ¡Feliz Año Nuevo!
-note_es: Also ¡Próspero Año Nuevo! For the Lunar New Year: ¡Feliz Año Nuevo Lunar!
+note_es: Also ¡Próspero Año Nuevo!
 note: Works for Lunar New Year and January 1st.
 
 > phrase: gung-hei
@@ -285,8 +285,9 @@ note_cmn: For working adults say 工作顺利 (gōngzuò shùnlì).
 en: Happy Mid-Autumn Festival!
 yue: 中秋節快樂！ | zung1 cau1 zit3 faai3 lok6
 cmn: 中秋节快乐！ / 中秋節快樂！ | zhong1 qiu1 jie2 kuai4 le4
-es: ¡Feliz Festival del Medio Otoño!
-note_es: Festival del Medio Otoño, or Festival de la Luna.
+es: ¡Feliz Navidad!
+en_es: Merry Christmas!
+note_es: The big family holiday; ¡Felices fiestas! covers the whole season.
 note: Mooncakes, lanterns and family dinner on the 15th day of the 8th lunar month.
 
 > phrase: happy-birthday

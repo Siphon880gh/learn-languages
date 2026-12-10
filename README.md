@@ -103,7 +103,7 @@ npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smok
 
 ### The ChatGPT link parameter
 
-`assets/chatgpt.js` builds every link with one helper, `chatgptUrl(prompt)`, using `https://chatgpt.com/?prompt=...`. Grammar links always use `?m=` (`grammarUrl`), which ChatGPT sends and answers even when logged out. Both `?prompt=` and `?m=` prefill the message (checked by Weng), and `?q=` works on many builds. `prompt` stays the default. If ChatGPT ever stops filling in the prompt, switch the format on the Romanization page (Display and ChatGPT) or change `DEFAULT_PARAM` in `assets/chatgpt.js`.
+`assets/chatgpt.js` builds every link with one helper, `chatgptUrl(prompt)`, using `https://chatgpt.com/?m=...`, which ChatGPT sends and answers even when logged out (checked live in December 2026, when `?prompt=` opened an empty chat for a logged-out visitor). Grammar links always use `?m=` (`grammarUrl`). `?prompt=` and `?q=` remain as choices. If ChatGPT ever stops filling in the prompt, switch the format on the Romanization page (Display and ChatGPT) or change `DEFAULT_PARAM` in `assets/chatgpt.js`.
 
 ## Data credits and licenses
 

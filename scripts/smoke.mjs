@@ -130,7 +130,7 @@ async function run() {
   await page.click('.lang-yue [data-script="yue:simp"]');
   check((await page.locator('.lang-yue .ruby').textContent()).indexOf('讲') >= 0, 'Cantonese switches to Simplified');
   await page.click('.lang-yue [data-script="yue:trad"]');
-  check(await page.locator('.lang-yue .chat-main').getAttribute('href').then((h) => h.startsWith('https://chatgpt.com/?prompt=')), 'phrase ChatGPT link uses ?prompt=');
+  check(await page.locator('.lang-yue .chat-main').getAttribute('href').then((h) => h.startsWith('https://chatgpt.com/?m=')), 'phrase ChatGPT link uses ?m=');
   {
     const gHref = await page.locator('.lang-yue [data-grammar]').getAttribute('href');
     const gm = new URL(gHref).searchParams.get('m') || '';
@@ -179,7 +179,7 @@ async function run() {
   check(true, 'saved thread survives a reload (IndexedDB)');
   await page.locator('.sheet .sheet-lang.primary .chat-more').click();
   await page.locator('.sheet .sheet-lang.primary .chat-forget').click();
-  await page.waitForFunction(() => { const a = document.querySelector('.sheet .sheet-lang.primary .chat-main'); return a && a.getAttribute('href').indexOf('?prompt=') > 0; });
+  await page.waitForFunction(() => { const a = document.querySelector('.sheet .sheet-lang.primary .chat-main'); return a && a.getAttribute('href').indexOf('?m=') > 0; });
   check(true, 'forgetting the thread restores the fresh-chat link');
   await page.keyboard.press('Escape');
 
@@ -343,7 +343,7 @@ async function run() {
     check(await g.locator('.sg-tone').count() === 5, 'Pinyin tones tab lists 5 tones');
     await g.click('[data-sg-tab="practice"]');
     const chatHref = await g.locator('.sg-chat .chat-main').getAttribute('href');
-    check(/^https:\/\/chatgpt\.com\/\?prompt=/.test(chatHref) && decodeURIComponent(chatHref).indexOf('Teach me Hanyu Pinyin') > 0, 'practice tab has a ChatGPT button with the lesson prompt');
+    check(/^https:\/\/chatgpt\.com\/\?m=/.test(chatHref) && decodeURIComponent(chatHref).indexOf('Teach me Hanyu Pinyin') > 0, 'practice tab has a ChatGPT button with the lesson prompt');
     await g.click('[data-sg-quiz="start"]');
     for (let i = 0; i < 5; i++) {
       check(await g.locator('.sg-opt').count() >= 3, 'quiz question ' + (i + 1) + ' has options');

@@ -8,10 +8,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  /* The one place the prefill parameter is chosen. ChatGPT reads ?prompt= today (?q= also prefills on many builds;
-   * Accent uses ?m=, which is unverified). Settings can switch it if ChatGPT changes its links. */
+  /* The one place the prefill parameter is chosen. ?m= opens ChatGPT and sends the prompt, even logged out (checked live
+   * December 2026; ?prompt= then opened an empty chat). Settings can switch it if ChatGPT changes its links. */
   var PARAMS = ['prompt', 'q', 'm'];
-  var DEFAULT_PARAM = 'prompt';
+  var DEFAULT_PARAM = 'm';
   var BASE = 'https://chatgpt.com/';
 
   function chatgptUrl(prompt, param) {

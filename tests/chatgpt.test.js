@@ -3,17 +3,17 @@ const test = require('node:test');
 const assert = require('node:assert');
 const G = require('../assets/chatgpt.js');
 
-test('chatgptUrl puts the prompt in ?prompt= by default and encodes it', () => {
+test('chatgptUrl puts the prompt in ?m= by default (it sends even logged out) and encodes it', () => {
   const u = G.chatgptUrl('說 & 讲?\nok');
-  assert.strictEqual(u, 'https://chatgpt.com/?prompt=' + encodeURIComponent('說 & 讲?\nok'));
+  assert.strictEqual(u, 'https://chatgpt.com/?m=' + encodeURIComponent('說 & 讲?\nok'));
   const parsed = new URL(u);
-  assert.strictEqual(parsed.searchParams.get('prompt'), '說 & 讲?\nok');
+  assert.strictEqual(parsed.searchParams.get('m'), '說 & 讲?\nok');
 });
 
 test('chatgptUrl can switch the parameter, but only to known ones', () => {
   assert.ok(G.chatgptUrl('hi', 'q').startsWith('https://chatgpt.com/?q=hi'));
-  assert.ok(G.chatgptUrl('hi', 'm').startsWith('https://chatgpt.com/?m=hi'));
-  assert.ok(G.chatgptUrl('hi', 'evil').startsWith('https://chatgpt.com/?prompt=hi'));
+  assert.ok(G.chatgptUrl('hi', 'prompt').startsWith('https://chatgpt.com/?prompt=hi'));
+  assert.ok(G.chatgptUrl('hi', 'evil').startsWith('https://chatgpt.com/?m=hi'));
 });
 
 test('character prompt asks ChatGPT to run pronunciation practice and score me', () => {

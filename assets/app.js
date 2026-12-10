@@ -39,7 +39,8 @@
           if (raw.script && (raw.script[l] === 'trad' || raw.script[l] === 'simp')) d.script[l] = raw.script[l];
         });
         if (typeof raw.toneColors === 'boolean') d.toneColors = raw.toneColors;
-        if (G.PARAMS.indexOf(raw.param) >= 0) d.param = raw.param;
+        // Only a format the learner picked sticks; an old saved default moves to the new default (?m=).
+        if (raw.paramChosen && G.PARAMS.indexOf(raw.param) >= 0) { d.param = raw.param; d.paramChosen = true; }
         if (typeof raw.last === 'string') d.last = raw.last;
         if (Lg.normalize(raw.study)) d.study = Lg.normalize(raw.study);
         if (typeof raw.studyChosen === 'boolean') d.studyChosen = raw.studyChosen;
@@ -1159,7 +1160,7 @@
       (hanStudied() ? '<label class="switch"><input type="checkbox" id="tone-colors"' + (prefs.toneColors ? ' checked' : '') + '> Color characters by tone <small class="muted">(tone numbers and marks always show too)</small></label>' : '') +
       '<fieldset class="param-set"><legend>ChatGPT link format</legend><p class="muted">If ChatGPT opens without your practice prompt filled in, try another format.</p>' +
       G.PARAMS.map(function (pm) {
-        return '<label class="radio"><input type="radio" name="param" value="' + pm + '"' + (prefs.param === pm ? ' checked' : '') + '> <code>chatgpt.com/?' + pm + '=…</code>' + (pm === 'prompt' ? ' <small>(default)</small>' : pm === 'm' ? ' <small>(used by the Accent app; unverified)</small>' : '') + '</label>';
+        return '<label class="radio"><input type="radio" name="param" value="' + pm + '"' + (prefs.param === pm ? ' checked' : '') + '> <code>chatgpt.com/?' + pm + '=…</code>' + (pm === 'm' ? ' <small>(default; sends the prompt even when logged out)</small>' : pm === 'prompt' ? ' <small>(fills in the message on some builds)</small>' : '') + '</label>';
       }).join('') + '</fieldset>' +
       '<div class="saved-chats"><h3>Saved ChatGPT chats</h3><div id="chat-list" class="muted">Loading…</div></div>' +
       '<div class="voices"><h3>Voices on this device</h3><p id="voice-status" class="muted"></p></div></section>';
@@ -1198,7 +1199,7 @@
       savePrefs(); toast('Saved.'); return;
     }
     if (t.name && t.name.indexOf('script-') === 0) { prefs.script[t.name.slice(7)] = t.value; savePrefs(); toast('Saved.'); }
-    else if (t.name === 'param') { prefs.param = t.value; savePrefs(); toast('ChatGPT links now use ?' + t.value + '='); }
+    else if (t.name === 'param') { prefs.param = t.value; prefs.paramChosen = true; savePrefs(); toast('ChatGPT links now use ?' + t.value + '='); }
     else if (t.id === 'tone-colors') { prefs.toneColors = t.checked; savePrefs(); document.documentElement.classList.toggle('no-tone-colors', !t.checked); }
     else if (t.getAttribute('data-sys')) {
       var parts = t.getAttribute('data-sys').split(':'), lang = parts[0], sys = parts[1];

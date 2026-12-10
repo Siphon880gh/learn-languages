@@ -155,7 +155,7 @@ test('ChatGPT prompt for a system names it, lists examples and asks for scoring'
   assert.match(p, /\u597d = \u310f\u3120\u02c7/);
   assert.match(p, /score me from 1 to 10/);
   assert.strictEqual(G.threadKey('system', 'yue:yale'), 'system:yue:yale');
-  assert.ok(G.chatgptUrl(S.prompt('yue:ipa')).startsWith('https://chatgpt.com/?prompt='));
+  assert.ok(G.chatgptUrl(S.prompt('yue:ipa')).startsWith('https://chatgpt.com/?m='));
 });
 
 test('keys are validated', () => {

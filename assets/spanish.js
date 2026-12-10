@@ -89,24 +89,25 @@
   /* Which syllable carries the stress, and why: a written accent, the default rules, or a single syllable. */
   /* A written accent that falls where the rules already put the stress (qué, más, sí, cómo) only tells two words apart:
    * its reason is 'diacritic'. Loanwords have reason 'loan'. */
+  // Words whose accent only tells them apart from a twin (qué / que); one-syllable accented words are all of this kind.
+  var DIACRITIC = { 'qué': 1, 'cómo': 1, 'dónde': 1, 'adónde': 1, 'cuándo': 1, 'cuánto': 1, 'cuánta': 1, 'cuántos': 1, 'cuántas': 1, 'cuál': 1, 'cuáles': 1, 'quién': 1, 'quiénes': 1 };
   function stress(word) {
     var l = loan(word);
     if (l) return { index: l.stress, reason: 'loan' };
     var syl = syllabify(word);
-    var last = String(word).toLowerCase().slice(-1);
-    var rule = syl.length <= 1 ? 0 : 'aeiouns'.indexOf(last) >= 0 ? syl.length - 2 : syl.length - 1;
     for (var i = 0; i < syl.length; i++) {
       var lo = syl[i].toLowerCase();
       for (var j = 0; j < lo.length; j++) if (ACUTE.indexOf(lo[j]) >= 0) {
-        // judge the rules on the word without its accent: podria splits differently (po·dria), so podría's accent is real
-        var plain = String(word).replace(/[áéíóú]/gi, function (c) { return BASE[c.toLowerCase()]; });
-        var same = syllabify(plain).length === syl.length;
-        return { index: i, reason: same && i === rule ? 'diacritic' : 'accent' };
+        var diac = syl.length === 1 || DIACRITIC[String(word).toLowerCase()] === 1;
+        return { index: i, reason: diac ? 'diacritic' : 'accent' };
       }
     }
     if (syl.length <= 1) return { index: 0, reason: 'single' };
-    return { index: rule, reason: 'aeiouns'.indexOf(last) >= 0 ? 'vowel-n-s' : 'consonant' };
+    var last = String(word).toLowerCase().slice(-1);
+    if ('aeiouns'.indexOf(last) >= 0) return { index: syl.length - 2, reason: 'vowel-n-s' };
+    return { index: syl.length - 1, reason: 'consonant' };
   }
+
 
   function respell(word) {
     var syl = syllabify(word).map(function (s) { return s.toLowerCase(); });
@@ -193,7 +194,8 @@
           else if (k === 'h') p = '';
           else if (k === 'rr') p = 'r';
           else if (k === 'r') p = firstReal || /[nls]$/.test(prev) ? 'r' : 'ɾ';
-          else if (k === 'x') p = X_AS_J[lo] ? 'x' : 'ks';
+          // xc before e/i (excelente, excepto): the c already gives the s, so x is just [k]
+          else if (k === 'x') p = X_AS_J[lo] ? 'x' : (nx && nx.k === 'c' && us[ui + 2] && FRONT.indexOf(us[ui + 2].k) >= 0 && !spain ? 'k' : 'ks');
           else if (k === 'n') {
             var cls = soundClass(nextU, nextU === nx ? us[ui + 2] : null);
             p = cls === 'labial' ? 'm' : cls === 'velar' ? 'ŋ' : 'n';

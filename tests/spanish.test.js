@@ -146,3 +146,10 @@ test('wifi is /ˈwi.fi/ in Spain and /ˈwai.fai/ in Latin America; loanwords kee
   assert.deepStrictEqual(S.syllabify('dumplings'), ['dum', 'plings']);
   assert.strictEqual(S.tokens('Un boleto a Shenzhen').filter((t) => t.loan).length, 1);
 });
+
+test('accents on a final vowel mark stress (está, aquí); only one-syllable and question words are diacritic', () => {
+  for (const w of ['está', 'aquí', 'comí', 'pasó', 'llegará', 'ahí', 'búho', 'prohíbe']) assert.strictEqual(S.stress(w).reason, 'accent', w);
+  for (const w of ['qué', 'cómo', 'más', 'sí', 'cuándo']) assert.strictEqual(S.stress(w).reason, 'diacritic', w);
+  assert.strictEqual(S.ipa('excelente'), 'ek.seˈlen.te');
+  assert.strictEqual(S.ipa('excelente', 'spain'), 'eks.θeˈlen.te');
+});

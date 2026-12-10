@@ -5,6 +5,7 @@
   "description": "Cantonese, Mandarin and Spanish for family, travel, hospital, and customer service: study one language or several side by side.",
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
+    "context:report": "node scripts/context-report.mjs",
     "test": "TZ=America/Los_Angeles node --test tests/*.test.js",
     "smoke": "node scripts/smoke.mjs",
     "verify": "bash scripts/verify.sh"

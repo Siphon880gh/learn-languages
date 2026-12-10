@@ -116,7 +116,9 @@
     accent: 'The written accent marks the stress.',
     'vowel-n-s': 'Ends in a vowel, n or s, so the second-to-last syllable is stressed.',
     consonant: 'Ends in another consonant, so the last syllable is stressed.',
-    single: 'One syllable.'
+    single: 'One syllable.',
+    diacritic: 'The stress falls here by the rules anyway; the written accent tells this word apart from one spelled the same (qué / que, más / mas, sí / si).',
+    loan: 'A word from another language: it keeps its own pronunciation.'
   };
   function romLine(lang, side, sys) { return side.rom.map(function (s) { return conv(lang, s, sys); }).join(' '); }
 
@@ -605,13 +607,24 @@
     var text = side.text, rows = esRows(), v = prefs.es.variety;
     var en = p.en_es || p.en, note = noteFor(p, 'es');
     var readings = [{ name: 'Stress', value: S.respellText(text) }, { name: 'IPA', value: '/' + S.ipaText(text, v) + '/' }];
-    var words = S.tokens(text).map(function (tk) {
+    // Punctuation sticks to its word: ¿ ¡ open the next word, , ? ! . close the previous one, so none floats or wraps alone.
+    var groups = [], pre = '';
+    S.tokens(text).forEach(function (tk) {
       if (tk.p) {
         var pt = tk.t.replace(/\s+/g, '');
-        return pt ? '<span class="es-p' + (/^[¿¡]+$/.test(pt) ? ' open' : /^[?!.,;:…]+$/.test(pt) ? ' close' : '') + '" aria-hidden="true">' + esc(pt) + '</span>' : '';
+        var close = pt.replace(/[¿¡]/g, ''), open = pt.replace(/[^¿¡]/g, '');
+        if (close) { if (groups.length) groups[groups.length - 1].post += close; else pre += close; }
+        pre += open;
+        return;
       }
-      return '<span class="es-w"><button type="button" class="es-word" data-word="' + esc(tk.t) + '" data-phrase="' + esc(p.id) + '" aria-label="' + esc(esWordLabel(tk)) + '">' + esSyllables(tk) + '</button>' +
-        rows.map(function (r, i) { return '<span class="rd rd' + i + '" lang="en">' + esc(esRow(tk.t, r)) + '</span>'; }).join('') + '</span>';
+      groups.push({ pre: pre, tk: tk, post: '' }); pre = '';
+    });
+    var words = groups.map(function (g) {
+      var tk = g.tk;
+      return '<span class="es-g">' + (g.pre ? '<span class="es-p open" aria-hidden="true">' + esc(g.pre) + '</span>' : '') +
+        '<span class="es-w"><button type="button" class="es-word" data-word="' + esc(tk.t) + '" data-phrase="' + esc(p.id) + '" aria-label="' + esc(esWordLabel(tk)) + '">' + esSyllables(tk) + '</button>' +
+        rows.map(function (r, i) { return '<span class="rd rd' + i + '" lang="en">' + esc(esRow(tk.t, r)) + '</span>'; }).join('') + '</span>' +
+        (g.post ? '<span class="es-p close" aria-hidden="true">' + esc(g.post) + '</span>' : '') + '</span>';
     }).join('');
     return '<section class="lang-card lang-es" aria-labelledby="h-es">' +
       '<header class="lang-head"><h2 id="h-es"><span class="lang-badge">' + L.short + '</span>' + L.name + '</h2>' +
@@ -680,7 +693,7 @@
   }
   function esFeedback(q, ok) {
     if (q.type === 'stress') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(esCaps(q.syl, Number(q.answer))) + '. ' + esc(STRESS_WHY[q.reason]);
-    if (q.type === 'accent') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(q.answer) + '. ' + esc(STRESS_WHY.accent);
+    if (q.type === 'accent') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(q.answer) + '. ' + esc(STRESS_WHY[S.stress(q.answer).reason === 'diacritic' ? 'diacritic' : 'accent']);
     return ok ? 'Right.' : 'Not quite. The answer is: ' + esc(q.answer);
   }
   function esSettingsCard() {
@@ -771,6 +784,14 @@
     }
   }
 
+  /* Spanish lines carry their own English (en_es) where the Chinese-context English does not fit them. */
+  function esMeans(o) { return o && o.en_es && hanStudied() && o.en_es !== (o.en0 || o.en) ? o.en_es : ''; }
+  function esMeansHtml(o) { var m = esMeans(o); return m ? '<span class="row-means"><span class="muted">In Spanish:</span> ' + esc(m) + '</span>' : ''; }
+  /* "Cantonese, Mandarin and Spanish" for running text. */
+  function namesText() {
+    var n = STUDY.map(function (L) { return L.name; });
+    return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
+  }
   function miniRow(id) {
     var e = PH[id];
     if (!e) return '';
@@ -780,14 +801,14 @@
       STUDY.map(function (L) {
         var side = p[L.id];
         if (!side) return '<span class="row-zh lang-' + L.id + '"></span>';
-        return '<span class="row-zh lang-' + L.id + '"><span class="row-chars" lang="' + htmlLang(L.id) + '">' + esc(lineText(L.id, side)) + '</span><span class="row-rom">' + esc(lineRom(L.id, side)) + '</span></span>';
+        return '<span class="row-zh lang-' + L.id + '"><span class="row-chars" lang="' + htmlLang(L.id) + '">' + esc(lineText(L.id, side)) + '</span><span class="row-rom">' + esc(lineRom(L.id, side)) + '</span>' + (L.id === 'es' ? esMeansHtml(p) : '') + '</span>';
       }).join('') + '</a>';
   }
 
   /* A topic's conversation: each line in every studied language, linked to its phrase page. */
   function dialogueCard(d, scTitle) {
     var grammar = STUDY.map(function (L) {
-      var prompt = G.dialogueGrammarPrompt({ lang: L.id, title: d.title, scenario: scTitle, lines: d.lines.map(function (l) { return { who: l.who, text: lineText(L.id, l[L.id]), en: l.en }; }) });
+      var prompt = G.dialogueGrammarPrompt({ lang: L.id, title: d.title, scenario: scTitle, lines: d.lines.map(function (l) { return { who: l.who, text: lineText(L.id, l[L.id]), en: L.id === 'es' && l.en_es ? l.en_es : l.en }; }) });
       return '<a class="btn small grammar-link" data-grammar="' + L.id + '" href="' + esc(G.grammarUrl(prompt)) + '" target="_blank" rel="noopener" aria-label="Explain the ' + L.name + ' grammar of this conversation in ChatGPT">' + ICONS.grammar + '<span class="lang-badge mini">' + L.short + '</span>Grammar</a>';
     }).join('');
     var plays = STUDY.map(function (L) {
@@ -797,7 +818,7 @@
     return '<section class="dialogue" aria-labelledby="dl-' + esc(d.id) + '"><header class="dl-head"><div><p class="eyebrow">Conversation</p><h3 id="dl-' + esc(d.id) + '">' + esc(d.title) + '</h3>' + (d.blurb ? '<p class="muted">' + esc(d.blurb) + '</p>' : '') + '</div><div class="dl-play">' + plays + grammar + '</div></header>' +
       '<ol class="dl-lines">' + d.lines.map(function (l) {
         var inner = '<span class="dl-who ' + l.who + '">' + (l.who === 'you' ? 'You' : 'Them') + '</span><span class="dl-en">' + esc(l.en) + '</span>' +
-          STUDY.map(function (L) { return '<span class="dl-zh lang-' + L.id + '"><span lang="' + htmlLang(L.id) + '" class="dl-chars">' + esc(lineText(L.id, l[L.id])) + '</span><span class="dl-rom">' + esc(lineRom(L.id, l[L.id])) + '</span></span>'; }).join('');
+          STUDY.map(function (L) { return '<span class="dl-zh lang-' + L.id + '"><span lang="' + htmlLang(L.id) + '" class="dl-chars">' + esc(lineText(L.id, l[L.id])) + '</span><span class="dl-rom">' + esc(lineRom(L.id, l[L.id])) + '</span>' + (L.id === 'es' ? esMeansHtml(l) : '') + '</span>'; }).join('');
         return '<li class="dl-line ' + l.who + '">' + (l.ref ? '<a href="' + href('phrase', l.ref) + '">' + inner + '</a>' : '<div>' + inner + '</div>') + '</li>';
       }).join('') + '</ol></section>';
   }
@@ -881,7 +902,7 @@
     DATA.scenarios.forEach(function (s) { if (s.id === id) sc = s; });
     if (!sc) {
       main.innerHTML = crumbs([['Scenarios', href('home')], ['Quick check', '']]) +
-        '<header class="page-head plain"><div><h1>Quick check</h1><p class="lede">Eight questions on meanings, romanization and tones' + (STUDY.length > 1 ? ', mixing ' + esc(Lg.label(prefs.study).replace(/ \+ /g, ' and ')) : ', in ' + esc(STUDY[0].name)) + '. Missed questions come back for review after 1, 3 and 7 days.</p></div></header>' +
+        '<header class="page-head plain"><div><h1>Quick check</h1><p class="lede">Eight questions on ' + (hanStudied() ? (studies('es') ? 'meanings, romanization, tones, stress and accents' : 'meanings, romanization and tones') : 'meanings, stress and written accents') + (STUDY.length > 1 ? ', mixing ' + esc(namesText()) : ', in ' + esc(STUDY[0].name)) + '. Missed questions come back for review after 1, 3 and 7 days.</p></div></header>' +
         '<div class="tiles">' + DATA.scenarios.map(function (s) { return '<a class="tile tile-' + esc(s.id) + '" href="' + href('quiz', s.id) + '"><span class="tile-icon">' + (ICONS[s.id] || '') + '</span><span class="tile-title">' + esc(s.title) + '</span><span class="tile-foot">8 questions</span></a>'; }).join('') + '</div>';
       return;
     }
@@ -948,8 +969,8 @@
       '<section class="hero"><div class="hero-copy"><p class="eyebrow">' + STUDY.map(function (L) { return esc(L.name + ' ' + L.short); }).join(' · ') + (STUDY.length > 1 ? ' · side by side' : '') + '</p>' +
       '<h1>' + (STUDY.length > 1 ? 'Say it ' + (STUDY.length === 2 ? 'both' : 'every') + ' way' + (STUDY.length === 2 ? 's' : '') + '.' : 'Say it in ' + esc(STUDY[0].name) + '.') + '</h1>' +
       '<p class="lede">Everyday phrases for family gatherings, travel, the hospital ward and the service desk. ' +
-      (STUDY.length > 1 ? 'Every phrase shows ' + esc(Lg.label(prefs.study).replace(' + ', ' and ')) + ' together' : 'Every phrase is shown in ' + esc(STUDY[0].name)) +
-      (hanStudied() ? ', with characters, the three most useful romanizations' : ', with syllables, stress and IPA') + ', audio, and a ChatGPT coach that listens and scores you, or explains the grammar.</p>' +
+      (STUDY.length > 1 ? 'Every phrase shows ' + esc(namesText()) + ' together' : 'Every phrase is shown in ' + esc(STUDY[0].name)) +
+      (hanStudied() ? (studies('es') ? ', with characters and romanization for Chinese, stress and IPA for Spanish' : ', with characters, the three most useful romanizations') : ', with syllables, stress and IPA') + ', audio, and a ChatGPT coach that listens and scores you, or explains the grammar.</p>' +
       '<div class="hero-actions"><a class="btn primary lg" href="' + href('phrase', startId) + '">' + (last ? 'Continue: ' + esc(last.p.en) : 'Start with family') + ICONS.arrowR + '</a>' +
       '<a class="btn lg" href="' + (hanStudied() ? href('settings') : 'index.php?view=sounds&lang=es') + '">' + (hanStudied() ? 'Romanization systems' : 'Spanish sounds') + '</a></div>' +
       '<p class="stats">' + total + ' phrases · 4 scenarios · ' + (hanStudied() ? Object.keys(CHARS).length + ' characters with readings' : 'stress and IPA for every word') + ' · one new phrase a day</p></div>' +
@@ -1496,6 +1517,7 @@
     else renderSoon();
     // Tab titles name only the studied languages (the server's default title names all of them).
     document.title = document.title.replace(/Learn Languages: Cantonese, Mandarin and Spanish, alone or side by side/, 'Learn Languages: ' + Lg.label(prefs.study));
+    if (!hanStudied()) document.title = document.title.replace(/^Romanization and script/, 'Pronunciation settings');
     if (window.LCRetention && DATA) window.LCRetention.afterRender(VIEW, ID);
   }
 

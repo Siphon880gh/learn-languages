@@ -589,7 +589,7 @@ async function run() {
     const card = es.page.locator('.lang-card.lang-es');
     check(await es.page.locator('.lang-card').count() === 1 && await card.count() === 1, 'spanish: Spanish only shows one Spanish card');
     check(await card.locator('.es-word').count() === 6 && await card.locator('.es-word b.stress').count() === 4, 'spanish: six words, each multi-syllable word marks its stressed syllable');
-    check(/po·DRÍ·a/.test(await card.locator('.lines').innerText()) && /poˈðɾi\.a/.test(await card.locator('.lines').innerText()), 'spanish: stress respelling and IPA rows');
+    check(/Po·DRÍ·a/.test(await card.locator('.lines').innerText()) && /poˈðɾi\.a/.test(await card.locator('.lines').innerText()), 'spanish: stress respelling and IPA rows');
     const btns = (await card.locator('.actions').innerText()).replace(/\s+/g, ' ');
     check(/Listen/.test(btns) && /Slow/.test(btns) && /Practice with ChatGPT/.test(btns) && /Explain the grammar/.test(btns), 'spanish: Listen, Slow, Practice and Explain the grammar');
     const gh = await card.locator('a.grammar-link').getAttribute('href');
@@ -601,6 +601,14 @@ async function run() {
     check(/ˈɣɾa\.θjas/.test(await (async () => { await es.page.goto(base + 'index.php?view=phrase&id=travel.thank-you-service'); await ready(es.page); return es.page.locator('.lang-card.lang-es .lines').innerText(); })()), 'spanish: choosing Spain switches the IPA to θ, and it is remembered');
     await es.page.goto(base + 'index.php?view=phrase&id=hospital.cantonese-or-mandarin'); await ready(es.page);
     check(/Do you speak Spanish or English\?/.test(await es.page.locator('h1').innerText()), 'spanish: Spanish alone gets the Spanish-or-English question in the hospital');
+    check(await es.page.locator('.lang-card.lang-es .es-line > .es-p').count() === 0, 'spanish: punctuation sticks to its word (no floating ¿ or ?)');
+    await es.page.goto(base + 'index.php?view=scenario&id=family'); await ready(es.page);
+    const famText = await es.page.locator('main').innerText();
+    check(!/Chinese|four-character/.test(famText), 'spanish: Spanish only, the family page does not talk about Chinese');
+    await es.page.goto(base + 'index.php?view=quiz'); await ready(es.page);
+    check(/stress and written accents/.test(await es.page.locator('.lede').innerText()) && /Pronunciation settings/.test(await (async () => { await es.page.goto(base + 'index.php?view=settings'); await ready(es.page); return es.page.title(); })()), 'spanish: quiz intro and settings title fit Spanish');
+    await es.page.goto(base + 'index.php?view=phrase&id=travel.one-ticket'); await ready(es.page);
+    check(/ʃenˈdʒen/.test(await es.page.locator('.lang-card.lang-es .lines').innerText()), 'spanish: Shenzhen keeps its own pronunciation');
     await es.page.goto(base + 'index.php?view=sounds&lang=es'); await ready(es.page);
     check(await es.page.locator('.sound-sec').count() === 8 && /Sounds/.test(await es.page.locator('.nav a[data-nav-sounds]').innerText()), 'spanish: the sounds guide has seven topics and a quick check, linked from the nav');
     await es.page.locator('#sound-quiz [data-sq-pick]').first().click();
@@ -623,6 +631,10 @@ async function run() {
     if (shots) await all3.page.screenshot({ path: path.join(shotDir, 'three-languages.png') });
     await all3.page.goto(base + 'index.php?view=scenario&id=travel'); await ready(all3.page);
     check(await all3.page.locator('.row').first().locator('.row-zh').count() === 3, 'spanish: three languages, three lines per row');
+    await all3.page.goto(base + 'index.php?view=scenario&id=hospital'); await ready(all3.page);
+    check(/In Spanish: Do you speak Spanish or English\?/.test(await all3.page.locator('main').innerText()), 'spanish: with Chinese too, a Spanish line that asks something else says so');
+    const dg = decodeURIComponent(await all3.page.locator('[data-grammar="es"]').first().getAttribute('href'));
+    check(!/Cantonese or Mandarin|I speak Cantonese/.test(dg), 'spanish: the Spanish conversation prompt uses the Spanish lines\' own English');
     await all3.ctx.close();
   }
 

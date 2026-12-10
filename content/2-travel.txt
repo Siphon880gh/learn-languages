@@ -111,7 +111,7 @@ blurb: When English runs out.
 - you: =thank-you-service
 
 ## topic: food
-title: Restaurants and dim sum
+title: Restaurants and ordering
 blurb: Get a table, order, handle spice and allergies, and pay.
 
 > phrase: table-for-two

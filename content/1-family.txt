@@ -238,7 +238,8 @@ en: Wishing you prosperity! (the classic Lunar New Year greeting)
 yue: 恭喜發財！ | gung1 hei2 faat3 coi4
 cmn: 恭喜发财！ / 恭喜發財！ | gong1 xi3 fa1 cai2
 es: ¡Le deseo mucha prosperidad!
-note_es: Le deseo = I wish you (usted). Spanish has no set phrase like the Lunar New Year one, so this says the meaning.
+en_es: I wish you lots of prosperity!
+note_es: Le deseo = I wish you (usted). A warm wish for the New Year or any celebration.
 note: Say it to everyone you meet over the New Year.
 note_yue: Kids often add 利是逗來 (lai6 si6 dau6 loi4), "red packets, please!" as a cheeky joke.
 note_cmn: Kids often add 红包拿来 ("red packets, please!") as a cheeky joke.
@@ -265,8 +266,9 @@ note: A safe four-character wish for anyone, any age.
 en: Thank you for the red packet!
 yue: 多謝你封利是！ | do1 ze6 nei5 fung1 lai6 si6
 cmn: 谢谢您的红包！ / 謝謝您的紅包！ | xie4 xie5 nin2 de5 hong2 bao1
-es: ¡Gracias por el sobre rojo!
-note_es: El sobre rojo names the Lunar New Year red packet. For a gift of money in a card: gracias por el regalo.
+es: ¡Muchas gracias por el regalo!
+en_es: Thank you so much for the gift!
+note_es: Regalo = gift, and it covers money in a card or an envelope too.
 note: Take it with both hands, say a wish back, and don't open it in front of the giver.
 
 > phrase: study-progress

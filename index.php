@@ -155,7 +155,7 @@ header('Referrer-Policy: same-origin');
   <p class="loading" data-loading>Loading phrases…</p>
 </main>
 <footer class="foot">
-  <p>By Weng (Weng Fei Fung). Progress, settings and saved ChatGPT chats stay in this browser. Dictionary data: CC-CEDICT (CC BY-SA 4.0), to-jyutping, pinyin-pro. <a href="index.php?view=credits">Credits and licenses</a>.</p>
+  <p>By Weng (Weng Fei Fung). Progress, settings and saved ChatGPT chats stay in this browser. <span data-zh-only>Dictionary data: CC-CEDICT (CC BY-SA 4.0), to-jyutping, pinyin-pro. </span><a href="index.php?view=credits">Credits and licenses</a>.</p>
 </footer>
 <div id="sheet-root"></div>
 <script src="<?php echo h(asset('assets/storage-migrate.js')); ?>"></script>

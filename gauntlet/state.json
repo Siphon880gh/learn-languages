@@ -162,32 +162,130 @@
       {
         "id": "L1",
         "title": "Language registry and study picker",
-        "status": "planned",
-        "rounds": []
+        "status": "done",
+        "rounds": [
+          {
+            "round": 1,
+            "verdict": "LOSE",
+            "date": "2026-12-09",
+            "note": "Fresh critic round 1.",
+            "evidence": "critic: items 1,2,5,6,8,9 PASS; 3,4,7 FAIL",
+            "fixes": [
+              "Phrase notes, scenario blurbs and topic intros talk about the language not being studied (about 70 notes)",
+              "Single-language scenario rows are squeezed on phones",
+              "The welcome popover covers the first-visit study chooser",
+              "820px header wraps; single-language tone grid leaves an empty column",
+              "Corner buttons cover the start of English rows on desktop scenario pages"
+            ]
+          },
+          {
+            "round": 2,
+            "verdict": "LOSE",
+            "date": "2026-12-09",
+            "note": "Fresh critic round 2.",
+            "evidence": "critic2: items 1,2,5,6,7,9 PASS; 3,4 FAIL on 3-5 notes; 8 FAIL at 320px",
+            "fixes": [
+              "Settings showed the unstudied language",
+              "3-5 shared notes still compared languages; quiz intro said both languages",
+              "Home scrolled sideways at 320px",
+              "Two Cantonese note inaccuracies; 俾 vs 畀",
+              "Note labels ran into the text"
+            ]
+          },
+          {
+            "round": 3,
+            "verdict": "LOSE",
+            "date": "2026-12-09",
+            "note": "Fresh critic round 3.",
+            "evidence": "critic3: items 1,2,5,6,7,9 PASS; 3/4 settings intro and grammar prompt; 8 chip at 320",
+            "fixes": [
+              "Settings intro named the other language systems",
+              "Grammar prompt compared with an unstudied language",
+              "Tab titles named both languages",
+              "Topic chip overflowed at 320px",
+              "Mr Chan for Mandarin learners; say-again comparison wording"
+            ]
+          },
+          {
+            "round": 4,
+            "verdict": "WIN",
+            "date": "2026-12-09",
+            "note": "Fresh critic round 4: no leaks across 211 phrases x 4 study sets, no overflow at 6 widths, zero console errors.",
+            "evidence": "critic4/crawl.json, shots.log"
+          }
+        ]
       },
       {
         "id": "L2",
         "title": "Spanish pronunciation engine",
-        "status": "planned",
-        "rounds": []
+        "status": "won",
+        "rounds": [
+          {
+            "round": 1,
+            "verdict": "WIN",
+            "date": "2026-12-09",
+            "note": "TDD: golden list of 200 words (syllables), 29 stress cases, 87 IPA words, Spain variants, phrase linking; red first, then green.",
+            "evidence": "npm test: 120 pass"
+          }
+        ]
       },
       {
         "id": "L3",
         "title": "Spanish content",
-        "status": "planned",
-        "rounds": []
+        "status": "done",
+        "rounds": [
+          {
+            "round": 1,
+            "verdict": "LOSE",
+            "date": "2026-12-09",
+            "note": "Spanish teacher review round 1: register, leísmo, safety wording, standard openings.",
+            "evidence": "es-critic: 25 flags across 4 packs, all applied"
+          },
+          {
+            "round": 2,
+            "verdict": "WIN",
+            "date": "2026-12-09",
+            "note": "Spanish teacher round 2: all 25 flags fixed; 4 nits.",
+            "evidence": "critic4 report"
+          }
+        ]
       },
       {
         "id": "L4",
         "title": "Spanish in the UI",
-        "status": "planned",
-        "rounds": []
+        "status": "building",
+        "rounds": [
+          {
+            "round": 1,
+            "verdict": "LOSE",
+            "date": "2026-12-09",
+            "note": "Critic round 1.",
+            "evidence": "critic4: l4-es-phrase-1280.png, z-yuees-hospital-rows.png, z-es-shenzhen.png",
+            "fixes": [
+              "Spanish lines paired with Chinese-context English in mixed mode",
+              "Spanish-only still talks about Chinese (family blurbs, quiz lede, settings title)",
+              "Punctuation floats or wraps alone",
+              "Loanwords run through Spanish rules",
+              "qué/que accent reason wrong",
+              "Engine nits: x after glide, hie-, muy, initial capital",
+              "Three-language home copy"
+            ]
+          }
+        ]
       },
       {
         "id": "L5",
         "title": "ChatGPT for Spanish and single-language study",
-        "status": "planned",
-        "rounds": []
+        "status": "done",
+        "rounds": [
+          {
+            "round": 1,
+            "verdict": "WIN",
+            "date": "2026-12-09",
+            "note": "Live ChatGPT check, logged out: the Spanish grammar prompt opens and sends via ?m=; ?prompt= opened an empty chat, so practice links moved to ?m=.",
+            "evidence": "scratchpad/l4/live-grammar.png, live-practice.png"
+          }
+        ]
       },
       {
         "id": "L6",

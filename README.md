@@ -6,26 +6,48 @@ By Weng (Weng Fei Fung)
 
 # Learn Languages
 
-*Formerly Learn Chinese.* Study Cantonese and Mandarin on their own or side by side; Spanish is on the way (see the Phase 2 plan in [docs/PLAN.md](docs/PLAN.md)).
+*Formerly Learn Chinese.* Study **Cantonese, Mandarin and Spanish**, one at a time or side by side, for four real situations: family gatherings, travel, nursing and hospital care, and customer service.
 
-Practical phrases for four real situations (family gatherings, travel, nursing and hospital care, customer service), each shown in Cantonese and Mandarin together. Every phrase has characters, the three most useful romanizations for each language, device audio at normal and slow speed, and a ChatGPT coach that says the phrase, listens to you and scores you.
+Chinese phrases come with characters, the three most useful romanizations for each language and tone colours. Spanish phrases come with syllables, the stressed syllable marked, a stress respelling (po·DRÍ·a) and IPA for Latin America or Spain. Every phrase has device audio at normal and slow speed, a ChatGPT coach that says it, listens to you and scores you, and an "Explain the grammar" button that opens ChatGPT with a ready-made analysis prompt.
 
-![Phrase page: Cantonese and Mandarin side by side](docs/screenshots/phrase-desktop.png)
+![Phrase page: Cantonese, Mandarin and Spanish side by side](docs/screenshots/three-languages.png)
+
+## Choose what to study
+
+The first visit asks what you want to study: Cantonese, Mandarin, Spanish, or a mix (any combination, set in the header's Studying menu or with `?study=yue,es`). Everything follows the choice: phrase cards, scenario rows, conversations, notes, quick checks, settings, tab titles and the ChatGPT prompts. Studying one language shows only that language's notes; studying Cantonese and Mandarin together adds "Compared" notes. Progress is kept per language family: Chinese keeps its original progress, Spanish has its own, and one "Mark practiced" counts for every language you study on that page.
+
+| Studying menu | Cantonese only | Spanish only |
+| --- | --- | --- |
+| ![Studying menu](docs/screenshots/study-menu.png) | ![Cantonese only](docs/screenshots/study-cantonese-only.png) | ![Spanish only](docs/screenshots/spanish-phrase.png) |
+
+| Spanish sounds guide | Diary with Spanish and Chinese | Cantonese and Mandarin |
+| --- | --- | --- |
+| ![Spanish sounds](docs/screenshots/spanish-sounds.png) | ![Diary](docs/screenshots/diary-spanish.png) | ![Cantonese and Mandarin](docs/screenshots/phrase-desktop.png) |
+
+## Spanish
+
+- **Every one of the 211 phrases and 21 conversations has a Latin American Spanish line**, with usted for elders, patients and customers and tú for younger family, and a Spanish usage note. A Spanish teacher reviewed the lines twice.
+- **Words, not characters.** Each word is a button with its syllables underneath; the stressed syllable is bold and underlined (never colour alone). Rows to show: stress respelling, IPA, syllables. A Latin America / Spain switch changes the IPA (s or θ) and the voice.
+- **Tap a word** for its sheet: syllables, why the stress falls there (written accent, the vowel/n/s rule, the consonant rule, or an accent that only tells qué from que), IPA for both varieties, Listen / Slow and Practice with ChatGPT.
+- **Spanish sounds guide** (`?view=sounds&lang=es`): five pure vowels, stress and the written accent, r and rr, b and v, the soft d, ll and y, and Spain vs Latin America, each with words to hear, plus a short quiz.
+- **Quick checks** ask meanings, which syllable is stressed and which spelling is right; feedback gives the rule.
+- **ChatGPT prompts** for Spanish name the variety, write stress in capitals with IPA, coach the usual English-speaker pitfalls (gliding vowels, the tapped r, soft b/d/g), and explain gender and agreement, conjugation, ser vs estar, object pronouns, the subjunctive and usted vs tú.
+- The engine is `assets/spanish.js`: rule-based syllables, stress, respelling and IPA, with a short list of loanwords (Shenzhen, wifi, dumplings) that keep their own sound. It is tested against a golden list of 200+ words in `tests/spanish.test.js`.
 
 ## What's inside
 
 - **211 phrases and 21 conversations in 4 scenarios, 21 topics.** Family and holidays (59), Travel (65), Nursing and hospital (45), Customer service (42). Each phrase has a usage or politeness note, and many link to the replies you are likely to hear back ("You'll hear" phrases).
-- **Both languages, equal weight.** Cantonese is shown in Traditional characters and Mandarin in Simplified by default. Each card has its own 繁 / 简 switch, and the other script is always shown underneath.
+- **Cantonese and Mandarin, equal weight when studied together.** Cantonese is shown in Traditional characters and Mandarin in Simplified by default. Each card has its own 繁 / 简 switch, and the other script is always shown underneath.
 - **The top three romanizations per language**, under every character:
   - Mandarin: Pinyin, Zhuyin (Bopomofo), Wade–Giles
   - Cantonese: Jyutping, Yale, Cantonese Pinyin (教院式)
   - More in the Romanization page: Pinyin with tone numbers, Mandarin Yale, Tongyong, IPA; Cantonese Yale with numbers, Sidney Lau, IPA. Pick up to four per language.
-- **Conversations and quick checks.** Every topic ends with a short you / them conversation in both languages (each line opens its phrase; play either language aloud). Each scenario has an 8-question quick check (meaning, romanization, tone; both languages). Missed questions come back for review after 1, 3 and 7 days.
+- **Conversations and quick checks.** Every topic ends with a short you / them conversation in every studied language (each line opens its phrase; play any language aloud). Each scenario has an 8-question quick check (meaning, romanization, tone for Chinese; meaning, stress, accent for Spanish). Missed questions come back for review after 1, 3 and 7 days.
 - **Tone guide** with drawn contours, minimal sets (妈 麻 马 骂 吗 / 詩 史 試 時 市 事) you can hear, Cantonese short syllables, and notes on tone changes. The Romanization page also compares tricky syllables across all 13 systems.
 - **Tap any character** for a Pleco-style sheet: Traditional and Simplified forms, an English gloss, the reading in both languages, a drawn tone contour, the reading in every system, other readings, Listen / Slow, and "Practice with ChatGPT".
 - **Explain the grammar with ChatGPT.** Every language card has an "Explain the grammar" button, and every conversation has a Grammar button per language. It opens `chatgpt.com/?m=…` with a prompt that analyzes the sentence (type and structure as a formula) and each phrase (a table of words with romanization, literal gloss and grammatical role), explains the grammar points, compares the word order with English, and ends with a check question. It works without a ChatGPT account.
 - **ChatGPT practice with saved chats** (same pattern as the Accent app). The button opens ChatGPT with a ready-made prompt asking it to say the phrase or character, have you say it, and score your initials, finals and tones. Paste the chat link back once and the button becomes "Continue in ChatGPT" for that phrase or character. The chevron starts a new chat or forgets the saved one. Links are kept in this browser (IndexedDB).
-- **One new phrase a day** (learning-retention): "Mark practiced" at the end of every phrase (opening, audio or ChatGPT never counts; a phrase practiced on an earlier day can be marked reviewed for half credit), a welcome summary once a day (can be turned off), corner buttons for streak, diary and badges, a 30-day activity strip, finish-date forecasts per scenario, days-ago badges on phrases and topics, a highlight for practiced / not yet practiced phrases, a practice diary, opt-in reminders, and "welcome back" instead of streak guilt. Progress feeds Weng's learning dashboard (`learn-languages`, counted out of all 211 phrases) when both are served from the same host.
+- **One new phrase a day** (learning-retention): "Mark practiced" at the end of every phrase (opening, audio or ChatGPT never counts; a phrase practiced on an earlier day can be marked reviewed for half credit), a welcome summary once a day (can be turned off), corner buttons for streak, diary and badges, a 30-day activity strip, finish-date forecasts per scenario, days-ago badges on phrases and topics, a highlight for practiced / not yet practiced phrases, a practice diary, opt-in reminders, and "welcome back" instead of streak guilt. Progress feeds Weng's learning dashboard (`learn-languages`, counted out of the phrases in the languages you study) when both are served from the same host.
 - **System guides in a window you can minimize.** Every romanization name in the app (the legend under each phrase, the line labels, the character sheet, the compare table, the Romanization page) is a button. It opens a guide for the whole system, in all 13 systems: an overview, the initials and finals (or the symbols) with a playable example for each, the tones and how the system marks them, pronunciation tips, a comparison with the other systems, and a 5-question practice quiz plus a "Practice with ChatGPT" button. Spellings are generated from the same engine as the phrase pages, so they cannot drift. Close it (Esc or ×) or minimize it: a minimized guide becomes a tile in a fixed bottom taskbar, like Windows. Click a tile to reopen it. Several can be minimized at once, and the taskbar is remembered in this browser (localStorage). It is a real dialog: focus stays inside, the page behind is inert, Esc closes, and focus returns to what opened it.
 - **Phone layout.** At 560px and below the corner buttons (streak, diary, badges) become a full-width bar at the bottom instead of faded circles floating over the cards, and the page leaves room for it. The taskbar stacks beneath that bar and reserves its own space, so nothing collides on phone or desktop.
 - **Hospital pack safety.** It opens with "I'll get an interpreter for you" and shows a basic-care-only notice on every page.
@@ -95,11 +117,12 @@ npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smok
 
 - Phrases are written in `content/*.txt` (format described at the top of `scripts/content.js`). The build checks every syllable, the character/syllable count, Traditional/Simplified alignment, and cross-checks each reading against to-jyutping and pinyin-pro.
 - `scripts/fetch-cedict.sh` downloads CC-CEDICT into `.tmp/` for the English glosses.
-- Retention: `assets/retention-core.js` is copied verbatim from the Accent app (core build v21); `assets/learn-languages-retention.js` is the adapter (unit = phrase, path = scenario > topic, pace 1 a day). Progress lives in localStorage `learn-languages-retention-v1`. `assets/storage-migrate.js` copies browser data saved under the old name (`learn-chinese-*` keys and the `learn-chinese` IndexedDB) once, so nothing is lost after the rename.
+- Phrases are authored once per situation in `content/*.txt` with `yue:`, `cmn:` and `es:` lines; notes are split by language (`note_yue`, `note_cmn`, `note_es`, `note_both` for comparisons) and the build fails if a shared note mentions one language. `assets/languages.js` is the language registry and study-set helper.
+- Retention: `assets/retention-core.js` is copied verbatim from the Accent app (core build v21); `assets/learn-languages-retention.js` is the adapter (unit = phrase per language family: `phrase:<id>` for Chinese, `phrase-es:<id>` for Spanish; path = scenario > topic; pace 1 a day). Progress lives in localStorage `learn-languages-retention-v1`. `assets/storage-migrate.js` copies browser data saved under the old name (`learn-chinese-*` keys and the `learn-chinese` IndexedDB) once, so nothing is lost after the rename.
 - Romanization conversion lives in `assets/romanize.js` with golden-value tests in `tests/romanize.test.js`.
 - Plan and milestones: [docs/PLAN.md](docs/PLAN.md). Loop prompts: [docs/prompts/](docs/prompts/).
 
-**Verified (Nov 28, 2026):** `php -l` clean on PHP 7.4.33, 8.1.13, 8.2.0 and 8.4.14; 97 tests pass (15 for the system guides), including the upload guard on all four; the browser smoke (system guides, taskbar, phone layout, all 211 phrase pages, no console errors) passes on 7.4.33 and 8.4.14. Under MAMP Apache (PHP 7.4.33) the `.htaccess` loads cleanly and a multipart upload gets 413.
+**Verified (Dec 9, 2026):** `php -l` clean on PHP 7.4.33, 8.1.13, 8.2.0 and 8.4.14; 140 unit tests pass (Spanish engine golden list, content checks, language registry, quick checks, ChatGPT prompts, retention, upload guard); the browser smoke passes on 7.4.33 and 8.4.14, including every study mode, Spanish phrase pages, the sounds guide, quick checks, per-language progress, no sideways scroll at 320px with three languages, and no console errors. The ChatGPT `?m=` links were checked live, logged out.
 
 ### The ChatGPT link parameter
 

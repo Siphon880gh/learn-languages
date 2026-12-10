@@ -121,7 +121,7 @@ Graph and loops: `docs/prompts/LOOP-Graph-expansion.md` (master graph), `LOOP-Mi
 - Learning dashboard (`app/learning-dashboard/apps.js`, its collections and test): id, name and path updated.
 - Push to the new origin.
 
-### L1: Language registry and study picker (Chinese only)
+### L1: Language registry and study picker (Chinese only) ✅ (Dec 9, 2026)
 - `assets/languages.js` registry; prefs gain `study` (array of language ids). The app, quiz, review, character sheet,
   tone guide, system guides and smoke test read the registry.
 - A "Studying" switcher in the header (menu with the presets plus custom checkboxes), a first-visit chooser, and
@@ -130,12 +130,12 @@ Graph and loops: `docs/prompts/LOOP-Graph-expansion.md` (master graph), `LOOP-Mi
   review and the home sample show only Cantonese, and the layout uses the full width; Mandarin only → the same for
   Mandarin; both → today's side-by-side layout, unchanged; the choice survives a reload; `&study=cmn` overrides it.
 
-### L2: Spanish pronunciation engine (LOOP-TDD)
+### L2: Spanish pronunciation engine (LOOP-TDD) ✅ (Dec 9, 2026)
 - `assets/spanish.js` (UMD, ES5): `syllabify`, `stressIndex` (with the reason: written accent, ends in vowel/n/s, other),
   `ipa(word, 'latam'|'spain')`, `respell` (`po·DRÍ·a`), word tokenizer that keeps ¿¡ punctuation apart.
 - Golden list of at least 150 words with the hard cases from LOOP-TDD, all passing.
 
-### L3: Spanish content (LOOP-Graph-content-es)
+### L3: Spanish content (LOOP-Graph-content-es) ✅ (Dec 9, 2026)
 - `es:` on all 211 phrases and every conversation line, `note_es` where register or region matters; parser, build
   and data (`data/phrases.json`) carry Spanish with engine-generated syllables and stress.
 - Each scenario reviewed by a fresh Spanish-teacher critic; content tests require `es` everywhere.
@@ -150,14 +150,14 @@ Graph and loops: `docs/prompts/LOOP-Graph-expansion.md` (master graph), `LOOP-Mi
 - **Acceptance:** Spanish only, Spanish + Cantonese and all three render cleanly at 1280, 820 and 375 and in dark mode;
   every Spanish phrase page has the four buttons; no console errors.
 
-### L5: ChatGPT for Spanish and single-language study
+### L5: ChatGPT for Spanish and single-language study ✅ (Dec 9, 2026)
 - Spanish pronunciation practice prompt (stress, pure vowels, r/rr, b/v, d, linking, scoring 1–10) and Spanish grammar
   prompt (sentence level; phrase level with gender and agreement, conjugation, ser/estar, object pronouns,
   subjunctive, usted), both by TDD; conversations get a Spanish Grammar button.
 - Prompts compare only with languages the learner studies (Cantonese only no longer mentions Mandarin).
 - Live check: the real buttons open ChatGPT logged out and it answers (screenshots kept).
 
-### L6: Progress per language, badges and dashboard
+### L6: Progress per language, badges and dashboard ✅ (Dec 9, 2026)
 - Units per language; existing Chinese units unchanged; Spanish units new. Welcome popover, diary, badges and the
   learning-dashboard snapshot show progress for the languages being studied.
 

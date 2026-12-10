@@ -139,3 +139,13 @@ test('idsFor and build cover Spanish with its own question types', () => {
   const mix = Q.build(pool, {}, 8, Object.assign(envEs(5), { langs: ['yue', 'es'] }));
   assert.deepStrictEqual([...new Set(mix.map((x) => x.lang))].sort(), ['es', 'yue']);
 });
+
+test('a Spanish meaning question answers with the line\'s own English (en_es), even beside Chinese', () => {
+  const hosp = data.scenarios.find((s) => s.id === 'hospital');
+  const hp = [].concat(...hosp.topics.map((t) => t.phrases));
+  const hb = Object.fromEntries(hp.map((p) => [p.id, p]));
+  const p = hp.find((x) => x.en_es && x.en_es !== x.en);
+  const q = Q.fromId('meaning:' + p.id + ':es', { phrase: (id) => hb[id], pool: hp, R, S, rnd: seeded(4), langs: ['yue', 'es'], system: () => 'jyutping' });
+  assert.strictEqual(q.answer, p.en_es);
+  assert.ok(q.options.includes(p.en_es) && !q.options.includes(p.en));
+});

@@ -21,6 +21,8 @@
 
   /* Spanish words of a line, as engine tokens (no punctuation). */
   function esWords(p, S) { return S.tokens(p.es.text).filter(function (t) { return !t.p; }); }
+  /* The English for a Spanish line: its own en_es where the Chinese-context English does not fit it. */
+  function esEn(p) { return p.en_es || p.en; }
   function hasAccent(w) { return /[áéíóú]/i.test(w); }
   function stripAccent(w) { return w.replace(/[áéíóúÁÉÍÓÚ]/g, function (c) { return ACUTE[c]; }); }
   /* Wrong spellings: no accent, and the accent moved to the main vowel of another syllable. */
@@ -111,8 +113,8 @@
     var q = { id: qid, type: type, lang: 'es', phraseId: pid, phrase: p };
     if (type === 'meaning') {
       q.ask = 'What does this mean?';
-      q.answer = p.en;
-      q.options = shuffle([p.en].concat(distractors(env.pool, p.en, function (x) { return x.id === pid ? null : x.en; }, 3, rnd)), rnd);
+      q.answer = esEn(p);
+      q.options = shuffle([esEn(p)].concat(distractors(env.pool, esEn(p), function (x) { return x.id === pid ? null : esEn(x); }, 3, rnd)), rnd);
       return q.options.length >= 2 ? q : null;
     }
     var w = parseInt(parts[3], 10), word = esWords(p, S)[w];

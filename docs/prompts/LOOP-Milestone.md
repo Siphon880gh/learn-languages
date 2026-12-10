@@ -13,7 +13,7 @@ plan ──► build ──► verify ──► critic ──► WIN ──► c
 1. **Plan.** Read docs/PLAN.md, AGENTS.md and gauntlet/state.json. Write the milestone's acceptance list as
    Given/When/Then scenarios (user-visible behaviors, each checkable in the browser or by a test).
 2. **Build** with `BUILDER.md`, using the inner loops the graph names (`LOOP-TDD.md`, `LOOP-Behavior.md`,
-   `LOOP-Graph-content-es.md`). Keep PHP 7.4-compatible, ES5 in assets/, content in content/*.txt.
+   `LOOP-Graph-content-es.md`). Keep PHP 7.4-compatible, ES5 in assets/, content in context/*.txt and languages/<id>/*.txt.
 3. **Verify** with `bash scripts/verify.sh` and `node scripts/smoke.mjs --shots`, then read every new screenshot.
    A failure goes straight back to Build and counts toward the four-round limit for that check.
 4. **Critic** with `CRITIC.md` in a fresh subagent context: only the screenshots, the running app URL, the acceptance

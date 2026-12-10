@@ -109,15 +109,16 @@ The app takes no uploads or form posts, and refuses them anyway to block "upload
 ```bash
 npm install                 # build-time tools only (opencc-js, pinyin-pro, to-jyutping, playwright)
 npx playwright install chromium-headless-shell
-npm run build:data          # content/*.txt -> data/phrases.json + data/chars.json
+npm run build:data          # context/*.txt + languages/*/*.txt -> data/phrases.json + data/chars.json
+npm run context:report      # what the context holds and what each language still lacks
 npm test                    # romanization, content, ChatGPT helpers, retention core, upload guard (PHP 7.4 + 8.x)
 npm run smoke               # headless browser walk-through; add -- --shots to refresh docs/screenshots
 npm run verify              # php -l on 7.4/8.1/8.2/8.4, tests, data check, smoke on 7.4 and 8.x
 ```
 
-- Phrases are written in `content/*.txt` (format described at the top of `scripts/content.js`). The build checks every syllable, the character/syllable count, Traditional/Simplified alignment, and cross-checks each reading against to-jyutping and pinyin-pro.
+- **One context, every language.** `context/*.txt` is the language-neutral source: the scenarios, topics, every phrase as an English intent (who says it, the replies you'll hear, a note about the situation) and every conversation. `languages/yue/`, `languages/cmn/` and `languages/es/` add each language's line and notes for the same ids (`languages/zh/` holds what Cantonese and Mandarin share), and every lesson (romanization, tones, Spanish stress and IPA, ChatGPT pronunciation and grammar prompts, quick checks) is built from them. The format is at the top of `scripts/content.js`; `AGENTS.md` explains the rules. The build checks every syllable, Traditional/Simplified alignment, readings against to-jyutping and pinyin-pro, and that the context stays language-neutral.
+- **Adding scenarios and conversations:** the `content-gauntlet` skill (`.agent/skills/content-gauntlet/SKILL.md`, also linked from `.claude/skills/`) writes a quality bar first, researches common situations (primary sources, course frameworks, other learning apps, tutorials), logs that research in `context/research-log.json` so it is never repeated, authors the context and every language, and has a fresh critic judge it.
 - `scripts/fetch-cedict.sh` downloads CC-CEDICT into `.tmp/` for the English glosses.
-- Phrases are authored once per situation in `content/*.txt` with `yue:`, `cmn:` and `es:` lines; notes are split by language (`note_yue`, `note_cmn`, `note_es`, `note_both` for comparisons) and the build fails if a shared note mentions one language. `assets/languages.js` is the language registry and study-set helper.
 - Retention: `assets/retention-core.js` is copied verbatim from the Accent app (core build v21); `assets/learn-languages-retention.js` is the adapter (unit = phrase per language family: `phrase:<id>` for Chinese, `phrase-es:<id>` for Spanish; path = scenario > topic; pace 1 a day). Progress lives in localStorage `learn-languages-retention-v1`. `assets/storage-migrate.js` copies browser data saved under the old name (`learn-chinese-*` keys and the `learn-chinese` IndexedDB) once, so nothing is lost after the rename.
 - Romanization conversion lives in `assets/romanize.js` with golden-value tests in `tests/romanize.test.js`.
 - Plan and milestones: [docs/PLAN.md](docs/PLAN.md). Loop prompts: [docs/prompts/](docs/prompts/).

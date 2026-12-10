@@ -1,6 +1,6 @@
 # Content loop: Spanish (phrase packs)
 
-Adds Spanish to every phrase and conversation in `content/*.txt`, one scenario per pass.
+Adds Spanish to every phrase and conversation (now in `languages/es/*.txt`, keyed by the ids in `context/*.txt`), one scenario per pass. For new content use `.agent/skills/content-gauntlet/`.
 
 ```
 translate scenario ──► build --check ──► engine check ──► register + naturalness review ──► thinness check ──► commit

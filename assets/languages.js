@@ -70,7 +70,11 @@
     if (p[k + '_both'] && st.indexOf('yue') >= 0 && st.indexOf('cmn') >= 0) out.push({ lang: 'both', text: p[k + '_both'] });
     return out;
   }
-  function blurbFor(o, study) { return notesFor(o, study, 'blurb').map(function (n) { return n.text; }).join(' '); }
+  /* A blurb_es replaces the shared blurb when no Chinese language is studied (the shared one may speak of Chinese customs). */
+  function blurbFor(o, study) {
+    if (o && o.blurb_es && !hasChinese(study)) return o.blurb_es;
+    return notesFor(o, study, 'blurb').map(function (n) { return n.text; }).join(' ');
+  }
 
   function hasChinese(study) {
     return (normalize(study) || []).some(function (id) { return byId(id).family === 'zh'; });

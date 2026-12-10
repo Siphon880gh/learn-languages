@@ -7,6 +7,7 @@ order: 1
 ## topic: survival
 title: Keep the conversation going
 blurb: Learn these first. They let you stay in Chinese when you get stuck, instead of switching to English.
+blurb_es: Learn these first. They let you stay in Spanish when you get stuck, instead of switching to English.
 
 > phrase: speak-slowly
 en: Could you say that a little more slowly?
@@ -112,6 +113,7 @@ blurb: Slow things down without losing the conversation.
 ## topic: greet
 title: Greeting and addressing relatives
 blurb: Chinese kinship words say exactly which side and which generation someone is. Greeting each person by title matters more than "hi".
+blurb_es: Greet elders with usted and a title (señora, don, tía), and cousins with tú. A kiss on the cheek is the usual hello in many families.
 
 > phrase: hi-grandma-dad
 en: Hi Grandma! (your dad's mother)
@@ -221,6 +223,7 @@ blurb: The first minute at the door.
 ## topic: holidays
 title: New Year and festival wishes
 blurb: Say the right four-character wishes, and thank people properly for red packets.
+blurb_es: Wish people well for birthdays, holidays and the New Year, and thank them properly for gifts.
 
 > phrase: happy-new-year
 en: Happy New Year!

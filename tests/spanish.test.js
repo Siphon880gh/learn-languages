@@ -71,7 +71,7 @@ const STRESS = [
   ['estoy', 1, 'consonant'], ['uruguay', 2, 'consonant'], ['español', 2, 'consonant'],
   ['día', 0, 'accent'], ['país', 1, 'accent'], ['canción', 1, 'accent'], ['árbol', 0, 'accent'], ['teléfono', 1, 'accent'],
   ['médico', 0, 'accent'], ['dígamelo', 0, 'accent'], ['inglés', 1, 'accent'], ['podría', 1, 'accent'], ['continúa', 2, 'accent'],
-  ['muy', 0, 'single'], ['tren', 0, 'single'], ['más', 0, 'single'], ['y', 0, 'single']
+  ['muy', 0, 'single'], ['tren', 0, 'single'], ['más', 0, 'diacritic'], ['qué', 0, 'diacritic'], ['cómo', 0, 'diacritic'], ['Shenzhen', 1, 'loan'], ['y', 0, 'single']
 ];
 test('stress: position and reason', () => {
   for (const [w, i, why] of STRESS) assert.deepStrictEqual(S.stress(w), { index: i, reason: why }, w);
@@ -81,11 +81,11 @@ test('respell: stressed syllable in capitals, syllables joined by dots', () => {
   assert.strictEqual(S.respell('podría'), 'po·DRÍ·a');
   assert.strictEqual(S.respell('ciudad'), 'ciu·DAD');
   assert.strictEqual(S.respell('casa'), 'CA·sa');
-  assert.strictEqual(S.respell('Podría'), 'po·DRÍ·a');
+  assert.strictEqual(S.respell('Podría'), 'Po·DRÍ·a');
   assert.strictEqual(S.respell('muy'), 'muy');
   assert.strictEqual(S.respell('más'), 'más');
-  assert.strictEqual(S.respellText('¿Podría hablar más despacio?'), '¿po·DRÍ·a ha·BLAR más des·PA·cio?');
-  assert.strictEqual(S.respellText('Sí, gracias.'), 'sí, GRA·cias.');
+  assert.strictEqual(S.respellText('¿Podría hablar más despacio?'), '¿Po·DRÍ·a ha·BLAR más des·PA·cio?');
+  assert.strictEqual(S.respellText('Sí, gracias.'), 'Sí, GRA·cias.');
 });
 
 // IPA (Latin American: seseo and yeísmo), each word on its own (starts after a pause).
@@ -94,7 +94,7 @@ casa ˈka.sa | perro ˈpe.ro | pero ˈpe.ɾo | calle ˈka.ʝe | noche ˈno.tʃe 
 teléfono teˈle.fo.no | ciudad sjuˈðað | bueno ˈbwe.no | bien bjen | gracias ˈɡɾa.sjas | agua ˈa.ɣwa | lengua ˈleŋ.ɡwa
 hablar aˈβlaɾ | vaca ˈba.ka | uva ˈu.βa | dedo ˈde.ðo | madre ˈma.ðɾe | nada ˈna.ða | cuando ˈkwan.do | ahora aˈo.ɾa
 hijo ˈi.xo | gente ˈxen.te | queso ˈke.so | guitarra ɡiˈta.ra | pingüino piŋˈɡwi.no | taxi ˈtak.si | examen ekˈsa.men
-méxico ˈme.xi.ko | yo ʝo | ya ʝa | playa ˈpla.ʝa | muy mui̯ | hoy oi̯ | hay ai̯ | rey rei̯ | estoy esˈtoi̯ | ruido ˈrwi.ðo
+méxico ˈme.xi.ko | yo ʝo | ya ʝa | playa ˈpla.ʝa | muy mwi | hielo ˈʝe.lo | auxilio au̯kˈsi.ljo | wifi ˈwai.fai | Shenzhen ʃenˈdʒen | hoy oi̯ | hay ai̯ | rey rei̯ | estoy esˈtoi̯ | ruido ˈrwi.ðo
 señor seˈɲoɾ | cerveza seɾˈβe.sa | zapato saˈpa.to | llamar ʝaˈmaɾ | honra ˈon.ra | alrededor al.re.ðeˈðoɾ | día ˈdi.a
 país paˈis | leer leˈeɾ | cumpleaños kum.pleˈa.ɲos | inglés iŋˈɡles | cambio ˈkam.bjo | enviar emˈbjaɾ | también tamˈbjen
 mundo ˈmun.do | caldo ˈkal.do | algo ˈal.ɣo | tengo ˈteŋ.ɡo | juego ˈxwe.ɣo | huevo ˈwe.βo | cuidado kwiˈða.ðo
@@ -139,4 +139,10 @@ test('tokens split words from punctuation and carry syllables and stress', () =>
 test('words the engine cannot read are reported, not guessed', () => {
   assert.deepStrictEqual(S.unknownLetters('café WiFi ok'), []);
   assert.deepStrictEqual(S.unknownLetters('naïve'), ['ï']);
+});
+
+test('wifi is /ˈwi.fi/ in Spain and /ˈwai.fai/ in Latin America; loanwords keep their own syllables', () => {
+  assert.strictEqual(S.ipa('wifi', 'spain'), 'ˈwi.fi');
+  assert.deepStrictEqual(S.syllabify('dumplings'), ['dum', 'plings']);
+  assert.strictEqual(S.tokens('Un boleto a Shenzhen').filter((t) => t.loan).length, 1);
 });

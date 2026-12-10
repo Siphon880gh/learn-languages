@@ -16,6 +16,22 @@
   var ALLOWED = /^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]$/;
   var X_AS_J = { 'méxico': 1, 'mexico': 1, 'mexicano': 1, 'mexicana': 1, 'mexicanos': 1, 'mexicanas': 1, 'texas': 1, 'oaxaca': 1 };
 
+  /* Words from other languages that Spanish rules would misread: fixed syllables, stress and IPA (Latin America, Spain). */
+  var LOAN = {
+    shenzhen: { syl: ['Shen', 'zhen'], stress: 1, ipa: 'ʃenˈdʒen' },
+    dumplings: { syl: ['dum', 'plings'], stress: 0, ipa: 'ˈdam.pliŋs' },
+    proud: { syl: ['proud'], stress: 0, ipa: 'pɾaud' },
+    weng: { syl: ['Weng'], stress: 0, ipa: 'weŋ' },
+    wifi: { syl: ['wi', 'fi'], stress: 0, ipa: 'ˈwai.fai', spain: 'ˈwi.fi' },
+    erh: { syl: ['erh'], stress: 0, ipa: 'eɾ' }
+  };
+  function loan(word) { var l = LOAN[String(word || '').toLowerCase()]; return l || null; }
+  function caseLike(word, syl) {
+    var out = [], pos = 0, w = String(word);
+    syl.forEach(function (x) { out.push(w.slice(pos, pos + x.length)); pos += x.length; });
+    return out;
+  }
+
   function isVowel(ch) { return !!ch && VOWELS.indexOf(ch) >= 0; }
 
   /* Letter units: digraphs ch, ll, rr, qu/gu before e/i (silent u) are one consonant; y is a vowel unless a vowel follows. */
@@ -66,25 +82,37 @@
 
   function syllabify(word) {
     var w = String(word || '');
+    if (loan(w)) return caseLike(w, loan(w).syl);
     return unitSyllables(units(w)).map(function (sy) { return w.slice(sy[0].s, sy[sy.length - 1].e); });
   }
 
   /* Which syllable carries the stress, and why: a written accent, the default rules, or a single syllable. */
+  /* A written accent that falls where the rules already put the stress (qué, más, sí, cómo) only tells two words apart:
+   * its reason is 'diacritic'. Loanwords have reason 'loan'. */
   function stress(word) {
+    var l = loan(word);
+    if (l) return { index: l.stress, reason: 'loan' };
     var syl = syllabify(word);
-    if (syl.length <= 1) return { index: 0, reason: 'single' };
+    var last = String(word).toLowerCase().slice(-1);
+    var rule = syl.length <= 1 ? 0 : 'aeiouns'.indexOf(last) >= 0 ? syl.length - 2 : syl.length - 1;
     for (var i = 0; i < syl.length; i++) {
       var lo = syl[i].toLowerCase();
-      for (var j = 0; j < lo.length; j++) if (ACUTE.indexOf(lo[j]) >= 0) return { index: i, reason: 'accent' };
+      for (var j = 0; j < lo.length; j++) if (ACUTE.indexOf(lo[j]) >= 0) {
+        // judge the rules on the word without its accent: podria splits differently (po·dria), so podría's accent is real
+        var plain = String(word).replace(/[áéíóú]/gi, function (c) { return BASE[c.toLowerCase()]; });
+        var same = syllabify(plain).length === syl.length;
+        return { index: i, reason: same && i === rule ? 'diacritic' : 'accent' };
+      }
     }
-    var last = String(word).toLowerCase().slice(-1);
-    if ('aeiouns'.indexOf(last) >= 0) return { index: syl.length - 2, reason: 'vowel-n-s' };
-    return { index: syl.length - 1, reason: 'consonant' };
+    if (syl.length <= 1) return { index: 0, reason: 'single' };
+    return { index: rule, reason: 'aeiouns'.indexOf(last) >= 0 ? 'vowel-n-s' : 'consonant' };
   }
 
   function respell(word) {
     var syl = syllabify(word).map(function (s) { return s.toLowerCase(); });
     if (syl.length > 1) { var st = stress(word).index; syl[st] = syl[st].toUpperCase(); }
+    // keep a capital letter at the start (sentence starts, names): Po·DRÍ·a, Shen·ZHEN
+    if (/^[A-ZÁÉÍÓÚÜÑ]/.test(String(word))) syl[0] = syl[0].charAt(0).toUpperCase() + syl[0].slice(1);
     return syl.join('·');
   }
 
@@ -95,7 +123,7 @@
     while ((m = WORD_RE.exec(s))) {
       if (m.index > last) out.push({ t: s.slice(last, m.index), p: true });
       var st = stress(m[0]);
-      out.push({ t: m[0], syl: syllabify(m[0]), stress: st.index, reason: st.reason });
+      out.push({ t: m[0], syl: syllabify(m[0]), stress: st.index, reason: st.reason, loan: !!loan(m[0]) });
       last = m.index + m[0].length;
     }
     if (last < s.length) out.push({ t: s.slice(last), p: true });
@@ -121,6 +149,8 @@
 
   /* One word's IPA syllables. ctx: { prev: last sound ('' = after a pause), next: first unit of the next word or null } */
   function wordIpa(word, variety, ctx) {
+    var l = loan(word);
+    if (l) { var li = variety === 'spain' && l.spain ? l.spain : l.ipa; return { text: li, last: li.slice(-1) }; }
     var us = units(word), sylls = unitSyllables(us), lo = word.toLowerCase();
     var spain = variety === 'spain';
     var prev = ctx.prev;
@@ -132,6 +162,8 @@
       var peak = null;
       vs.forEach(function (u) { if (!peak && strong(u)) peak = u; });
       if (!peak) { var cand = vs.filter(function (u) { return u.k !== 'y'; }); peak = cand[cand.length - 1] || vs[vs.length - 1]; }
+      // u + final y (muy, cuy): the y is the peak, the u a glide [mwi]
+      if (vs.length === 2 && vs[0].k === 'u' && vs[1].k === 'y' && !strong(vs[0])) peak = vs[1];
       var seenPeak = false, phones = '';
       sy.forEach(function (u) {
         var ui = us.indexOf(u), nx = us[ui + 1] || null, nextU = nx || ctx.next;
@@ -139,6 +171,8 @@
         if (u.v) {
           var b = BASE[u.k] || (u.k === 'y' ? 'i' : u.k);
           if (u === peak) { p = b; seenPeak = true; }
+          // word-initial hie-, hia-, hio- (hielo, hierba): the i hardens to [ʝ]
+          else if (b === 'i' && ui === 1 && us[0].k === 'h' && !seenPeak) p = 'ʝ';
           else if (!seenPeak && (b === 'i' || b === 'u')) p = b === 'i' ? 'j' : 'w';
           else if (seenPeak && (b === 'i' || b === 'u')) p = b + '̯';
           else p = b;
@@ -171,7 +205,7 @@
     });
     // x between vowels: [k] closes the syllable before, [s] opens the next (ta·xi -> tak.si)
     for (var i = 1; i < out.length; i++) {
-      if (out[i].indexOf('ks') === 0 && /[aeiou]$/.test(out[i - 1])) { out[i - 1] += 'k'; out[i] = out[i].slice(1); }
+      if (out[i].indexOf('ks') === 0 && /[aeiou]\u032F?$/.test(out[i - 1])) { out[i - 1] += 'k'; out[i] = out[i].slice(1); }
     }
     var st = stress(word).index;
     var text = out.length > 1 ? out.map(function (s, i) { return (i === st ? 'ˈ' : (i > 0 ? '.' : '')) + s; }).join('') : out.join('');

@@ -43,9 +43,115 @@
         "Chinese-only settings (dim sum, pu'er, Mid-Autumn, MTR) need Latin American counterparts for Spanish-only learners"
       ],
       "notes": "Led to en_es / title_es adaptations."
+    },
+    {
+      "id": "src-cefr-a2-descriptors",
+      "type": "secondary",
+      "title": "CEFR A2 can-do summaries (King's College London, University of Graz checklist, British Council)",
+      "url": "https://www.kcl.ac.uk/language-centre/assets/can-do-statements-cefr.pdf",
+      "checked": "2026-12-09",
+      "revisit_after": null,
+      "found": [
+        "simple everyday transactions",
+        "short social exchanges"
+      ],
+      "notes": "Too general to name situations; the Council of Europe Companion Volume descriptors were not read and would be the next step."
+    },
+    {
+      "id": "src-edinburgh-a2",
+      "type": "secondary",
+      "title": "University of Edinburgh Foundation 2 (CEFR A2) course description",
+      "url": "https://llc.ed.ac.uk/delc/undergraduate/cefr-pegging/foundation-two",
+      "checked": "2026-12-09",
+      "revisit_after": null,
+      "found": [
+        "ordering food and drink",
+        "shopping",
+        "banks and post offices",
+        "public transport"
+      ],
+      "notes": "Banks and post offices are not in the app yet."
+    },
+    {
+      "id": "src-memrise-mx-health",
+      "type": "app",
+      "title": "Memrise Mexican Spanish course, health level (lesson titles only)",
+      "url": "https://www.memrise.com/en/learn-spanish/mexican-spanish-course/17/health",
+      "checked": "2026-12-09",
+      "revisit_after": null,
+      "found": [
+        "at the doctor's office",
+        "at the pharmacy"
+      ],
+      "notes": "Situation titles only; no wording used."
+    },
+    {
+      "id": "src-udemy-complete-chinese",
+      "type": "app",
+      "title": "Udemy 'Complete Chinese Course' (course description)",
+      "url": "https://www.udemy.com/course/complete-chinese-course-learn-mandarin-for-beginners/",
+      "checked": "2026-12-09",
+      "revisit_after": null,
+      "found": [
+        "eating out",
+        "emergencies",
+        "public transport",
+        "visiting the doctor"
+      ],
+      "notes": "Situation list only."
+    },
+    {
+      "id": "src-cmu-oli-chinese",
+      "type": "app",
+      "title": "Carnegie Mellon OLI Elementary Chinese 1 and 2 (topic lists)",
+      "url": "https://oli.cmu.edu/courses/elementary-chinese-2/",
+      "checked": "2026-12-09",
+      "revisit_after": null,
+      "found": [
+        "invitations",
+        "restaurants",
+        "shopping",
+        "hobbies",
+        "travel plans"
+      ],
+      "notes": "Invitations and hobbies are not in the app."
+    },
+    {
+      "id": "src-ualberta-heritage",
+      "type": "secondary",
+      "title": "University of Alberta: heritage language often lost by the third generation",
+      "url": "https://www.ualberta.ca/rehabilitation/news-and-events/news/2019/may/mind-the-generation-gap-heritage-language-often-lost-by-third-generation.html",
+      "checked": "2026-12-09",
+      "revisit_after": null,
+      "found": [
+        "switching to English for missing vocabulary",
+        "time with grandparents as practice"
+      ],
+      "notes": "Backs family phone or video calls with grandparents as a heritage-learner situation."
     }
   ],
-  "queries": [],
+  "queries": [
+    {
+      "query": "CEFR A2 can-do statements everyday situations list (doctor, pharmacy, shopping, phone, directions)",
+      "date": "2026-12-09",
+      "result": "General A2 summaries; Edinburgh lists banks, post offices, transport."
+    },
+    {
+      "query": "HelloChinese course units topics list lessons situations",
+      "date": "2026-12-09",
+      "result": "No HelloChinese unit list found; CMU OLI and Udemy course topics instead."
+    },
+    {
+      "query": "Babbel Spanish course situations topics list \"at the doctor\" \"at the pharmacy\" travel units",
+      "date": "2026-12-09",
+      "result": "No Babbel unit list; Memrise Mexican Spanish has doctor and pharmacy lessons."
+    },
+    {
+      "query": "heritage language learners Cantonese talking to grandparents common situations phone video call health",
+      "date": "2026-12-09",
+      "result": "Heritage-learner articles on code-switching and grandparents; nothing on calls specifically."
+    }
+  ],
   "candidates": [
     {
       "kind": "scenario",
@@ -110,6 +216,78 @@
       "ids": [
         "service"
       ]
+    },
+    {
+      "kind": "topic",
+      "id": "pharmacy",
+      "scenario": "travel",
+      "title": "At the pharmacy",
+      "why": "Travellers get colds and upset stomachs; the app had only 'where is the pharmacy'.",
+      "sources": [
+        "src-memrise-mx-health",
+        "src-udemy-complete-chinese",
+        "src-edinburgh-a2"
+      ],
+      "status": "added",
+      "decided": "2026-12-09",
+      "reason": "Backed by three independent sources; passed the gauntlet in round 2 (WIN).",
+      "ids": [
+        "pharmacy",
+        "have-something-for",
+        "headache",
+        "sore-throat-cough",
+        "upset-stomach",
+        "hear-how-long",
+        "since-yesterday",
+        "hear-allergies",
+        "no-allergies",
+        "how-take",
+        "hear-twice-a-day",
+        "hear-see-doctor",
+        "something-for-a-cold"
+      ]
+    },
+    {
+      "kind": "topic",
+      "id": "video-call",
+      "scenario": "family",
+      "title": "Calling grandparents (phone or video)",
+      "why": "Heritage learners keep in touch by calls, where gestures don't help and they switch to English.",
+      "sources": [
+        "src-ualberta-heritage"
+      ],
+      "status": "proposed",
+      "decided": null,
+      "reason": "",
+      "ids": []
+    },
+    {
+      "kind": "topic",
+      "id": "bank-post",
+      "scenario": "travel",
+      "title": "Bank, money exchange and post office",
+      "why": "A standard A2 transaction set the app lacks.",
+      "sources": [
+        "src-edinburgh-a2"
+      ],
+      "status": "proposed",
+      "decided": null,
+      "reason": "",
+      "ids": []
+    },
+    {
+      "kind": "topic",
+      "id": "invitations",
+      "scenario": "family",
+      "title": "Invitations and making plans",
+      "why": "Inviting relatives to dinner or accepting an invitation; a core beginner unit.",
+      "sources": [
+        "src-cmu-oli-chinese"
+      ],
+      "status": "proposed",
+      "decided": null,
+      "reason": "",
+      "ids": []
     }
   ]
 }

@@ -210,7 +210,7 @@ en: The bill, please.
 yue: 唔該，埋單。 | m4 goi1 maai4 daan1
 cmn: 服务员，买单。 / 服務員，買單。 | fu2 wu4 yuan2 mai3 dan1
 es: La cuenta, por favor.
-note_es: Short and clear. Catch the waiter's eye and sign a scribble in the air.
+note_es: Short and clear. Catch the waiter's eye and mime signing a receipt in the air.
 note: Tipping isn't expected in most places.
 note_yue: 埋單 = settle the bill. In Hong Kong you can also make a "writing" gesture in the air.
 note_cmn: 买单 = pay the bill; 服务员 gets the waiter's attention.

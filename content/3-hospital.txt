@@ -244,8 +244,8 @@ blurb: Short commands for routine care. Pair each with a gesture or demonstratio
 en: Please sit up.
 yue: 唔該坐起身。 | m4 goi1 co5 hei2 san1
 cmn: 请坐起来。 / 請坐起來。 | qing3 zuo4 qi3 lai5
-es: Por favor, siéntese.
-note_es: Siéntese (usted) = sit up. Help with a hand: Le ayudo.
+es: Por favor, siéntese en la cama.
+note_es: Siéntese en la cama (usted) = sit up in bed. Help with a hand: Le ayudo.
 note: Offer a hand or raise the head of the bed.
 
 > phrase: lie-down

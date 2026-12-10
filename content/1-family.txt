@@ -197,7 +197,7 @@ who: them
 en: Pretty good, and you?
 yue: 幾好呀，你呢？ | gei2 hou2 aa3 nei5 ne1
 cmn: 挺好的，你呢？ | ting3 hao3 de5 ni3 ne5
-es: Muy bien, ¿y usted?
+es: Bastante bien, ¿y usted?
 note_es: ¿Y usted? turns the question back to an elder. With a cousin: ¿y tú?
 note: Turning the question back keeps the conversation going.
 note_yue: 呢 turns the question back: "and you?"
@@ -499,7 +499,7 @@ replies: will-tell-you
 en: Don't worry, when there's news I'll tell you first.
 yue: 唔使擔心，有消息一定話你知。 | m4 sai2 daam1 sam1 jau5 siu1 sik1 jat1 ding6 waa6 nei5 zi1
 cmn: 别担心，有消息一定告诉您。 / 別擔心，有消息一定告訴您。 | bie2 dan1 xin1 you3 xiao1 xi5 yi2 ding4 gao4 su5 nin2
-es: No se preocupe; cuando haya noticias, usted es la primera en saberlo.
+es: No se preocupe; cuando haya noticias, usted va a ser la primera en saberlo.
 note_es: To a grandfather or uncle: el primero. Cuando haya (subjunctive) = whenever there is.
 note: Warm and polite, and it ends the question gracefully.
 

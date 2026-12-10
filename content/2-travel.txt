@@ -366,7 +366,8 @@ yue: 太貴喇，平啲得唔得呀？ | taai3 gwai3 laa3 peng4 di1 dak1 m4 dak1
 cmn: 太贵了，便宜一点可以吗？ / 太貴了，便宜一點可以嗎？ | tai4 gui4 le5 pian2 yi5 yi4 dian3 ke3 yi3 ma5
 es: Está muy caro. ¿Me lo deja más barato?
 note_es: Bargain at markets, not in shops. ¿Me lo deja en …? names your price.
-note: Fine at street markets (Ladies' Market, night markets), not in malls or supermarkets.
+note: Fine at street markets and night markets, not in malls or supermarkets.
+note_yue: In Hong Kong, the Ladies' Market in Mong Kok is the classic place to bargain.
 
 > phrase: try-on
 replies: hear-fitting-room

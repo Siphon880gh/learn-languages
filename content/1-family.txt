@@ -24,7 +24,7 @@ es: Perdón, ¿me lo puede repetir?
 note_es: Me lo puede repetir = can you repeat it for me. With a cousin: ¿me lo repites?
 note_yue: 講多次 is literally "say more time": 多 ("more") comes after the verb.
 note_cmn: 再说一遍 is literally "again say one time". 遍 counts a full pass, from start to finish.
-note_both: Cantonese puts 多 after the verb (講多次); Mandarin puts 再 before it (再说一遍).
+note_both: Both use 再 (again) before the verb. Cantonese adds 多 after it (再講多次, "say more once"); Mandarin counts a full pass with 一遍 (再说一遍).
 
 > phrase: what-mean
 en: What does that mean?
@@ -416,7 +416,9 @@ yue: 我同你斟茶。 | ngo5 tung4 nei5 zam1 caa4
 cmn: 我给您倒茶。 / 我給您倒茶。 | wo3 gei3 nin2 dao4 cha2
 es: Le sirvo un poco de té.
 note_es: Le sirvo (to usted) = I'll serve you. Le sirvo café works the same way.
-note: Pour for elders before yourself. At dim sum, people tap two fingers on the table to say thanks.
+note: Pour for elders before yourself.
+note_yue: At dim sum, people tap two fingers on the table to say thanks (叩茶禮).
+note_cmn: 倒茶 = pour tea; 给您 (for you) comes before the verb.
 
 @ dialogue: big-table
 title: Dinner at the big table

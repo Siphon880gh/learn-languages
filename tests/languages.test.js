@@ -3,8 +3,15 @@ const test = require('node:test');
 const assert = require('node:assert');
 const L = require('../assets/languages.js');
 
-test('registry lists Cantonese and Mandarin with what views need', () => {
-  assert.deepStrictEqual(L.ids(), ['yue', 'cmn']);
+test('registry lists Cantonese, Mandarin and Spanish with what views need', () => {
+  assert.deepStrictEqual(L.ids(), ['yue', 'cmn', 'es']);
+  const e = L.byId('es');
+  assert.strictEqual(e.name, 'Spanish');
+  assert.strictEqual(e.script, 'latin');
+  assert.strictEqual(e.tones, false);
+  assert.strictEqual(e.family, 'es');
+  assert.strictEqual(e.ttsLang, 'es-MX');
+  assert.deepStrictEqual(e.htmlLang, { latam: 'es-419', spain: 'es-ES' });
   const y = L.byId('yue');
   assert.strictEqual(y.name, 'Cantonese');
   assert.strictEqual(y.short, '粵');
@@ -35,9 +42,12 @@ test('default study is Cantonese + Mandarin, so existing learners see no change'
   assert.deepStrictEqual(L.DEFAULT_STUDY, ['yue', 'cmn']);
 });
 
-test('presets cover each language alone and the pair, with readable labels', () => {
+test('presets cover each language alone and the Chinese pair, with readable labels', () => {
   const ps = L.presets();
-  assert.deepStrictEqual(ps.map((p) => p.langs), [['yue'], ['cmn'], ['yue', 'cmn']]);
+  assert.deepStrictEqual(ps.map((p) => p.langs), [['yue'], ['cmn'], ['es'], ['yue', 'cmn']]);
+  assert.strictEqual(L.label(['yue', 'es']), 'Cantonese + Spanish');
+  assert.deepStrictEqual(L.normalize(['es', 'yue']), ['yue', 'es']);
+  assert.deepStrictEqual(L.fromParam('es'), ['es']);
   assert.strictEqual(L.label(['yue']), 'Cantonese');
   assert.strictEqual(L.label(['yue', 'cmn']), 'Cantonese + Mandarin');
   assert.strictEqual(L.shortLabel(['yue', 'cmn']), '粵 · 普');
@@ -70,4 +80,29 @@ test('blurbFor joins the shared blurb with the studied languages\' parts', () =>
   assert.strictEqual(L.blurbFor(t, ['yue']), 'Order food. HK speaks Cantonese.');
   assert.strictEqual(L.blurbFor(t, ['yue', 'cmn']), 'Order food. HK speaks Cantonese. Mainland speaks Mandarin.');
   assert.strictEqual(L.blurbFor({ blurb: '' }, ['yue']), '');
+});
+
+test('Spanish in English lines: "Cantonese / Mandarin" names Spanish too, and en_es replaces a Chinese-only line when no Chinese is studied', () => {
+  assert.strictEqual(L.localizeEn('Your Cantonese / Mandarin is really good!', ['es']), 'Your Spanish is really good!');
+  assert.strictEqual(L.localizeEn('Your Cantonese / Mandarin is really good!', ['yue', 'es']), 'Your Cantonese / Spanish is really good!');
+  const p = { en: 'Do you speak Cantonese or Mandarin?', en_es: 'Do you speak Spanish or English?' };
+  assert.strictEqual(L.enFor(p, ['es']), 'Do you speak Spanish or English?');
+  assert.strictEqual(L.enFor(p, ['yue', 'es']), 'Do you speak Cantonese or Mandarin?');
+  assert.strictEqual(L.enFor({ en: 'Hi, Cantonese / Mandarin.' }, ['cmn']), 'Hi, Mandarin.');
+  assert.strictEqual(L.hasChinese(['es']), false);
+  assert.strictEqual(L.hasChinese(['es', 'cmn']), true);
+});
+
+test('the shared note is about the Chinese lines, so Spanish alone shows only note_es', () => {
+  const p = { note: 'Greet every elder by title.', note_yue: 'Y.', note_es: 'Abuela for both.' };
+  assert.deepStrictEqual(L.notesFor(p, ['es']), [{ lang: 'es', text: 'Abuela for both.' }]);
+  assert.deepStrictEqual(L.notesFor(p, ['yue', 'es']).map((n) => n.lang), [null, 'yue', 'es']);
+  // blurbs are about the setting, so the shared blurb shows for everyone
+  assert.strictEqual(L.blurbFor({ blurb: 'Order food.', blurb_yue: 'HK.' }, ['es']), 'Order food.');
+});
+
+test('陳 / 陈 is Chan in Hong Kong and Chen in pinyin: Mandarin without Cantonese meets Mr Chen', () => {
+  assert.strictEqual(L.localizeEn('Mr Chan, how can I help you today?', ['cmn']), 'Mr Chen, how can I help you today?');
+  assert.strictEqual(L.localizeEn('Mr Chan, how can I help you today?', ['yue', 'cmn']), 'Mr Chan, how can I help you today?');
+  assert.strictEqual(L.localizeEn('Mr Chan, how can I help you today?', ['es']), 'Mr Chan, how can I help you today?');
 });

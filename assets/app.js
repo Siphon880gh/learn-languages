@@ -117,9 +117,15 @@
     'vowel-n-s': 'Ends in a vowel, n or s, so the second-to-last syllable is stressed.',
     consonant: 'Ends in another consonant, so the last syllable is stressed.',
     single: 'One syllable.',
-    diacritic: 'The stress falls here by the rules anyway; the written accent tells this word apart from one spelled the same (qué / que, más / mas, sí / si).',
+    diacritic: 'The accent does not move the stress here; it tells this word apart from its twin (qué / que, más / mas).',
     loan: 'A word from another language: it keeps its own pronunciation.'
   };
+  /* For a diacritic accent, name the word's own twin: dónde / donde. */
+  function stressWhy(word, reason) {
+    if (reason !== 'diacritic') return STRESS_WHY[reason] || '';
+    var plain = String(word).replace(/[áéíóúÁÉÍÓÚ]/g, function (c) { var i = 'áéíóúÁÉÍÓÚ'.indexOf(c); return 'aeiouAEIOU'.charAt(i); });
+    return 'The accent does not move the stress here; it tells ' + word + ' apart from ' + plain + '.';
+  }
   function romLine(lang, side, sys) { return side.rom.map(function (s) { return conv(lang, s, sys); }).join(' '); }
 
   var ICONS = {
@@ -634,7 +640,7 @@
       '<p class="legend" aria-label="Rows under each word"><span class="lgd lgd-stress">Stressed syllable in&nbsp;<b class="stress">bold</b></span>' + rows.map(function (r, i) { return '<span class="lgd lgd' + i + '">' + ES_ROW_NAME[r] + '</span>'; }).join('') +
       '<a class="lgd-edit" href="' + href('settings') + '">Change</a></p>' +
       '<div class="es-line" lang="' + htmlLang('es') + '">' + words + '</div>' +
-      (hanStudied() && p.en_es && p.en_es !== p.en ? '<p class="es-means"><span class="muted">In Spanish this asks:</span> ' + esc(p.en_es) + '</p>' : '') +
+      (hanStudied() && p.en_es && p.en_es !== p.en ? '<p class="es-means"><span class="muted">In Spanish:</span> ' + esc(p.en_es) + '</p>' : '') +
       '<div class="actions"><button type="button" class="btn primary" data-say="es" data-text="' + esc(text) + '">' + ICONS.play + 'Listen</button>' +
       '<button type="button" class="btn" data-say="es" data-slow="1" data-text="' + esc(text) + '">' + ICONS.slow + 'Slow</button>' +
       chatButton(G.threadKey('phrase', p.id, 'es'), G.phrasePrompt({ lang: 'es', variety: v, text: text, en: en, note: note, scenario: sc.title, readings: readings }), 'Practice with ChatGPT') +
@@ -654,7 +660,7 @@
       '<div class="sheet-backdrop" data-close></div>' +
       '<div class="sheet word-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">' +
       '<div class="sheet-head"><div class="sheet-glyphs es-big" id="sheet-title" lang="' + htmlLang('es') + '">' + esSyllables(tk) + '</div>' +
-      '<div class="sheet-meta"><p class="sheet-forms">' + esc(S.respell(word)) + '</p><p class="gloss">' + esc(STRESS_WHY[tk.reason]) + '</p></div>' +
+      '<div class="sheet-meta"><p class="sheet-forms">' + esc(S.respell(word)) + '</p><p class="gloss">' + esc(stressWhy(tk.t || word, tk.reason)) + '</p></div>' +
       '<button type="button" class="icon-btn" data-close aria-label="Close">' + ICONS.close + '</button></div>' +
       '<div class="sheet-body single"><section class="sheet-lang lang-es primary">' +
       '<h3><span class="lang-badge">Es</span>Spanish</h3>' +
@@ -681,9 +687,9 @@
     if (q.type === 'meaning') {
       body = '<p class="q-zh q-es" lang="' + lang + '">' + esc(text) + '</p><p class="q-rom">' + esc(S.respellText(text)) + '</p>' + listen;
     } else if (q.type === 'stress') {
-      body = '<p class="q-glyph q-es-word" lang="' + lang + '">' + esc(q.word) + '</p><p class="muted q-ctx">In: <span lang="' + lang + '">' + esc(text) + '</span> · ' + esc(p.en) + '</p>' + listen;
+      body = '<p class="q-glyph q-es-word" lang="' + lang + '">' + esc(q.word) + '</p><p class="muted q-ctx">In: <span lang="' + lang + '">' + esc(text) + '</span> · ' + esc(p.en_es || p.en) + '</p>' + listen;
     } else {
-      body = '<p class="q-zh q-es" lang="' + lang + '">' + esc(text.replace(q.word, '____')) + '</p><p class="muted q-ctx">' + esc(p.en) + '</p>';
+      body = '<p class="q-zh q-es" lang="' + lang + '">' + esc(text.replace(q.word, '____')) + '</p><p class="muted q-ctx">' + esc(p.en_es || p.en) + '</p>';
     }
     opts = '<div class="q-opts" role="group" aria-label="Answers">' + q.options.map(function (o) {
       var label = q.type === 'stress' ? esc(esCaps(q.syl, Number(o))) : esc(o);
@@ -693,7 +699,7 @@
   }
   function esFeedback(q, ok) {
     if (q.type === 'stress') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(esCaps(q.syl, Number(q.answer))) + '. ' + esc(STRESS_WHY[q.reason]);
-    if (q.type === 'accent') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(q.answer) + '. ' + esc(STRESS_WHY[S.stress(q.answer).reason === 'diacritic' ? 'diacritic' : 'accent']);
+    if (q.type === 'accent') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(q.answer) + '. ' + esc(stressWhy(q.answer, S.stress(q.answer).reason === 'diacritic' ? 'diacritic' : 'accent'));
     return ok ? 'Right.' : 'Not quite. The answer is: ' + esc(q.answer);
   }
   function esSettingsCard() {
@@ -727,9 +733,14 @@
       '<span class="sw-ipa">/' + esc(S.ipaText(w, v)) + '/</span>' +
       '<button type="button" class="btn small" data-say="es" data-slow="1" data-text="' + esc(w) + '" aria-label="Listen to ' + esc(w) + '">' + ICONS.play + 'Listen</button></li>';
   }
+  /* With Chinese and Spanish both studied, the tones page and the Spanish sounds guide share a pair of tabs. */
+  function soundTabs(cur) {
+    if (!(toneLangs().length && studies('es'))) return '';
+    return '<nav class="page-tabs" aria-label="Sound guides"><a href="index.php?view=tones"' + (cur === 'tones' ? ' aria-current="page"' : '') + '>Chinese tones</a><a href="index.php?view=sounds&amp;lang=es"' + (cur === 'sounds' ? ' aria-current="page"' : '') + '>Spanish sounds</a></nav>';
+  }
   function renderSounds() {
     document.title = 'Spanish sounds · Learn Languages';
-    main.innerHTML = crumbs([['Scenarios', href('home')], ['Spanish sounds', '']]) +
+    main.innerHTML = crumbs([['Scenarios', href('home')], ['Spanish sounds', '']]) + soundTabs('sounds') +
       '<header class="page-head plain"><div><h1>Spanish sounds and stress</h1><p class="lede">Spanish is spelled almost exactly as it sounds. Learn these few rules and you can read any word aloud. ' +
       'Stressed syllables are in <b class="stress">bold</b> and underlined; IPA is for ' + (prefs.es.variety === 'spain' ? 'Spain' : 'Latin America') + '.</p>' +
       (toneLangs().length ? '<p><a class="btn" href="' + href('tones') + '">Chinese tones</a></p>' : '') + '</div></header>' +
@@ -743,7 +754,7 @@
         var tk = S.tokens(w)[0];
         return '<div class="sq" data-sq="' + k + '" data-answer="' + tk.stress + '"><p class="sq-w" lang="' + htmlLang('es') + '">' + esc(S.syllabify(w).join(' · ')) + '</p><div class="q-opts" role="group" aria-label="Stressed syllable of ' + esc(w) + '">' +
           tk.syl.map(function (x, i) { return '<button type="button" class="q-opt" data-sq-pick="' + i + '" lang="' + htmlLang('es') + '">' + esc(esCaps(tk.syl, i)) + '</button>'; }).join('') +
-          '</div><p class="sq-fb" aria-live="polite" data-why="' + esc(STRESS_WHY[tk.reason]) + '"></p></div>';
+          '</div><p class="sq-fb" aria-live="polite" data-why="' + esc(stressWhy(tk.t || word, tk.reason)) + '"></p></div>';
       }).join('') + '</div></section>';
   }
   document.addEventListener('click', function (e) {
@@ -773,9 +784,10 @@
     var tones = q('.nav a[href*="view=tones"], .nav a[data-nav-sounds]'), set = q('.nav a[href*="view=settings"]');
     var han = hanStudied();
     if (tones) {
-      if (han) { tones.setAttribute('href', 'index.php?view=tones'); tones.removeAttribute('data-nav-sounds'); tones.textContent = 'Tones'; }
+      // Chinese and Spanish together: "Sounds" opens the tones page, which has a tab for the Spanish sounds guide.
+      if (han) { tones.setAttribute('href', 'index.php?view=tones'); tones.removeAttribute('data-nav-sounds'); tones.textContent = studies('es') ? 'Sounds' : 'Tones'; }
       else { tones.setAttribute('href', 'index.php?view=sounds&lang=es'); tones.setAttribute('data-nav-sounds', '1'); tones.textContent = 'Sounds'; }
-      if (VIEW === 'sounds' || (VIEW === 'tones' && !han)) tones.setAttribute('aria-current', 'page');
+      if (VIEW === 'sounds' || VIEW === 'tones') tones.setAttribute('aria-current', 'page');
     }
     if (set) {
       var l = q('.long', set), sh = q('.short', set);
@@ -966,7 +978,7 @@
     document.title = 'Learn Languages: ' + Lg.label(prefs.study);
     main.innerHTML =
       (prefs.studyChosen ? '' : studyChooser()) +
-      '<section class="hero"><div class="hero-copy"><p class="eyebrow">' + STUDY.map(function (L) { return esc(L.name + ' ' + L.short); }).join(' · ') + (STUDY.length > 1 ? ' · side by side' : '') + '</p>' +
+      '<section class="hero"><div class="hero-copy"><p class="eyebrow">' + STUDY.map(function (L) { return esc(L.name + (L.script === 'han' ? ' ' + L.short : '')); }).join(' · ') + (STUDY.length > 1 ? ' · side by side' : '') + '</p>' +
       '<h1>' + (STUDY.length > 1 ? 'Say it ' + (STUDY.length === 2 ? 'both' : 'every') + ' way' + (STUDY.length === 2 ? 's' : '') + '.' : 'Say it in ' + esc(STUDY[0].name) + '.') + '</h1>' +
       '<p class="lede">Everyday phrases for family gatherings, travel, the hospital ward and the service desk. ' +
       (STUDY.length > 1 ? 'Every phrase shows ' + esc(namesText()) + ' together' : 'Every phrase is shown in ' + esc(STUDY[0].name)) +
@@ -1311,7 +1323,7 @@
   function renderTones() {
     if (!toneLangs().length) return renderSounds();
     document.title = 'Tones · Learn Languages';
-    main.innerHTML = crumbs([['Scenarios', href('home')], ['Tones', '']]) +
+    main.innerHTML = crumbs([['Scenarios', href('home')], ['Tones', '']]) + soundTabs('tones') +
       '<header class="page-head plain"><div><h1>' + (toneLangs().length > 1 ? 'Tones, side by side' : 'Tones') + '</h1><p class="lede">' +
       (toneLangs().length > 1 ? 'Mandarin has four tones and a light neutral tone; Cantonese has six, plus short checked syllables.' : studies('cmn') ? 'Mandarin has four tones and a light neutral tone.' : 'Cantonese has six tones, plus short checked syllables.') +
       ' The lines show pitch on a five-level scale (5 is highest). Colors match the characters on every phrase page, and the tone number or mark is always written too.</p>' +
@@ -1430,7 +1442,7 @@
   function paintStudySwitch() {
     var root = q('[data-study-switch]');
     var brand = q('[data-brand-langs]');
-    if (brand) brand.textContent = Lg.shortLabel(prefs.study);
+    if (brand) brand.textContent = prefs.study.length === 1 && prefs.study[0] === 'es' ? 'Español' : Lg.shortLabel(prefs.study);
     paintNav();
     if (!root) return;
     root.innerHTML = '<button type="button" class="study-btn" aria-haspopup="true" aria-expanded="false" aria-controls="study-menu" aria-label="Studying ' + esc(Lg.label(prefs.study)) + '. Change">' +

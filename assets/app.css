@@ -275,8 +275,13 @@ b.stress, .stress { font-weight: 800; text-decoration: underline; text-decoratio
 .sound-sec { margin: 0 0 32px; max-width: 900px; }
 .sound-sec h2 { margin-bottom: 6px; }
 .sound-words { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
-.sound-word { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
-.sw-w { font-size: 22px; flex: 1 1 auto; }
+.sound-word { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.sw-w { font-size: 22px; grid-column: 1; overflow-wrap: anywhere; }
+.sound-word .sw-ipa { grid-column: 1; }
+.sound-word > :last-child { grid-column: 2; grid-row: 1 / span 2; }
+.page-tabs { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 18px; background: var(--surface-2); border-radius: 999px; }
+.page-tabs a { padding: 6px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+.page-tabs a[aria-current="page"] { background: var(--surface); box-shadow: var(--shadow); }
 .sw-w b.stress { color: var(--es); }
 .sw-ipa { color: var(--muted); font-size: 14px; }
 .sound-quiz { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
@@ -434,6 +439,9 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; accent-
   .nav { gap: 0; }
   .nav a { padding-left: 9px; padding-right: 9px; }
 }
+@media (max-width: 900px) {
+  [data-study-n="3"] .brand-text { display: none; } /* three badges need the room */
+}
 @media (max-width: 760px) {
   .brand-text { display: none; }
   .nav a { padding-left: 7px; padding-right: 7px; font-size: 14px; }
@@ -463,6 +471,8 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; accent-
   .top-in { padding: 8px 14px; gap: 8px; }
   .study-k { display: none; }
   .nav a[href$="view=diary"] { display: none; } /* the bottom bar has a Diary button on phones */
+  .nav a[href$="credits"] { display: none; } /* Credits stays in the footer */
+  .nav .long { display: none; }
   .study-btn { padding: 6px 6px 6px 8px; gap: 4px; }
   .study-menu { position: fixed; left: 10px; right: 10px; top: 64px; width: auto; }
   .study-choose { grid-template-columns: 1fr; padding: 16px; }
@@ -489,15 +499,14 @@ input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; accent-
 @media (max-width: 430px) {
   [data-study-n="3"] .study-badges .lang-badge { width: 22px; height: 22px; font-size: 11px; box-shadow: 0 0 0 2px var(--surface); }
   [data-study-n="3"] .study-badges .lang-badge + .lang-badge { margin-left: -6px; }
-  .nav a[href$="credits"] { display: none; }
+  [data-study-n="3"] .nav a { padding-left: 4px; padding-right: 4px; }
   .top-in { gap: 6px; padding: 8px 10px; }
   .study-btn { padding: 4px 4px 4px 6px; gap: 2px; min-width: 44px; }
   .study-btn svg { width: 14px; height: 14px; }
   .study-badges .lang-badge { width: 22px; height: 22px; font-size: 13px; }
   .nav a { padding: 8px 7px; }
-  .nav .long { display: none; }
 }
-@media (min-width: 431px) { .nav .short { display: none; } }
+@media (min-width: 561px) { .nav .short { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -804,6 +813,11 @@ html.sg-open { overflow: hidden; }
   /* two or more study badges: "Scenarios" is the home link, the logo makes room */
   [data-study-n="2"] .top-in .brand, [data-study-n="3"] .top-in .brand { display: none; }
   .nav a { padding-left: 5px; padding-right: 5px; }
+  [data-study-n="3"] .nav a { padding-left: 3px; padding-right: 3px; }
   .rt-ui .rt-cta { min-width: 0; }
   .rt-ui .rt-cta span { max-width: 15ch; }
 }
+/* Chinese dictionary credits only matter when a Chinese language is studied */
+html[data-study-langs="es"] [data-zh-only] { display: none; }
+/* A character or word sheet is modal: the progress corner steps aside instead of dodging it to the top of the screen. */
+body.sheet-open .rt-ui.rt-corner[data-rt-corner] { display: none; }

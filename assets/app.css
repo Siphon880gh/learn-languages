@@ -821,3 +821,8 @@ html.sg-open { overflow: hidden; }
 html[data-study-langs="es"] [data-zh-only] { display: none; }
 /* A character or word sheet is modal: the progress corner steps aside instead of dodging it to the top of the screen. */
 body.sheet-open .rt-ui.rt-corner[data-rt-corner] { display: none; }
+/* phones: the stress rule sits under the big syllables instead of a one-word-wide column */
+@media (max-width: 560px) {
+  .word-sheet .sheet-head { flex-wrap: wrap; }
+  .word-sheet .sheet-meta { order: 3; flex: 1 1 100%; }
+}

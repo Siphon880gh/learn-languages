@@ -270,6 +270,35 @@
               "Engine nits: x after glide, hie-, muy, initial capital",
               "Three-language home copy"
             ]
+          },
+          {
+            "round": 2,
+            "verdict": "LOSE",
+            "date": "2026-12-09",
+            "note": "Critic round 2: diacritic reason wrong on final accents, mixed-mode quiz English, Spanish-only Chinese context, polish.",
+            "evidence": "critic5/shots: sheet-esta-375.png, mixed-quiz-meaning-0.png",
+            "fixes": [
+              "diacritic only for one-syllable and question words",
+              "quiz uses en_es",
+              "In Spanish: label",
+              "Spanish-only context and credits",
+              "eyebrow, brand, sounds cards, sheet overlap, mixed nav, excelente, header 431-900px"
+            ]
+          },
+          {
+            "round": 3,
+            "verdict": "LOSE",
+            "date": "2026-12-09",
+            "note": "Critic round 3: Spanish-only still had dim sum, pu'er, Mid-Autumn and a Lunar New Year note; nits.",
+            "evidence": "critic6: v2_dimsum_1280.png, v2_sheet_375.png",
+            "fixes": [
+              "Café de olla, tacos al pastor, ¡Feliz Navidad!, Lunch at a restaurant for Spanish-only",
+              "Credits grouped by language",
+              "Word sheet stacks at 375",
+              "Hiatus reason for días/país",
+              "Lowercase twin",
+              "Quiz English names only the asked language"
+            ]
           }
         ]
       },

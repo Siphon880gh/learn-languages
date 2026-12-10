@@ -117,6 +117,7 @@
     'vowel-n-s': 'Ends in a vowel, n or s, so the second-to-last syllable is stressed.',
     consonant: 'Ends in another consonant, so the last syllable is stressed.',
     single: 'One syllable.',
+    hiatus: 'The accent on í or ú splits it from the vowel beside it into a syllable of its own, and that syllable is stressed (dí·as, not dias).',
     diacritic: 'The accent does not move the stress here; it tells this word apart from its twin (qué / que, más / mas).',
     loan: 'A word from another language: it keeps its own pronunciation.'
   };
@@ -124,7 +125,7 @@
   function stressWhy(word, reason) {
     if (reason !== 'diacritic') return STRESS_WHY[reason] || '';
     var plain = String(word).replace(/[áéíóúÁÉÍÓÚ]/g, function (c) { var i = 'áéíóúÁÉÍÓÚ'.indexOf(c); return 'aeiouAEIOU'.charAt(i); });
-    return 'The accent does not move the stress here; it tells ' + word + ' apart from ' + plain + '.';
+    return 'The accent does not move the stress here; it tells ' + word.toLowerCase() + ' apart from ' + plain.toLowerCase() + '.';
   }
   function romLine(lang, side, sys) { return side.rom.map(function (s) { return conv(lang, s, sys); }).join(' '); }
 
@@ -699,7 +700,7 @@
   }
   function esFeedback(q, ok) {
     if (q.type === 'stress') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(esCaps(q.syl, Number(q.answer))) + '. ' + esc(STRESS_WHY[q.reason]);
-    if (q.type === 'accent') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(q.answer) + '. ' + esc(stressWhy(q.answer, S.stress(q.answer).reason === 'diacritic' ? 'diacritic' : 'accent'));
+    if (q.type === 'accent') return (ok ? 'Right: ' : 'Not quite. It is ') + esc(q.answer) + '. ' + esc(stressWhy(q.answer, S.stress(q.answer).reason));
     return ok ? 'Right.' : 'Not quite. The answer is: ' + esc(q.answer);
   }
   function esSettingsCard() {
@@ -789,6 +790,10 @@
       else { tones.setAttribute('href', 'index.php?view=sounds&lang=es'); tones.setAttribute('data-nav-sounds', '1'); tones.textContent = 'Sounds'; }
       if (VIEW === 'sounds' || VIEW === 'tones') tones.setAttribute('aria-current', 'page');
     }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-title-es]'), function (el) {
+      el.textContent = han ? el.getAttribute('data-title') : el.getAttribute('data-title-es');
+      if (el.parentNode && el.parentNode.title !== undefined) el.parentNode.title = el.textContent;
+    });
     if (set) {
       var l = q('.long', set), sh = q('.short', set);
       if (l) l.textContent = han ? 'Romanization' : 'Settings';
@@ -818,16 +823,18 @@
   }
 
   /* A topic's conversation: each line in every studied language, linked to its phrase page. */
+  /* A conversation's title for this study set: title_es when no Chinese is studied. */
+  function dlTitle(d) { return !hanStudied() && d.title_es ? d.title_es : d.title; }
   function dialogueCard(d, scTitle) {
     var grammar = STUDY.map(function (L) {
-      var prompt = G.dialogueGrammarPrompt({ lang: L.id, title: d.title, scenario: scTitle, lines: d.lines.map(function (l) { return { who: l.who, text: lineText(L.id, l[L.id]), en: L.id === 'es' && l.en_es ? l.en_es : l.en }; }) });
+      var prompt = G.dialogueGrammarPrompt({ lang: L.id, title: L.id === 'es' && d.title_es ? d.title_es : d.title, scenario: scTitle, lines: d.lines.map(function (l) { return { who: l.who, text: lineText(L.id, l[L.id]), en: L.id === 'es' && l.en_es ? l.en_es : l.en }; }) });
       return '<a class="btn small grammar-link" data-grammar="' + L.id + '" href="' + esc(G.grammarUrl(prompt)) + '" target="_blank" rel="noopener" aria-label="Explain the ' + L.name + ' grammar of this conversation in ChatGPT">' + ICONS.grammar + '<span class="lang-badge mini">' + L.short + '</span>Grammar</a>';
     }).join('');
     var plays = STUDY.map(function (L) {
       var text = d.lines.map(function (l) { return lineText(L.id, l[L.id]); }).join(' ');
       return '<button type="button" class="btn small" data-say="' + L.id + '" data-text="' + esc(text) + '">' + ICONS.play + '<span class="lang-badge mini">' + L.short + '</span>Play</button>';
     }).join('');
-    return '<section class="dialogue" aria-labelledby="dl-' + esc(d.id) + '"><header class="dl-head"><div><p class="eyebrow">Conversation</p><h3 id="dl-' + esc(d.id) + '">' + esc(d.title) + '</h3>' + (d.blurb ? '<p class="muted">' + esc(d.blurb) + '</p>' : '') + '</div><div class="dl-play">' + plays + grammar + '</div></header>' +
+    return '<section class="dialogue" aria-labelledby="dl-' + esc(d.id) + '"><header class="dl-head"><div><p class="eyebrow">Conversation</p><h3 id="dl-' + esc(d.id) + '">' + esc(dlTitle(d)) + '</h3>' + (d.blurb ? '<p class="muted">' + esc(d.blurb) + '</p>' : '') + '</div><div class="dl-play">' + plays + grammar + '</div></header>' +
       '<ol class="dl-lines">' + d.lines.map(function (l) {
         var inner = '<span class="dl-who ' + l.who + '">' + (l.who === 'you' ? 'You' : 'Them') + '</span><span class="dl-en">' + esc(l.en) + '</span>' +
           STUDY.map(function (L) { return '<span class="dl-zh lang-' + L.id + '"><span lang="' + htmlLang(L.id) + '" class="dl-chars">' + esc(lineText(L.id, l[L.id])) + '</span><span class="dl-rom">' + esc(lineRom(L.id, l[L.id])) + '</span>' + (L.id === 'es' ? esMeansHtml(l) : '') + '</span>'; }).join('');
@@ -853,7 +860,7 @@
       body = '<p class="q-zh" lang="' + htmlLang(q.lang) + '">' + esc(scriptText(side, q.lang)) + '</p><p class="q-rom">' + esc(romLine(q.lang, side, prefs.systems[q.lang][0])) + '</p>' +
         '<button type="button" class="btn small" data-say="' + q.lang + '" data-text="' + esc(scriptText(side, q.lang)) + '">' + ICONS.play + 'Listen</button>';
     } else if (q.type === 'rom') {
-      body = '<p class="q-en">' + esc(p.en) + '</p><p class="q-zh" lang="' + htmlLang(q.lang) + '">' + esc(scriptText(side, q.lang)) + '</p>';
+      body = '<p class="q-en">' + esc(Lg.localizeEn(p.en0 || p.en, [q.lang])) + '</p><p class="q-zh" lang="' + htmlLang(q.lang) + '">' + esc(scriptText(side, q.lang)) + '</p>';
     } else {
       var ch = prefs.script[q.lang] === 'simp' ? q.token.s : q.token.t;
       body = '<p class="q-glyph" lang="' + htmlLang(q.lang) + '">' + esc(ch) + '</p><p class="q-rom">' + esc(q.bare) + ' <span class="muted">· tone?</span></p><p class="muted q-ctx">In: <span lang="' + htmlLang(q.lang) + '">' + esc(scriptText(side, q.lang)) + '</span> · ' + esc(p.en) + '</p>' +
@@ -1052,7 +1059,7 @@
     sc.topics.forEach(function (t) {
       items.push(tocLink('collection', 't-' + t.id, t.title));
       (t.dialogues || []).forEach(function (d) {
-        items.push(tocLink('conversation', 'dl-' + d.id, d.title));
+        items.push(tocLink('conversation', 'dl-' + d.id, dlTitle(d)));
       });
     });
     return '<nav class="toc' + (collapsed ? ' is-collapsed' : '') + '" aria-label="On this page">' +
@@ -1272,13 +1279,14 @@
     main.innerHTML = crumbs([['Scenarios', href('home')], ['Credits', '']]) +
       '<header class="page-head plain"><div><h1>Credits and licenses</h1><p class="lede">The phrases, notes and dialogues were written for this app. Readings and glosses come from open data, checked at build time.</p></div></header>' +
       '<div class="prose">' +
-      '<h2>Data</h2><ul>' +
+      '<h2>Spanish data</h2><p>The Spanish lines and notes were written for this app. Syllables, stress, respellings and IPA come from this app’s own rule-based engine (<code>assets/spanish.js</code>), tested against a golden word list.</p>' +
+      '<h2>Chinese data</h2><ul>' +
       '<li><strong>CC-CEDICT</strong>: English glosses in the character sheet. © MDBG, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>. The derived file <code>data/chars.json</code> is shared under the same license.</li>' +
       '<li><strong>to-jyutping</strong> (BSD-2-Clause) and <strong>pinyin-pro</strong> (MIT): used only at build time to cross-check every authored reading and to list other readings of a character.</li>' +
       '<li><strong>OpenCC</strong> via <strong>opencc-js</strong> (Apache-2.0 / MIT): Traditional ↔ Simplified conversion at build time.</li>' +
       '<li>Romanization conversion (Pinyin, Zhuyin, Wade–Giles, Yale, Tongyong, Jyutping, Cantonese Yale, Cantonese Pinyin, Sidney Lau, IPA) is this app’s own code, tested against published tables.</li>' +
       '<li>Further reading: Unicode Unihan database, words.hk (Cantonese dictionary), Tatoeba and Mozilla Common Voice.</li></ul>' +
-      '<h2>Audio</h2><p>Audio uses your device’s built-in speech voices (for example Sin-Ji for Cantonese and Ting-Ting or Mei-Jia for Mandarin on Apple devices). Quality varies by device.</p>' +
+      '<h2>Audio</h2><p>Audio uses your device’s built-in speech voices (for example Sin-Ji for Cantonese, Ting-Ting or Mei-Jia for Mandarin, and Paulina or Mónica for Spanish on Apple devices). Quality varies by device.</p>' +
       '<h2>Hospital phrases</h2><p>The nursing pack is for rapport and low-risk, basic care. Use a qualified medical interpreter for consent, diagnosis, medication changes, discharge teaching and anything where a misunderstanding could cause harm.</p>' +
       '<h2>Privacy</h2><p>Settings, progress and saved ChatGPT chat links stay in this browser (localStorage and IndexedDB). The server stores nothing and accepts no uploads.</p>' +
       '<p class="muted">Made by Weng (Weng Fei Fung) · <a href="https://github.com/Siphon880gh/learn-languages" target="_blank" rel="noopener">Source on GitHub</a></p></div>';

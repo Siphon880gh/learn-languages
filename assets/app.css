@@ -826,3 +826,44 @@ body.sheet-open .rt-ui.rt-corner[data-rt-corner] { display: none; }
   .word-sheet .sheet-head { flex-wrap: wrap; }
   .word-sheet .sheet-meta { order: 3; flex: 1 1 100%; }
 }
+
+/* ---------- home: choose a language (hero) ---------- */
+.pick { padding: 28px 0 8px; }
+.pick h1 { font-size: clamp(36px, 5.5vw, 58px); margin: 0; }
+.pick > .lede { margin-bottom: 26px; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.pick-card { display: flex; flex-direction: column; gap: 12px; text-align: left; padding: 20px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+button.pick-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.pick-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.pick-head .study-badges { display: inline-flex; gap: 4px; }
+.pick-head .lang-badge { margin: 0; }
+.pick-name { font: 600 20px var(--display); }
+.pick-lines { display: flex; flex-direction: column; gap: 6px; }
+.pick-line { display: flex; align-items: center; gap: 8px; font-size: 22px; line-height: 1.3; }
+.pick-line .lang-badge { margin: 0; width: 22px; height: 22px; font-size: 12px; flex: none; }
+.pick-line.lang-yue [lang] { font-family: var(--zh-hk); color: var(--yue); }
+.pick-line.lang-cmn [lang] { font-family: var(--zh-cn); color: var(--cmn); }
+.pick-line.lang-es [lang] { font-family: var(--display); color: var(--es); }
+.pick-pitch { color: var(--muted); font-size: 15px; }
+.pick-go { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; font-size: 15px; }
+.pick-go svg { width: 16px; height: 16px; }
+.pick-card.is-current { border: 2px solid var(--accent); background: linear-gradient(160deg, var(--accent-soft), var(--surface) 60%); padding: 24px; cursor: default; }
+.pick-card.is-current .pick-name { font-size: 28px; }
+.pick-card.is-current .pick-line { font-size: 30px; }
+.pick-tag { font-size: 12px; padding: 3px 10px; }
+.pick-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.pick-sub { font: 600 15px var(--font); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 28px 0 12px; }
+.pick.is-returning .pick-card:not(.is-current) .pick-line { font-size: 18px; }
+.pick-mix { font-size: 14px; margin: 16px 0 0; }
+.pick-in { font: 400 16px var(--font); }
+.pick + .how { margin-top: 40px; }
+.how-list { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+@media (max-width: 560px) {
+  .pick { padding-top: 16px; }
+  .pick-card.is-current { padding: 18px; }
+  .pick-card.is-current .pick-line { font-size: 24px; }
+  .pick-actions .btn { width: 100%; }
+}
+.study-pick { color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) { .study-pick { font-size: 13px; } }
+@media (max-width: 400px) { .study-pick { font-size: 0; } .study-pick::before { content: "Lang"; font-size: 13px; } }

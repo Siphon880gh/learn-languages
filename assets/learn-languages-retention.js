@@ -239,7 +239,9 @@
   }
   function dueList() { return C.dueReviews(get()); }
 
-  /* app.js holds the welcome popover while the first-visit study chooser is on screen, and releases it after the choice. */
+  /* app.js holds the welcome popover (today's progress) on a first visit and until something has been done:
+     an empty "0 of 1 done" summary tells a new learner nothing. */
+  function hasProgress() { return Object.keys(get().completions).length > 0; }
   var welcomeHeld = false;
   function holdWelcome(on) { welcomeHeld = !!on; }
   function releaseWelcome() {
@@ -252,6 +254,6 @@
     quizUnit: quizUnit, completeQuiz: completeQuiz, renderQuizComplete: renderQuizComplete, dueList: dueList,
     KEY: KEY, get: get, save: save, setData: setData, setStudy: setStudy, unitsFor: unitsFor, isPhraseUnit: isPhraseUnit, phraseOf: phraseOf, afterRender: afterRender, homeCfg: homeCfg, unitFor: unitFor, unitId: unitId,
     continueHref: continueHref, recordAnswer: recordAnswer, completeFromQuiz: completeFromQuiz, dueCount: function () { return dueCount(get()); },
-    refresh: refresh, holdWelcome: holdWelcome, releaseWelcome: releaseWelcome
+    refresh: refresh, holdWelcome: holdWelcome, releaseWelcome: releaseWelcome, hasProgress: hasProgress
   };
 })(typeof window !== 'undefined' ? window : globalThis);

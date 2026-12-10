@@ -978,7 +978,53 @@
   }
 
   /* ---------- views ---------- */
+  /* What each choice on the home panel is good for, in one line. */
+  var PICK_PITCH = {
+    'yue': 'Hong Kong, Guangzhou and families abroad. Six tones, read in Jyutping, Yale or your own pick.',
+    'cmn': 'Mainland China, Taiwan and Singapore. Four tones, read in Pinyin.',
+    'es': 'Latin America and Spain. Syllables, stress and IPA for every word.',
+    'yue,cmn': 'Both Chinese languages side by side: the same characters, two ways to say them.'
+  };
+  function pickLine(sample, id) {
+    var side = sample && sample[id];
+    if (!side) return '';
+    var text = id === 'es' ? side.text : side[prefs.script[id] === 'simp' ? 'simp' : 'trad'];
+    return '<span class="pick-line lang-' + id + '"><span class="lang-badge lang-' + id + '-bg">' + LANG[id].short + '</span><span lang="' + htmlLang(id) + '">' + esc(text) + '</span></span>';
+  }
+  /* The home hero: every language you can study, with the one you were studying highlighted and ready to continue. */
+  function pickPanel(sample, chosen, startId, last, started) {
+    var cur = prefs.study.join(',');
+    var list = Lg.presets().map(function (pr) { return pr.langs; });
+    if (chosen && !list.some(function (l) { return l.join(',') === cur; })) list.unshift(prefs.study.slice());
+    if (chosen) list.sort(function (a, b) { return (b.join(',') === cur) - (a.join(',') === cur); });
+    var cards = list.map(function (langs) {
+      var key = langs.join(','), name = Lg.label(langs), isCur = chosen && key === cur;
+      var head = '<span class="pick-head"><span class="study-badges">' + langs.map(function (id) { return '<span class="lang-badge lang-' + id + '-bg">' + LANG[id].short + '</span>'; }).join('') + '</span>' +
+        '<span class="pick-name">' + esc(name) + '</span>' + (isCur ? '<span class="tag pick-tag">' + (started ? 'You were studying' : 'Your pick') + '</span>' : '') + '</span>';
+      var body = '<span class="pick-lines">' + langs.map(function (id) { return pickLine(sample, id); }).join('') + '</span>' +
+        '<span class="pick-pitch">' + esc(PICK_PITCH[key] || 'Every phrase in ' + name + ', side by side.') + '</span>';
+      if (isCur) {
+        return '<div class="pick-card is-current">' + head + body +
+          '<span class="pick-actions"><a class="btn primary lg" href="' + href('phrase', startId) + '">' + (last ? 'Continue: ' + esc(last.p.en) : 'Start with family') + ICONS.arrowR + '</a>' +
+          '<a class="btn" href="' + (hanStudied() ? href('settings') : 'index.php?view=sounds&lang=es') + '">' + (hanStudied() ? 'Romanization systems' : 'Spanish sounds') + '</a></span></div>';
+      }
+      return '<button type="button" class="pick-card" data-study="' + esc(key) + '" aria-label="' + esc((chosen ? 'Switch to ' : 'Learn ') + name) + '">' + head + body +
+        '<span class="pick-go">' + (chosen ? 'Switch to ' : 'Start ') + esc(name) + ICONS.arrowR + '</span></button>';
+    });
+    var others = chosen ? cards.slice(1) : cards;
+    return '<section class="pick' + (chosen ? ' is-returning' : '') + '" aria-labelledby="pick-h">' +
+      '<p class="eyebrow">Learn Languages</p>' +
+      '<h1 id="pick-h">' + (!chosen ? 'What do you want to learn?' : started ? 'Welcome back.' : 'Ready when you are.') + '</h1>' +
+      '<p class="lede">' + (chosen
+        ? (started ? 'Pick up ' + esc(Lg.label(prefs.study)) + ' where you left off, or switch to another language. Your progress in each one is kept.'
+          : 'Start ' + esc(Lg.label(prefs.study)) + ' with the first family phrase, or switch to another language.')
+        : 'Everyday phrases for family gatherings, travel, the hospital ward and the service desk, with audio, pronunciation help and a ChatGPT coach that listens and scores you. Pick a language to begin; you can switch any time.') + '</p>' +
+      (chosen ? cards[0] + '<h2 class="pick-sub">Or switch to</h2>' : '') +
+      '<div class="pick-grid">' + others.join('') + '</div>' +
+      '<p class="pick-mix muted">Want another mix, like Cantonese with Spanish or all three? Open <strong>' + (chosen ? 'Studying' : 'Language') + '</strong> at the top.</p></section>';
+  }
   function renderHome() {
+    var chosen = !!prefs.studyChosen;
     var last = prefs.last && PH[prefs.last] ? PH[prefs.last] : null;
     var startId = last ? last.p.id : ORDER[0];
     var cont = window.LCRetention ? window.LCRetention.continueHref() : null;
@@ -986,31 +1032,22 @@
     var contId = cont ? decodeURIComponent((/[?&]id=([^&]+)/.exec(cont) || [])[1] || '') : '';
     if (started && contId && PH[contId]) { last = PH[contId]; startId = contId; }
     var sample = PH['family.long-time'] ? PH['family.long-time'].p : PH[ORDER[0]].p;
-    var total = ORDER.length;
-    document.title = 'Learn Languages: ' + Lg.label(prefs.study);
-    main.innerHTML =
-      (prefs.studyChosen ? '' : studyChooser()) +
-      '<section class="hero"><div class="hero-copy"><p class="eyebrow">' + STUDY.map(function (L) { return esc(L.name + (L.script === 'han' ? ' ' + L.short : '')); }).join(' · ') + (STUDY.length > 1 ? ' · side by side' : '') + '</p>' +
-      '<h1>' + (STUDY.length > 1 ? 'Say it ' + (STUDY.length === 2 ? 'both' : 'every') + ' way' + (STUDY.length === 2 ? 's' : '') + '.' : 'Say it in ' + esc(STUDY[0].name) + '.') + '</h1>' +
-      '<p class="lede">Everyday phrases for family gatherings, travel, the hospital ward and the service desk. ' +
-      (STUDY.length > 1 ? 'Every phrase shows ' + esc(namesText()) + ' together' : 'Every phrase is shown in ' + esc(STUDY[0].name)) +
-      (hanStudied() ? (studies('es') ? ', with characters and romanization for Chinese, stress and IPA for Spanish' : ', with characters, the three most useful romanizations') : ', with syllables, stress and IPA') + ', audio, and a ChatGPT coach that listens and scores you, or explains the grammar.</p>' +
-      '<div class="hero-actions"><a class="btn primary lg" href="' + href('phrase', startId) + '">' + (last ? 'Continue: ' + esc(last.p.en) : 'Start with family') + ICONS.arrowR + '</a>' +
-      '<a class="btn lg" href="' + (hanStudied() ? href('settings') : 'index.php?view=sounds&lang=es') + '">' + (hanStudied() ? 'Romanization systems' : 'Spanish sounds') + '</a></div>' +
-      '<p class="stats">' + total + ' phrases · 4 scenarios · ' + (hanStudied() ? Object.keys(CHARS).length + ' characters with readings' : 'stress and IPA for every word') + ' · one new phrase a day</p></div>' +
-      '<a class="hero-card" href="' + href('phrase', sample.id) + '" aria-label="Example phrase: ' + esc(sample.en) + '"><p class="hc-en">' + esc(sample.en) + '</p>' +
-      STUDY.map(function (L) {
-        var side = sample[L.id];
-        if (L.id === 'es') return '<div class="hc-lang lang-es"><span class="lang-badge">' + L.short + '</span><div class="hc-ruby hc-es" lang="' + htmlLang('es') + '">' +
-          S.tokens(side.text).map(function (tk) { return tk.p ? '' : '<span class="hc-cell"><span class="hc-ch">' + esSyllables(tk) + '</span><span class="hc-rd" lang="en">' + esc(esRow(tk.t, esRows()[0])) + '</span></span>'; }).join('') + '</div></div>';
-        return '<div class="hc-lang lang-' + L.id + '"><span class="lang-badge">' + L.short + '</span><div class="hc-ruby" lang="' + htmlLang(L.id) + '">' + side.tokens.map(function (tk) {
-          if (tk.p) return '';
-          var tone = toneOf(L.id, tk.r);
-          return '<span class="hc-cell"><span class="hc-ch tone-' + L.id + '-' + tone + '">' + esc(prefs.script[L.id] === 'simp' ? tk.s : tk.t) + '</span><span class="hc-rd" lang="en">' + esc(conv(L.id, tk.r, prefs.systems[L.id][0])) + '</span></span>';
-        }).join('') + '</div></div>';
-      }).join('') + '<span class="hc-hint">' + (hanStudied() ? 'Tap any character for tones, readings and practice' : 'Tap any word for its stress, IPA and practice') + '</span></a></section>' +
-      '<section id="rt-home" class="rt-slot home-panel"></section>' +
-      '<section class="tiles-wrap" aria-labelledby="pick"><h2 id="pick" class="section-title">Pick a scenario</h2><div class="tiles">' +
+    document.title = chosen ? 'Learn Languages: ' + Lg.label(prefs.study) : 'Learn Languages';
+    var hero = pickPanel(sample, chosen, startId, last, started);
+    if (!chosen) {
+      // First visit: no language is picked for you, and nothing is done yet, so only the choice and how it works.
+      main.innerHTML = hero +
+        '<section class="how" aria-labelledby="how"><h2 id="how" class="section-title">How it works</h2><ol class="how-list">' +
+        '<li><strong>Pick a language.</strong> Cantonese, Mandarin, Spanish, or Cantonese and Mandarin side by side. Switch any time from the menu at the top.</li>' +
+        '<li><strong>Pick a real situation.</strong> Family and holidays, travel, the hospital ward or the service desk: short phrases, what you\'ll hear back, and a conversation.</li>' +
+        '<li><strong>Tap a character or word.</strong> Hear it, see its tones or stress, and read it in romanization or IPA.</li>' +
+        '<li><strong>Practice out loud with ChatGPT.</strong> It says the phrase, listens to you and scores you, or explains the grammar.</li>' +
+        '</ol></section>';
+      return;
+    }
+    main.innerHTML = hero +
+      (started ? '<section id="rt-home" class="rt-slot home-panel"></section>' : '') +
+      '<section class="tiles-wrap" aria-labelledby="pick"><h2 id="pick" class="section-title">Pick a scenario <span class="muted pick-in">in ' + esc(Lg.label(prefs.study)) + '</span></h2><div class="tiles">' +
       DATA.scenarios.map(function (sc) {
         return '<a class="tile tile-' + esc(sc.id) + '" href="' + href('scenario', sc.id) + '"><span class="tile-icon">' + (ICONS[sc.id] || '') + '</span>' +
           (hanStudied() ? '<span class="tile-zh" lang="zh-HK">' + esc(sc.zh) + '</span>' : '') + '<span class="tile-title">' + esc(sc.title) + '</span>' +
@@ -1441,29 +1478,24 @@
   /* ---------- what to study: header switcher and first-visit chooser ---------- */
   function studyOptions(cls) {
     return Lg.presets().map(function (pr) {
-      var on = pr.langs.join(',') === prefs.study.join(',');
+      var on = !!prefs.studyChosen && pr.langs.join(',') === prefs.study.join(',');
       return '<button type="button" class="' + cls + '" data-study="' + esc(pr.langs.join(',')) + '" aria-pressed="' + on + '">' +
         '<span class="study-badges">' + pr.langs.map(function (id) { return '<span class="lang-badge lang-' + id + '-bg">' + LANG[id].short + '</span>'; }).join('') + '</span>' +
         '<span class="study-name">' + esc(pr.label) + '</span></button>';
     }).join('');
   }
-  function studyChooser() {
-    return '<section class="study-choose" aria-labelledby="study-choose-h"><div><h2 id="study-choose-h">What do you want to study?</h2>' +
-      '<p class="muted">Pick one language or study them side by side. You can change this any time from <strong>Studying</strong> at the top of every page.</p></div>' +
-      '<div class="study-choices">' + studyOptions('study-card') + '</div></section>';
-  }
   function paintStudySwitch() {
     var root = q('[data-study-switch]');
     var brand = q('[data-brand-langs]');
-    if (brand) brand.textContent = prefs.study.length === 1 && prefs.study[0] === 'es' ? 'Español' : Lg.shortLabel(prefs.study);
+    if (brand) brand.textContent = !prefs.studyChosen ? '' : prefs.study.length === 1 && prefs.study[0] === 'es' ? 'Español' : Lg.shortLabel(prefs.study);
     paintNav();
     if (!root) return;
-    root.innerHTML = '<button type="button" class="study-btn" aria-haspopup="true" aria-expanded="false" aria-controls="study-menu" aria-label="Studying ' + esc(Lg.label(prefs.study)) + '. Change">' +
-      '<span class="study-k">Studying</span><span class="study-badges">' + STUDY.map(function (L) { return '<span class="lang-badge lang-' + L.id + '-bg" title="' + esc(L.name) + '">' + L.short + '</span>'; }).join('') + '</span>' + ICONS.chevron + '</button>' +
-      '<div id="study-menu" class="study-menu" hidden><p class="study-h" id="study-menu-h">What are you studying?</p>' +
+    root.innerHTML = '<button type="button" class="study-btn" aria-haspopup="true" aria-expanded="false" aria-controls="study-menu" aria-label="' + (prefs.studyChosen ? 'Studying ' + esc(Lg.label(prefs.study)) + '. Change' : 'Choose a language') + '">' +
+      (prefs.studyChosen ? '<span class="study-k">Studying</span><span class="study-badges">' + STUDY.map(function (L) { return '<span class="lang-badge lang-' + L.id + '-bg" title="' + esc(L.name) + '">' + L.short + '</span>'; }).join('') + '</span>' : '<span class="study-pick">Language</span>') + ICONS.chevron + '</button>' +
+      '<div id="study-menu" class="study-menu" hidden><p class="study-h" id="study-menu-h">' + (prefs.studyChosen ? 'What are you studying?' : 'What do you want to learn?') + '</p>' +
       '<div class="study-list" role="group" aria-labelledby="study-menu-h">' + studyOptions('study-opt') + '</div>' +
       '<fieldset class="study-mix"><legend>Or pick your own mix</legend>' + LANGS.map(function (L) {
-        return '<label class="check"><input type="checkbox" data-study-lang="' + L.id + '"' + (studies(L.id) ? ' checked' : '') + '> <span class="lang-badge lang-' + L.id + '-bg">' + L.short + '</span> ' + esc(L.name) + '</label>';
+        return '<label class="check"><input type="checkbox" data-study-lang="' + L.id + '"' + (prefs.studyChosen && studies(L.id) ? ' checked' : '') + '> <span class="lang-badge lang-' + L.id + '-bg">' + L.short + '</span> ' + esc(L.name) + '</label>';
       }).join('') + '<p class="study-err muted" aria-live="polite"></p></fieldset></div>';
   }
   function setStudyMenu(open) {
@@ -1479,7 +1511,7 @@
     prefs.study = ok;
     prefs.studyChosen = true;
     savePrefs();
-    if (window.LCRetention && window.LCRetention.releaseWelcome) setTimeout(window.LCRetention.releaseWelcome, 400);
+    if (window.LCRetention && window.LCRetention.releaseWelcome && window.LCRetention.hasProgress()) setTimeout(window.LCRetention.releaseWelcome, 400);
     applyStudy();
     localizeData();
     if (window.LCRetention && window.LCRetention.setStudy) window.LCRetention.setStudy(ok);
@@ -1551,7 +1583,7 @@
     CHARS = res[1].chars || {};
     indexData();
     if (window.LCRetention) {
-      if (!prefs.studyChosen && window.LCRetention.holdWelcome) window.LCRetention.holdWelcome(true);
+      if ((!prefs.studyChosen || !window.LCRetention.hasProgress()) && window.LCRetention.holdWelcome) window.LCRetention.holdWelcome(true);
       if (window.LCRetention.setStudy) window.LCRetention.setStudy(prefs.study);
       window.LCRetention.setData(DATA);
     }

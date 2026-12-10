@@ -88,8 +88,12 @@ async function run() {
 
   // Home
   await page.goto(base); await ready(page);
-  check(await page.locator('.tile').count() === 4, 'home shows 4 scenario tiles');
-  check(await page.locator('.hero-card .hc-lang').count() === 2, 'home sample shows Cantonese and Mandarin side by side');
+  check(await page.locator('button.pick-card').count() === 4 && await page.locator('.pick-card.is-current').count() === 0, 'home: a first visit offers 4 languages and picks none');
+  check(await page.locator('.tile').count() === 0 && await page.locator('#rt-home').count() === 0 && await page.locator('.how-list li').count() === 4, 'home: a first visit shows only the choice and how it works, no scenarios and no today panel');
+  if (shots) await page.screenshot({ path: path.join(shotDir, 'home-first-visit.png'), fullPage: true });
+  await page.goto(base + 'index.php?study=yue,cmn'); await ready(page);
+  check(await page.locator('.tile').count() === 4, 'home shows 4 scenario tiles once a language is chosen');
+  check(await page.locator('.pick-card.is-current .pick-line').count() === 2 && await page.locator('button.pick-card').count() === 3, 'home: the chosen pair is highlighted with both lines, and the other 3 are offered as switches');
   if (shots) await page.screenshot({ path: path.join(shotDir, 'home-desktop.png'), fullPage: true });
 
   // Scenario
@@ -270,17 +274,9 @@ async function run() {
     const pg = fresh.page;
     // A learner who has already chosen what to study (a first visit asks that first; see the L1 checks).
     await pg.goto(base + 'index.php?study=yue,cmn'); await ready(pg);
-    await pg.waitForSelector('.rt-pop[role=dialog]', { timeout: 5000 });
-    check(true, 'welcome popover shows on the first load of the day');
-    if (shots) { await pg.waitForTimeout(350); await pg.screenshot({ path: path.join(shotDir, 'welcome-popover.png') }); }
-    await pg.keyboard.press('Escape');
-    check(await pg.locator('.rt-pop').count() === 0, 'Esc closes the welcome popover');
-    await pg.reload(); await ready(pg); await pg.waitForTimeout(800);
-    check(await pg.locator('.rt-pop').count() === 0, 'popover does not show again the same day');
+    await pg.waitForTimeout(1200);
+    check(await pg.locator('.rt-pop').count() === 0 && await pg.locator('#rt-home').count() === 0, 'nothing done yet: no welcome popover and no today panel');
     check(await pg.locator('[data-rt-progress-btn]').count() === 1 && await pg.locator('[data-rt-diary-btn]').count() === 1 && await pg.locator('[data-rt-badges-btn]').count() === 1, 'corner buttons: streak, diary, badges');
-    check(await pg.locator('#rt-home').count() === 1 && (await pg.locator('#rt-home').textContent()).length > 20, 'home shows the retention panel');
-    const paceText = (await pg.locator('#rt-home').textContent()) || '';
-    check(/phrase/.test(paceText), 'pace is counted in phrases');
 
     await pg.goto(base + 'index.php?view=phrase&id=family.speak-slowly'); await ready(pg);
     await pg.waitForSelector('#rt-complete [data-rt-mark-complete]');
@@ -294,6 +290,11 @@ async function run() {
     const hub = await pg.evaluate(() => JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-languages') || 'null'));
     check(hub && hub.units && hub.units.total === PHRASE_TOTAL && hub.units.done >= 1, 'dashboard snapshot counts every phrase (' + (hub && hub.units ? hub.units.done + '/' + hub.units.total : 'none') + ')');
     await pg.reload(); await ready(pg);
+    await pg.waitForSelector('.rt-pop[role=dialog]', { timeout: 5000 });
+    check(true, 'welcome popover shows on the first load of the day once something is done');
+    if (shots) { await pg.waitForTimeout(350); await pg.screenshot({ path: path.join(shotDir, 'welcome-popover.png') }); }
+    await pg.keyboard.press('Escape');
+    check(await pg.locator('.rt-pop').count() === 0, 'Esc closes the welcome popover');
     await pg.waitForSelector('#rt-complete[data-rt-state="done"]');
     check(await pg.locator('#rt-complete .rt-ago').count() === 1, 'completion survives reload with a days-ago badge');
     if (shots) { await pg.locator('#rt-complete').scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(shotDir, 'mark-practiced.png') }); }
@@ -309,8 +310,12 @@ async function run() {
     check(await pg.locator('#rt-diary-badges').count() === 1, 'diary shows the badge gallery');
     if (shots) await pg.screenshot({ path: path.join(shotDir, 'diary.png'), fullPage: true });
 
-    await pg.goto(base); await ready(pg);
-    const cta = await pg.locator('.hero-actions .btn.primary').getAttribute('href');
+    await pg.goto(base); await ready(pg); await pg.waitForTimeout(800);
+    check(await pg.locator('.rt-pop').count() === 0, 'popover does not show again the same day');
+    check(await pg.locator('#rt-home').count() === 1 && (await pg.locator('#rt-home').textContent()).length > 20, 'home shows the retention panel once something is done');
+    check(/phrase/.test((await pg.locator('#rt-home').textContent()) || ''), 'pace is counted in phrases');
+    check(/Welcome back/.test(await pg.locator('.pick h1').textContent()) && /You were studying/.test(await pg.locator('.pick-card.is-current').textContent()), 'home welcomes back and marks the language being studied');
+    const cta = await pg.locator('.pick-card.is-current .btn.primary').getAttribute('href');
     check(/family\.say-again|id=family\./.test(cta) && !/speak-slowly/.test(cta), 'Continue moves on to the next unpracticed phrase');
     await pg.click('[data-rt-progress-btn]');
     await pg.waitForSelector('#rt-sheet', { timeout: 3000 }).catch(() => {});
@@ -473,17 +478,16 @@ async function run() {
   // ---- L1: choose what to study (Given / When / Then)
   {
     const { ctx: sc, page: sp } = await newPage();
-    // Given a first visit, When the home page opens, Then it asks what to study and defaults to both Chinese languages.
+    // Given a first visit, When the home page opens, Then it asks what to study and picks nothing for the learner.
     await sp.goto(base); await ready(sp);
-    check(await sp.locator('.study-choose .study-card').count() === 4, 'study: first visit shows the chooser with 4 options');
-    check((await sp.locator('.study-btn .lang-badge').allTextContents()).join('') === '粵普', 'study: header shows Cantonese + Mandarin by default');
+    check(await sp.locator('.pick button.pick-card').count() === 4, 'study: first visit shows the language panel with 4 options');
+    check(await sp.locator('.study-btn .lang-badge').count() === 0 && /Language/.test(await sp.locator('.study-btn').textContent()), 'study: header asks for a language instead of showing a default');
     // When they pick Cantonese from the header menu, Then only Cantonese shows everywhere, and the choice is remembered.
     await sp.click('.study-btn');
     check(await sp.locator('#study-menu').isVisible(), 'study: header button opens the menu');
     await sp.click('#study-menu [data-study="yue"]'); await ready(sp);
     check(await sp.locator('#study-menu').isHidden(), 'study: picking a preset closes the menu');
-    check(await sp.locator('.study-choose').count() === 0 && /Say it in Cantonese/.test(await sp.locator('.hero h1').textContent()), 'study: chooser goes away and home says Say it in Cantonese');
-    check(await sp.locator('.hero-card .hc-lang').count() === 1, 'study: home sample shows one language');
+    check(/Cantonese/.test(await sp.locator('.pick-card.is-current .pick-name').textContent()) && await sp.locator('.pick-card.is-current .pick-line').count() === 1, 'study: home highlights Cantonese with its one sample line');
     await sp.goto(base + 'index.php?view=phrase&id=family.say-again'); await ready(sp);
     check(await sp.locator('.lang-card').count() === 1 && await sp.locator('.lang-yue').count() >= 1 && await sp.locator('.lang-cmn').count() === 0, 'study: Cantonese only shows just the Cantonese card after reload');
     check(await sp.locator('.lang-yue [data-grammar]').count() === 1 && await sp.locator('.lang-yue .chat-main').count() === 1, 'study: the Cantonese card keeps Practice and Explain the grammar');
@@ -549,9 +553,10 @@ async function run() {
     const fv = await newPage(null, true);
     await fv.page.goto(base); await ready(fv.page); await fv.page.waitForTimeout(1200);
     const before = await fv.page.locator('.rt-backdrop').count();
-    await fv.page.click('.study-card >> nth=1'); await fv.page.waitForTimeout(1200);
+    await fv.page.click('button.pick-card >> nth=1'); await fv.page.waitForTimeout(1200);
     const after = await fv.page.locator('.rt-backdrop').count();
-    check(before === 0 && after === 1, 'study: the welcome popover waits for the first-visit choice (' + before + ' then ' + after + ')');
+    check(before === 0 && after === 0, 'study: no welcome popover on a first visit or right after the choice, since nothing is done (' + before + ' then ' + after + ')');
+    check(/Mandarin/.test(await fv.page.locator('.pick-card.is-current .pick-name').textContent()) && await fv.page.locator('.tile').count() === 4, 'study: picking Mandarin on the panel highlights it and shows the scenarios');
     await fv.ctx.close();
     // Header on one line at tablet widths; home has no sideways scroll at 1024.
     const st = await newPage();

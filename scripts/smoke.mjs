@@ -473,7 +473,7 @@ async function run() {
     const { ctx: sc, page: sp } = await newPage();
     // Given a first visit, When the home page opens, Then it asks what to study and defaults to both Chinese languages.
     await sp.goto(base); await ready(sp);
-    check(await sp.locator('.study-choose .study-card').count() === 3, 'study: first visit shows the chooser with 3 options');
+    check(await sp.locator('.study-choose .study-card').count() === 4, 'study: first visit shows the chooser with 4 options');
     check((await sp.locator('.study-btn .lang-badge').allTextContents()).join('') === '粵普', 'study: header shows Cantonese + Mandarin by default');
     // When they pick Cantonese from the header menu, Then only Cantonese shows everywhere, and the choice is remembered.
     await sp.click('.study-btn');
@@ -565,6 +565,65 @@ async function run() {
       check(hh <= 70 && sw <= w, 'study: header on one line and no sideways scroll at ' + w + 'px (' + hh + 'px, ' + sw + 'px)');
       await tb.ctx.close();
     }
+  }
+
+  // ---- L1 round 3 and L4: titles, chips at 320, Mr Chen, Spanish in the UI (Given / When / Then)
+  {
+    const t1 = await newPage();
+    await t1.page.goto(base + 'index.php?view=settings&study=yue'); await ready(t1.page);
+    check(!/Mandarin|Spanish/.test(await t1.page.title()) && !/Zhuyin|Wade/.test(await t1.page.locator('.compare-card').innerText()), 'study: one language, the tab title and the systems intro name only it');
+    await t1.page.goto(base + 'index.php?view=phrase&id=service.mr-chan&study=cmn'); await ready(t1.page);
+    check(/Mr Chen/.test(await t1.page.locator('h1').innerText()), 'study: Mandarin only meets Mr Chen (陈 in pinyin)');
+    await t1.ctx.close();
+    const t2 = await newPage({ viewport: { width: 320, height: 700 } });
+    for (const sid of ['family', 'travel', 'hospital', 'service']) {
+      await t2.page.goto(base + 'index.php?view=scenario&id=' + sid + '&study=yue,cmn,es'); await ready(t2.page);
+      const sw = await t2.page.evaluate(() => document.documentElement.scrollWidth);
+      check(sw <= 320, 'layout: ' + sid + ' at 320px with three languages has no sideways scroll (' + sw + 'px)');
+    }
+    await t2.ctx.close();
+
+    // Given Spanish only, When a phrase opens, Then the Spanish card has words with a stress mark, IPA and the four buttons.
+    const es = await newPage();
+    await es.page.goto(base + 'index.php?view=phrase&id=family.speak-slowly&study=es'); await ready(es.page);
+    const card = es.page.locator('.lang-card.lang-es');
+    check(await es.page.locator('.lang-card').count() === 1 && await card.count() === 1, 'spanish: Spanish only shows one Spanish card');
+    check(await card.locator('.es-word').count() === 6 && await card.locator('.es-word b.stress').count() === 4, 'spanish: six words, each multi-syllable word marks its stressed syllable');
+    check(/po·DRÍ·a/.test(await card.locator('.lines').innerText()) && /poˈðɾi\.a/.test(await card.locator('.lines').innerText()), 'spanish: stress respelling and IPA rows');
+    const btns = (await card.locator('.actions').innerText()).replace(/\s+/g, ' ');
+    check(/Listen/.test(btns) && /Slow/.test(btns) && /Practice with ChatGPT/.test(btns) && /Explain the grammar/.test(btns), 'spanish: Listen, Slow, Practice and Explain the grammar');
+    const gh = await card.locator('a.grammar-link').getAttribute('href');
+    check(/chatgpt\.com\/\?m=/.test(gh) && /Spanish%20sentence/.test(gh) && !/Mandarin|Cantonese/.test(decodeURIComponent(gh)), 'spanish: the grammar link opens ChatGPT with a Spanish prompt that names no other language');
+    await card.locator('.es-word').nth(5).click(); await es.page.waitForSelector('.word-sheet');
+    check(/desˈpa\.sjo/.test(await es.page.locator('.word-sheet').innerText()) && /despaθjo|desˈpa\.θjo/.test(await es.page.locator('.word-sheet').innerText()), 'spanish: tapping a word opens its sheet with Latin American and Spain IPA');
+    await es.page.keyboard.press('Escape');
+    await es.page.click('[data-es-variety="spain"]'); await es.page.waitForTimeout(150);
+    check(/ˈɣɾa\.θjas/.test(await (async () => { await es.page.goto(base + 'index.php?view=phrase&id=travel.thank-you-service'); await ready(es.page); return es.page.locator('.lang-card.lang-es .lines').innerText(); })()), 'spanish: choosing Spain switches the IPA to θ, and it is remembered');
+    await es.page.goto(base + 'index.php?view=phrase&id=hospital.cantonese-or-mandarin'); await ready(es.page);
+    check(/Do you speak Spanish or English\?/.test(await es.page.locator('h1').innerText()), 'spanish: Spanish alone gets the Spanish-or-English question in the hospital');
+    await es.page.goto(base + 'index.php?view=sounds&lang=es'); await ready(es.page);
+    check(await es.page.locator('.sound-sec').count() === 8 && /Sounds/.test(await es.page.locator('.nav a[data-nav-sounds]').innerText()), 'spanish: the sounds guide has seven topics and a quick check, linked from the nav');
+    await es.page.locator('#sound-quiz [data-sq-pick]').first().click();
+    check((await es.page.locator('#sound-quiz .sq-fb').first().innerText()).length > 10, 'spanish: the sounds quick check answers with the rule');
+    await es.page.goto(base + 'index.php?view=quiz&id=family'); await ready(es.page);
+    const asks = [];
+    for (let i = 0; i < 8; i++) { await es.page.waitForSelector('.q-opt'); asks.push(await es.page.locator('.q-ask').innerText()); await es.page.locator('.q-opt').first().click(); await es.page.click('.q-next'); }
+    check(asks.every((a) => /mean|stressed|spelling/.test(a)) && new Set(asks).size >= 2, 'spanish: the quick check asks meaning, stress and accent questions');
+    if (shots) {
+      await es.page.goto(base + 'index.php?view=phrase&id=family.speak-slowly'); await ready(es.page);
+      await es.page.screenshot({ path: path.join(shotDir, 'spanish-phrase.png') });
+      await es.page.goto(base + 'index.php?view=sounds&lang=es'); await ready(es.page);
+      await es.page.screenshot({ path: path.join(shotDir, 'spanish-sounds.png') });
+    }
+    await es.ctx.close();
+    // Given all three languages, Then the phrase page shows three cards and the scenario rows three lines.
+    const all3 = await newPage();
+    await all3.page.goto(base + 'index.php?view=phrase&id=family.speak-slowly&study=yue,cmn,es'); await ready(all3.page);
+    check(await all3.page.locator('.pair .lang-card').count() === 3, 'spanish: three languages, three cards');
+    if (shots) await all3.page.screenshot({ path: path.join(shotDir, 'three-languages.png') });
+    await all3.page.goto(base + 'index.php?view=scenario&id=travel'); await ready(all3.page);
+    check(await all3.page.locator('.row').first().locator('.row-zh').count() === 3, 'spanish: three languages, three lines per row');
+    await all3.ctx.close();
   }
 
   // Other sizes and dark mode

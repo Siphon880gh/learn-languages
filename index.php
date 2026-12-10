@@ -1,6 +1,6 @@
 <?php
 /**
- * Learn Languages — Cantonese and Mandarin (and more), alone or side by side.
+ * Learn Languages — Cantonese, Mandarin and Spanish, alone or side by side.
  * One entry file, no router, no Composer. PHP 7.4 and 8.x.
  * From this folder: php -S localhost:8080   then open http://localhost:8080
  * The page shell is rendered here; assets/app.js draws each view from data/phrases.json in the browser.
@@ -9,7 +9,7 @@
 require __DIR__ . '/lib/guard.php';
 lc_guard_request();
 
-const LC_VIEWS = array('home', 'scenario', 'phrase', 'settings', 'credits', 'diary', 'review', 'quiz', 'tones');
+const LC_VIEWS = array('home', 'scenario', 'phrase', 'settings', 'credits', 'diary', 'review', 'quiz', 'tones', 'sounds');
 
 function h($value)
 {
@@ -43,7 +43,7 @@ function lc_load_phrases()
 /** Title for the <title> tag and the noscript fallback. */
 function lc_page_title($view, $id, array $data)
 {
-    $base = 'Learn Languages: Cantonese and Mandarin, alone or side by side';
+    $base = 'Learn Languages: Cantonese, Mandarin and Spanish, alone or side by side';
     foreach ($data['scenarios'] as $sc) {
         if ($view === 'scenario' && $sc['id'] === $id) {
             return $sc['title'] . ' · ' . $base;
@@ -58,7 +58,7 @@ function lc_page_title($view, $id, array $data)
             }
         }
     }
-    $names = array('settings' => 'Romanization and script', 'credits' => 'Data credits', 'diary' => 'Diary', 'review' => 'Review', 'quiz' => 'Quick check', 'tones' => 'Tones');
+    $names = array('settings' => 'Romanization and script', 'credits' => 'Data credits', 'diary' => 'Diary', 'review' => 'Review', 'quiz' => 'Quick check', 'tones' => 'Tones', 'sounds' => 'Spanish sounds');
     return isset($names[$view]) ? $names[$view] . ' · ' . $base : $base;
 }
 
@@ -119,7 +119,7 @@ header('Referrer-Policy: same-origin');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?php echo h($title); ?></title>
-<meta name="description" content="Learn Languages: study Cantonese and Mandarin alone or side by side for family gatherings, travel, hospital care and customer service, with Jyutping, Yale, Pinyin, Zhuyin, Wade-Giles and more.">
+<meta name="description" content="Learn Languages: study Cantonese, Mandarin and Spanish alone or side by side for family gatherings, travel, hospital care and customer service, with Jyutping, Pinyin and more for Chinese and stress and IPA for Spanish.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b03a2e'/%3E%3Cpath d='M15 46 12 54l9-4a21 21 0 1 0-6-4z' fill='none' stroke='white' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M24 28h16M24 36h10' stroke='white' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="<?php echo h(asset('assets/app.css')); ?>">
@@ -160,6 +160,7 @@ header('Referrer-Policy: same-origin');
 <div id="sheet-root"></div>
 <script src="<?php echo h(asset('assets/storage-migrate.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/languages.js')); ?>"></script>
+<script src="<?php echo h(asset('assets/spanish.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/romanize.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/chatgpt.js')); ?>"></script>
 <script src="<?php echo h(asset('assets/quiz.js')); ?>"></script>

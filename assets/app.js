@@ -170,7 +170,12 @@
   /* English that names "Cantonese / Mandarin" shows only the studied languages; the authored text is kept in en0. */
   function localizeData() {
     if (!DATA) return;
-    function fix(o) { if (o.en0 === undefined) o.en0 = o.en; o.en = Lg.enFor({ en: o.en0, en_es: o.en_es }, prefs.study); }
+    function fix(o) {
+      if (o.en0 === undefined) { o.en0 = o.en; o.en_es0 = o.en_es; }
+      // A line that names "Cantonese / Mandarin" says "Spanish" in its Spanish English (quiz answers, prompts, the In Spanish hint).
+      o.en_es = o.en_es0 || (Lg.localizeEn(o.en0, ['es']) !== o.en0 ? Lg.localizeEn(o.en0, ['es']) : undefined);
+      o.en = Lg.enFor({ en: o.en0, en_es: o.en_es }, prefs.study);
+    }
     DATA.scenarios.forEach(function (sc) {
       sc.topics.forEach(function (t) {
         t.phrases.forEach(fix);

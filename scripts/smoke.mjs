@@ -608,6 +608,7 @@ async function run() {
     check(!/Mid-Autumn|Medio Otoño|Lunar/.test(famText), 'spanish: Spanish only, family holidays are Spanish-speaking ones');
     await es.page.goto(base + 'index.php?view=scenario&id=travel'); await ready(es.page);
     const trText = await es.page.locator('main').innerText(), navText = await es.page.locator('.nav').innerText();
+    check(!/MTR|Hong Kong/.test(trText), 'spanish: Spanish only, travel says metro, not MTR');
     check(!/dim sum|pu-erh|pu'er|dumpling/i.test(trText) && !/Dim sum/.test(navText) && /Lunch at a restaurant/.test(trText), 'spanish: Spanish only, travel has a restaurant lunch, not dim sum');
     await es.page.goto(base + 'index.php?view=quiz'); await ready(es.page);
     check(/stress and written accents/.test(await es.page.locator('.lede').innerText()) && /Pronunciation settings/.test(await (async () => { await es.page.goto(base + 'index.php?view=settings'); await ready(es.page); return es.page.title(); })()), 'spanish: quiz intro and settings title fit Spanish');

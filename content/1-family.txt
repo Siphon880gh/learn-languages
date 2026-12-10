@@ -120,6 +120,7 @@ en: Hi Grandma! (your dad's mother)
 yue: 嫲嫲，你好！ | maa4 maa4 nei5 hou2
 cmn: 奶奶，您好！ | nai3 nai5 nin2 hao3
 es: ¡Hola, abuela!
+en_es: Hi Grandma!
 note_es: Spanish uses abuela for both grandmothers. Many families say abuelita, which sounds affectionate, not childish.
 note: Children traditionally greet every elder by title when they arrive.
 note_yue: 嫲嫲 is your dad's mother.
@@ -130,6 +131,7 @@ en: Hi Grandpa! (your dad's father)
 yue: 爺爺，你好！ | je4 je2 nei5 hou2
 cmn: 爷爷，您好！ / 爺爺，您好！ | ye2 ye5 nin2 hao3
 es: ¡Hola, abuelo!
+en_es: Hi Grandpa!
 note_es: Abuelo for both grandfathers; abuelito is the affectionate form.
 note_yue: The second 爺 rises (je4 je2); this changed tone is common in family words.
 note_cmn: The second 爷 is light and short (yéye), as in most doubled family words.
@@ -139,6 +141,7 @@ en: Hi Grandma! (your mom's mother)
 yue: 婆婆，你好！ | po4 po2 nei5 hou2
 cmn: 外婆，您好！ | wai4 po2 nin2 hao3
 es: ¡Hola, abuela!
+en_es: Hi Grandma!
 note_es: Same word for both sides. To tell them apart, families add the name: abuela Carmen, or say mi abuela materna (mom's side).
 note: Your mom's mother has her own title, different from your dad's mother.
 note_yue: 婆婆 is your mom's mother.
@@ -149,6 +152,7 @@ en: Hi Grandpa! (your mom's father)
 yue: 公公，你好！ | gung4 gung1 nei5 hou2
 cmn: 外公，您好！ | wai4 gong1 nin2 hao3
 es: ¡Hola, abuelo!
+en_es: Hi Grandpa!
 note_es: To tell them apart: abuelo José, or mi abuelo materno (mom's side) / paterno (dad's side).
 note_yue: 公公 here is gung4 gung1.
 note_cmn: 外公 in most homes; northern families may say 姥爷 (lǎoye).
@@ -158,6 +162,7 @@ en: Hello, Uncle! (your dad's older brother)
 yue: 伯父，你好！ | baak3 fu2 nei5 hou2
 cmn: 伯伯，您好！ | bo2 bo5 nin2 hao3
 es: ¡Hola, tío!
+en_es: Hello, Uncle!
 note_es: Tío covers every uncle, older or younger, on either side. Tío is also used for close family friends.
 note: Each uncle's title says whose brother he is and whether he is older or younger.
 note_yue: 伯父 is your dad's older brother. Dad's younger brother is 叔叔 (suk1 suk1); mom's brother is 舅父 (kau5 fu2).
@@ -168,6 +173,7 @@ en: Hello, Auntie! (your mom's sister)
 yue: 姨媽，你好！ | ji4 maa1 nei5 hou2
 cmn: 阿姨，您好！ | a1 yi2 nin2 hao3
 es: ¡Hola, tía!
+en_es: Hello, Auntie!
 note_es: Tía covers every aunt. Greet each relative with a hug or a kiss on the cheek as you arrive.
 note: Aunties' titles also say which side of the family they are on.
 note_yue: Dad's sister is 姑媽 (gu1 maa1). 阿姨 also works for any auntie-aged family friend.
@@ -276,6 +282,7 @@ en: Do well in your studies! (wish for a younger cousin)
 yue: 學業進步！ | hok6 jip6 zeon3 bou6
 cmn: 学业进步！ / 學業進步！ | xue2 ye4 jin4 bu4
 es: ¡Que te vaya muy bien en la escuela!
+en_es: I hope school goes really well for you!
 note_es: Tú with a younger cousin. For a university student: en la universidad.
 note: What adults wish kids and students.
 note_yue: For working adults say 工作順利 (gung1 zok3 seon6 lei6).
@@ -306,6 +313,7 @@ en: Wishing you a long, long life! (for an elder's birthday)
 yue: 祝你長命百歲！ | zuk1 nei5 coeng4 meng6 baak3 seoi3
 cmn: 祝您长命百岁！ / 祝您長命百歲！ | zhu4 nin2 chang2 ming4 bai3 sui4
 es: ¡Que cumpla muchos años más!
+en_es: Many more happy years to you!
 note_es: Que cumpla (usted) muchos años más = may you have many more birthdays. The classic birthday wish for an elder.
 note: Literally "long life, a hundred years". Perfect for a grandparent's 80th.
 
@@ -596,7 +604,8 @@ en: Take care going home! (literally "walk slowly")
 yue: 慢慢行呀！ | maan6 maan2 haang4 aa3
 cmn: 慢走！ | man4 zou3
 es: ¡Que te vaya bien! ¡Cuídate!
-note_es: What hosts say as you leave. Spanish has no "walk slowly"; this is the usual send-off.
+en_es: Have a good trip home! Take care!
+note_es: What hosts say as you leave: the usual warm send-off.
 note: What hosts say as you leave.
 note_yue: Reply with 拜拜.
 note_cmn: Reply with 再见.

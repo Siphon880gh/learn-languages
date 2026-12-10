@@ -243,6 +243,7 @@ blurb: Seated, served and paid.
 ## topic: getting-around
 title: Getting around
 blurb: Directions, the MTR or subway, taxis and buses.
+blurb_es: Directions, the metro, taxis and buses.
 
 > phrase: how-get-to
 replies: hear-go-straight, hear-ten-minutes
@@ -250,7 +251,8 @@ en: How do I get to the MTR station?
 yue: 請問港鐵站點去呀？ | cing2 man6 gong2 tit3 zaam6 dim2 heoi3 aa3
 cmn: 请问地铁站怎么走？ / 請問地鐵站怎麼走？ | qing3 wen4 di4 tie3 zhan4 zen3 me5 zou3
 es: ¿Cómo llego a la estación del metro?
-note_es: Llego = I get to. The MTR is Hong Kong's metro; in Spanish just say el metro.
+en_es: How do I get to the metro station?
+note_es: Llego = I get to. Big Latin American cities call it el metro (Buenos Aires: el subte).
 note_yue: Hong Kong calls its subway 港鐵 (MTR).
 note_cmn: Mainland cities say 地铁 for the subway.
 

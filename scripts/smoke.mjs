@@ -3,12 +3,14 @@
 // Usage: node scripts/smoke.mjs [--shots]     PHP_BIN=/Applications/MAMP/bin/php/php7.4.33/bin/php node scripts/smoke.mjs
 import { chromium } from 'playwright';
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PHRASE_TOTAL = JSON.parse(readFileSync(path.join(root, 'data', 'phrases.json'), 'utf8')).scenarios
+  .reduce((n, sc) => n + sc.topics.reduce((m, t) => m + t.phrases.length, 0), 0);
 const PHP = process.env.PHP_BIN || 'php';
 const shots = process.argv.includes('--shots');
 const port = 18500 + Math.floor(Math.random() * 400);
@@ -290,7 +292,7 @@ async function run() {
     check(true, 'Mark practiced completes the phrase');
     await pg.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-languages')).units.done >= 1; } catch (e) { return false; } }, null, { timeout: 5000 }).catch(() => {});
     const hub = await pg.evaluate(() => JSON.parse(localStorage.getItem('weng-learning-hub-v1:learn-languages') || 'null'));
-    check(hub && hub.units && hub.units.total === 211 && hub.units.done >= 1, 'dashboard snapshot counts every phrase (' + (hub && hub.units ? hub.units.done + '/' + hub.units.total : 'none') + ')');
+    check(hub && hub.units && hub.units.total === PHRASE_TOTAL && hub.units.done >= 1, 'dashboard snapshot counts every phrase (' + (hub && hub.units ? hub.units.done + '/' + hub.units.total : 'none') + ')');
     await pg.reload(); await ready(pg);
     await pg.waitForSelector('#rt-complete[data-rt-state="done"]');
     check(await pg.locator('#rt-complete .rt-ago').count() === 1, 'completion survives reload with a days-ago badge');

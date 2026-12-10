@@ -1,6 +1,8 @@
 /**
  * Learn Languages — learning retention (weng/.agents/skills/learning-retention), adapter for retention-core.js.
- * Units: every phrase, id phrase:<scenario>.<phrase>. Both languages are on one page, so one phrase is one unit.
+ * Units: one per phrase and language family. Chinese (Cantonese and/or Mandarin, shown together) keeps the original
+ * id phrase:<scenario>.<phrase>, so earlier progress carries over; Spanish is phrase-es:<scenario>.<phrase>.
+ * Only the families being studied are in the catalog.
  * Category path: [Scenario title, Topic title].
  * Only "Mark practiced" counts. Opening a phrase, playing audio or opening ChatGPT never counts. Phrases can be
  * practiced again, so a phrase finished on an earlier day shows "Mark reviewed" (half credit, once a day).
@@ -37,14 +39,33 @@
   function href(view, id) { return 'index.php' + (view && view !== 'home' ? '?view=' + view + (id ? '&id=' + encodeURIComponent(id) : '') : ''); }
 
   /** Build the unit catalog from data/phrases.json. */
+  var DATA_SRC = null;
+  var families = ['zh'];
+  function familiesOf(study) {
+    var f = [];
+    if (study.indexOf('yue') >= 0 || study.indexOf('cmn') >= 0) f.push('zh');
+    if (study.indexOf('es') >= 0) f.push('es');
+    return f.length ? f : ['zh'];
+  }
+  function idOf(fam, phraseId) { return (fam === 'es' ? 'phrase-es:' : 'phrase:') + phraseId; }
+  function phraseOf(unitId) { var i = unitId.indexOf(':'); return unitId.slice(i + 1); }
+  function isPhraseUnit(id) { return id.indexOf('phrase:') === 0 || id.indexOf('phrase-es:') === 0; }
+  /** app.js passes the study set (e.g. ['yue','es']) before setData and whenever it changes. */
+  function setStudy(study) {
+    families = familiesOf(study || []);
+    if (DATA_SRC) setData(DATA_SRC);
+  }
   function setData(data) {
+    DATA_SRC = data;
     var units = [], byId = {}, order = [], scenarios = [];
     (data.scenarios || []).forEach(function (sc) {
       var ids = [];
       sc.topics.forEach(function (t) {
         t.phrases.forEach(function (p) {
-          var u = { id: 'phrase:' + p.id, phraseId: p.id, title: p.en, path: [sc.title, t.title], kind: 'lesson' };
-          units.push(u); byId[u.id] = u; order.push(u.id); ids.push(u.id);
+          families.forEach(function (fam) {
+            var u = { id: idOf(fam, p.id), phraseId: p.id, lang: fam, title: (families.length > 1 ? (fam === 'es' ? 'Spanish: ' : 'Chinese: ') : '') + p.en, path: [sc.title, t.title], kind: 'lesson' };
+            units.push(u); byId[u.id] = u; order.push(u.id); ids.push(u.id);
+          });
         });
       });
       scenarios.push({ id: sc.id, title: sc.title, ids: ids });
@@ -53,10 +74,17 @@
     schedule();
     if (C.ui.mountChrome) C.ui.mountChrome(homeCfg);
   }
-  function unitFor(phraseId) {
-    return cat.byId['phrase:' + phraseId] || { id: 'phrase:' + phraseId, phraseId: phraseId, title: phraseId, path: ['Phrases'], kind: 'lesson' };
+  function unitFor(phraseId, fam) {
+    var id = idOf(fam || families[0], phraseId);
+    return cat.byId[id] || { id: id, phraseId: phraseId, lang: fam || families[0], title: phraseId, path: ['Phrases'], kind: 'lesson' };
   }
-  function unitId(phraseId) { return 'phrase:' + phraseId; }
+  /** Every studied family's unit for a phrase, the first one not yet practiced first. */
+  function unitsFor(phraseId) {
+    var r = get();
+    var us = families.map(function (f) { return unitFor(phraseId, f); });
+    return us.filter(function (u) { return !r.completions[u.id]; }).concat(us.filter(function (u) { return r.completions[u.id]; }));
+  }
+  function unitId(phraseId, fam) { return idOf(fam || families[0], phraseId); }
   function refresh() { if (C.ui.refreshChrome) C.ui.refreshChrome(); }
   function finishedScenarios(r) {
     return cat.scenarios.filter(function (s) { return s.ids.length && s.ids.every(function (id) { return r.completions[id]; }); }).length;
@@ -126,10 +154,16 @@
   function initPhrase(phraseId) {
     var box = doc.getElementById('rt-complete');
     if (!box) return;
+    var us = unitsFor(phraseId);
     C.ui.renderMarkComplete(box, {
-      get: get, save: save, unit: unitFor(phraseId), label: MARK, noun: 'phrase', theme: theme(),
+      get: get, save: save, unit: us[0], label: MARK, noun: 'phrase', theme: theme(),
       top: '.ph-head',
-      onComplete: function () { var r = get(); earn(r); save(r); refresh(); decorate(); }
+      // One press practices the phrase in every studied family (Chinese and Spanish both sit on the page).
+      onComplete: function () {
+        var r = get();
+        us.slice(1).forEach(function (u) { if (!r.completions[u.id]) C.complete(r, u, { source: 'lesson' }); });
+        earn(r); save(r); refresh(); decorate();
+      }
     });
   }
 
@@ -138,7 +172,7 @@
     if (!el) return;
     C.ui.renderDiary(el, {
       get: get, labels: LABELS, badges: true, theme: theme(),
-      hrefFor: function (id) { return id.indexOf('phrase:') === 0 ? href('phrase', id.slice(7)) : null; },
+      hrefFor: function (id) { return isPhraseUnit(id) ? href('phrase', phraseOf(id)) : null; },
       emptyText: 'Nothing practiced yet. Open a phrase, say it out loud (ChatGPT can score you), then press Mark practiced.'
     });
     var sum = doc.getElementById('rt-diary-topics');
@@ -216,7 +250,7 @@
 
   global.LCRetention = {
     quizUnit: quizUnit, completeQuiz: completeQuiz, renderQuizComplete: renderQuizComplete, dueList: dueList,
-    KEY: KEY, get: get, save: save, setData: setData, afterRender: afterRender, homeCfg: homeCfg, unitFor: unitFor, unitId: unitId,
+    KEY: KEY, get: get, save: save, setData: setData, setStudy: setStudy, unitsFor: unitsFor, isPhraseUnit: isPhraseUnit, phraseOf: phraseOf, afterRender: afterRender, homeCfg: homeCfg, unitFor: unitFor, unitId: unitId,
     continueHref: continueHref, recordAnswer: recordAnswer, completeFromQuiz: completeFromQuiz, dueCount: function () { return dueCount(get()); },
     refresh: refresh, holdWelcome: holdWelcome, releaseWelcome: releaseWelcome
   };

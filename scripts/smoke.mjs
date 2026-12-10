@@ -626,6 +626,31 @@ async function run() {
     await all3.ctx.close();
   }
 
+  // ---- L6: progress per language family. Chinese keeps phrase:<id>; Spanish is phrase-es:<id>.
+  {
+    const g = await newPage();
+    const comps = () => g.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('learn-languages-retention-v1')).retention.completions));
+    // Given Spanish only, When I mark a phrase practiced, Then only the Spanish unit is done.
+    await g.page.goto(base + 'index.php?view=phrase&id=family.speak-slowly&study=es'); await ready(g.page);
+    await g.page.waitForSelector('#rt-complete [data-rt-mark-complete]'); await g.page.click('#rt-complete [data-rt-mark-complete]'); await g.page.waitForTimeout(200);
+    let c = await comps();
+    check(c.includes('phrase-es:family.speak-slowly') && !c.includes('phrase:family.speak-slowly'), 'progress: Spanish only practices the Spanish unit');
+    // Given Cantonese only, Then that phrase is still new for Chinese and the button says Mark practiced.
+    await g.page.goto(base + 'index.php?view=phrase&id=family.speak-slowly&study=yue'); await ready(g.page);
+    await g.page.waitForSelector('#rt-complete [data-rt-mark-complete]');
+    check(/Mark practiced/.test(await g.page.locator('#rt-complete [data-rt-mark-complete]').textContent()), 'progress: Chinese progress is separate from Spanish');
+    // Given Cantonese and Spanish, When I mark a new phrase, Then both units are done with one press.
+    await g.page.goto(base + 'index.php?view=phrase&id=family.how-been&study=yue,es'); await ready(g.page);
+    await g.page.waitForSelector('#rt-complete [data-rt-mark-complete]'); await g.page.click('#rt-complete [data-rt-mark-complete]'); await g.page.waitForTimeout(200);
+    c = await comps();
+    check(c.includes('phrase:family.how-been') && c.includes('phrase-es:family.how-been'), 'progress: studying both families, one press practices both');
+    await g.page.goto(base + 'index.php?view=diary'); await ready(g.page); await g.page.waitForTimeout(200);
+    const diaryHrefs = await g.page.locator('#rt-diary a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    check(diaryHrefs.some((h) => /family\.speak-slowly/.test(h || '')), 'progress: the diary links Spanish entries to their phrase');
+    if (shots) await g.page.screenshot({ path: path.join(shotDir, 'diary-spanish.png') });
+    await g.ctx.close();
+  }
+
   // Other sizes and dark mode
   if (shots) {
     const ipad = await newPage({ viewport: { width: 820, height: 1180 } });

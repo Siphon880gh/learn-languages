@@ -774,7 +774,8 @@
     var e = PH[id];
     if (!e) return '';
     var p = e.p;
-    return '<a class="row" data-unit="phrase:' + esc(id) + '" href="' + href('phrase', id) + '"><span class="row-en" data-rt-unit="phrase:' + esc(id) + '">' + esc(p.en) + whoTag(p) + '</span>' +
+    var uid = window.LCRetention ? window.LCRetention.unitId(id) : 'phrase:' + id;
+    return '<a class="row" data-unit="' + esc(uid) + '" href="' + href('phrase', id) + '"><span class="row-en" data-rt-unit="' + esc(uid) + '">' + esc(p.en) + whoTag(p) + '</span>' +
       STUDY.map(function (L) {
         var side = p[L.id];
         if (!side) return '<span class="row-zh lang-' + L.id + '"></span>';
@@ -853,7 +854,7 @@
             if (x === b && !ok) x.classList.add('is-wrong');
             x.setAttribute('aria-label', x.textContent + (isAns ? ' (correct answer)' : x === b ? ' (your answer, wrong)' : ''));
           });
-          if (window.LCRetention) window.LCRetention.recordAnswer({ id: q.id, correct: ok, unitId: 'phrase:' + q.phraseId, title: q.phrase.en, href: href('phrase', q.phraseId) });
+          if (window.LCRetention) window.LCRetention.recordAnswer({ id: q.id, correct: ok, unitId: (q.lang === 'es' ? 'phrase-es:' : 'phrase:') + q.phraseId, title: q.phrase.en, href: href('phrase', q.phraseId) });
           var fb = q.lang === 'es' ? esFeedback(q, ok) : q.type === 'tone' ? (ok ? 'Right: tone ' + q.answer + '.' : 'Not quite. It is tone ' + q.answer + ', ' + R.TONES[q.lang][q.answer].hint + '.') + ' ' + esc(conv(q.lang, q.token.r, prefs.systems[q.lang][0])) :
             ok ? 'Right.' : 'Not quite. The answer is: ' + esc(q.answer);
           q.ok = ok;
@@ -885,7 +886,7 @@
     }
     document.title = 'Quick check: ' + sc.title + ' · Learn Languages';
     var practiced = {};
-    if (window.LCRetention) Object.keys(window.LCRetention.get().completions).forEach(function (k) { if (k.indexOf('phrase:') === 0) practiced[k.slice(7)] = true; });
+    if (window.LCRetention) Object.keys(window.LCRetention.get().completions).forEach(function (k) { if (window.LCRetention.isPhraseUnit(k)) practiced[window.LCRetention.phraseOf(k)] = true; });
     var pool = scenarioPool(sc);
     var qs = window.Quiz.build(pool, practiced, 8, quizEnv(pool));
     main.innerHTML = crumbs([['Scenarios', href('home')], [sc.title, href('scenario', sc.id)], ['Quick check', '']]) +
@@ -1434,6 +1435,7 @@
     if (window.LCRetention && window.LCRetention.releaseWelcome) setTimeout(window.LCRetention.releaseWelcome, 400);
     applyStudy();
     localizeData();
+    if (window.LCRetention && window.LCRetention.setStudy) window.LCRetention.setStudy(ok);
     paintStudySwitch();
     var y = window.scrollY;
     closeSheet();
@@ -1502,6 +1504,7 @@
     indexData();
     if (window.LCRetention) {
       if (!prefs.studyChosen && window.LCRetention.holdWelcome) window.LCRetention.holdWelcome(true);
+      if (window.LCRetention.setStudy) window.LCRetention.setStudy(prefs.study);
       window.LCRetention.setData(DATA);
     }
     render();
